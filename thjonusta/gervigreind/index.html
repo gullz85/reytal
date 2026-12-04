@@ -37,6 +37,17 @@
 <link rel="stylesheet" href="../../style.css?v=14">
 <link rel="stylesheet" href="../../thjonusta-sida.css?v=6">
 <link rel="stylesheet" href="../../reytal-ui.css?v=2">
+<style>
+  /* JÓL (1. des. til 6. jan.): snjóskafl á merkinu; html.jol er sett í <head> eftir dagsetningu */
+  .snjoskafl{display:none;}
+  html.jol .snjoskafl{display:block;}
+  .snjoskafl path{vector-effect:non-scaling-stroke;}
+</style>
+<script>
+// jólaskraut 1. desember til 6. janúar (?jol=1 sýnir það utan tímabils, til prófunar)
+(function(){ var n = new Date(), m = n.getMonth(), d = n.getDate();
+  if (m === 11 || (m === 0 && d <= 6) || /[?&]jol=1/.test(location.search)) document.documentElement.classList.add('jol'); })();
+</script>
 </head>
 <body class="tone-orange">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -87,7 +98,13 @@
 <header>
   <nav class="wrap">
     <a href="/" class="logo-mark" aria-label="REYTAL">
-      <svg viewBox="0 0 23.19 18.89">
+      <svg viewBox="0 0 23.19 18.89" style="overflow:visible">
+        <g class="snjoskafl" fill="#fff" stroke="#BDB8AE" stroke-width="1" vector-effect="non-scaling-stroke" stroke-linejoin="round">
+          <path d="M-.45.3C-.3-1.5 1.5-2.2 3.1-1.75 4.8-2.4 6.9-1.85 7.3.1c.1.6-.3.9-.8.8-.4.6-1.2.6-1.5.05-1 .25-1.9.15-2.6.3-.5.55-1.4.45-1.6-.15C.3 1.1-.5.9-.45.3Z"/>
+          <path d="M7.8.3C8-1.5 9.8-2.05 11.2-1.6c1.6-.6 3.3-.1 3.45 1.6.05.6-.35.95-.85.85-.4.6-1.2.55-1.4 0-.9.25-1.9.2-2.6.35-.4.6-1.3.5-1.45-.05C7.95 1.1 7.75.8 7.8.3Z"/>
+          <path d="M14.5.35c.15-1.35 1.7-1.95 3-1.25.55.35.45 1.1-.05 1.25-.3.5-1 .45-1.2.05-.6.1-1.1.2-1.45.25-.25.05-.35-.1-.3-.3Z"/>
+          <path d="M20.65.35c.2-1.4 1.75-1.85 2.9-1.05.45.4.3 1.1-.2 1.2-.6.1-1 .5-1.4.1-.5.05-1 .1-1.25 0-.1-.05-.1-.15-.05-.25Z"/>
+        </g>
         <path d="M14.83,18.89v-1.81h3.17s0-6.73,0-6.73h2.03v6.73s3.17,0,3.17,0v1.81h-8.36Z"/>
         <path d="M9.37,10.35l.5,1.49h3.55l.49-1.49h2.07l-3.14,8.54h-2.41l-3.21-8.54h2.15ZM12.86,13.53h-2.41l.49,1.46c.15.43.39,1.15.72,2.16.42-1.3.66-2.02.71-2.16l.49-1.46Z"/>
         <path d="M3.91,12.16H0v-1.81h5.94v8.54h-2.03v-6.73Z"/>
