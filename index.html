@@ -253,17 +253,11 @@
     opacity:0;
   }
 
-  /* ── JÓL (1. des. til 6. jan.): snjóskafl á merkinu og ljósasería undir valmyndinni.
+  /* ── JÓL (1. des. til 6. jan.): snjóskafl á merkinu (ljósaserían var tekin út 4. des.).
      html.jol er sett í <head> eftir dagsetningu; utan þess tíma er allt falið ── */
-  .snjoskafl,.seria{display:none;}
-  html.jol .snjoskafl,html.jol .seria{display:block;}
+  .snjoskafl{display:none;}
+  html.jol .snjoskafl{display:block;}
   .snjoskafl path{vector-effect:non-scaling-stroke;}
-  .seria{position:absolute;left:28px;right:28px;top:calc(100% - 4px);height:26px;pointer-events:none;}
-  .seria svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;}
-  .seria i{position:absolute;width:7px;height:10px;margin-left:-3.5px;border-radius:45% 45% 50% 50% / 40% 40% 60% 60%;animation:seriaBlik 2.4s steps(1) infinite;}
-  .seria i::before{content:"";position:absolute;left:1.5px;top:-2.5px;width:4px;height:3px;border-radius:1px;background:#3a3d40;}
-  @keyframes seriaBlik{0%{opacity:1}50%{opacity:.4}}
-  @media (prefers-reduced-motion:reduce){.seria i{animation:none;}}
   /* site hidden until intro finishes */
   body.locked{overflow:hidden;}
   .site{opacity:0;transition:opacity .8s ease;}
@@ -1746,7 +1740,6 @@
         <path d="M16.65,7.31c.15.14.22.31.22.52s-.07.37-.22.51c-.15.14-.33.21-.53.21s-.39-.07-.54-.21c-.15-.14-.22-.31-.22-.51s.07-.38.22-.52c.15-.14.33-.21.54-.21s.39.07.53.21ZM16.53,8.23c.11-.11.16-.24.16-.4s-.05-.3-.16-.41c-.11-.11-.25-.16-.41-.16s-.3.05-.41.16c-.11.11-.17.24-.17.41s.06.3.17.4c.11.11.25.16.41.16s.3-.05.41-.16ZM16.44,8.1s.01.07.03.09h-.21s-.02-.06-.02-.09v-.08s-.01-.06-.03-.07c-.01-.01-.04-.02-.07-.02h-.12v.26h-.2v-.74h.35c.09,0,.15.02.2.06s.07.09.07.16c0,.08-.03.13-.1.17.06.03.09.08.09.16v.1ZM16.02,7.78h.13c.06,0,.09-.03.09-.08s-.03-.08-.09-.08h-.13v.16Z"/>
       </svg>
     </a>
-    <div class="seria" id="seria" aria-hidden="true"></div>
     <ul>
       <li><a href="/" class="active">Heim</a></li>
       <li><a href="/thjonusta">Þjónusta</a></li>
@@ -2971,25 +2964,6 @@ if (document.readyState === 'complete') seinna(); else addEventListener('load', 
 <!-- Spyrðu REYTAL: Dropi, spjallið (~/Developer/reytal-spjall) -->
 <script src="https://reytal-spjall-n8uzv.sevalla.app/widget.js" defer></script>
 <script type="module" src="/8bit/9/trigger.js"></script>
-<script>
-(function(){
-  var el = document.getElementById('seria'); if (!el || !document.documentElement.classList.contains('jol')) return;
-  var LITIR = ['#E5484D', '#F2C14E', '#3FA66B', '#4C9BE8'];
-  function teikna(){
-    var w = el.clientWidth; if (!w) return;
-    var n = Math.max(3, Math.round(w / 120)), b = w / n, dyp = 9, d = 'M0 2', perur = '', k = 0;
-    for (var i = 0; i < n; i++){
-      var x0 = i * b; d += ' Q' + (x0 + b / 2) + ' ' + (2 + 2 * dyp) + ' ' + (x0 + b) + ' 2';
-      [.28, .72].forEach(function(t){
-        var x = x0 + t * b, y = 2 + 2 * t * (1 - t) * 2 * dyp;
-        perur += '<i style="left:' + x.toFixed(1) + 'px;top:' + (y + 1.5).toFixed(1) + 'px;background:' + LITIR[k % 4] + ';animation-delay:' + (-(k * .37) % 2.4).toFixed(2) + 's"></i>'; k++;
-      });
-    }
-    el.innerHTML = '<svg viewBox="0 0 ' + w + ' 26"><path d="' + d + '" fill="none" stroke="#3a3d40" stroke-width="1.2"/></svg>' + perur;
-  }
-  new ResizeObserver(teikna).observe(el); teikna();
-})();
-</script>
 <canvas id="snjokoma" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5"></canvas>
 <script>
 (function(){
