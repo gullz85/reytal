@@ -72,7 +72,7 @@
 
   var CSS = [
     /* glugginn: sami grunnur, sama spjald og sama innkoma og í stóra spjallinu */
-    ".sb-root{position:fixed;inset:0;z-index:2147483500;display:none;color:var(--krem,#F3F0EA);font-family:'DM Sans',sans-serif;}",
+    ".sb-root{position:fixed;inset:0;z-index:2147483640;display:none;color:var(--krem,#F3F0EA);font-family:'DM Sans',sans-serif;}",
     ".sb-root.is-open{display:block;}",
     ".sb-root::before{content:'';position:absolute;inset:0;opacity:0;transition:opacity .45s cubic-bezier(.6,0,.2,1);",
     "  background:radial-gradient(120% 120% at 80% 0%,#0d4a5e 0%,#062C38 60%,#031820 100%);}",

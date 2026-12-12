@@ -354,7 +354,7 @@
       if (opid) return;
       opid = true; kveikja = e && e.currentTarget;
       spurt.hidden = false; spurt.classList.remove("lokar");
-      ovirk = [].slice.call(document.body.children).filter(function (el) { return el !== spurt && el.tagName !== "SCRIPT" && !el.inert; });
+      ovirk = [].slice.call(document.body.children).filter(function (el) { return el !== spurt && el.tagName !== "SCRIPT" && !el.inert && !el.classList.contains("sb-root") && !el.classList.contains("skipti"); });
       ovirk.forEach(function (el) { el.inert = true; });
       document.documentElement.style.overflow = "hidden";
       if (!stikuLjos) { stikuLjos = true; ljos(form.querySelector(".spurt-stika-ljos")); }
@@ -430,13 +430,151 @@
       horf.style.transform = "translate(" + (dx / d * 7 * m).toFixed(2) + "px," + (dy / d * 6 * m).toFixed(2) + "px)";
     }, { passive: true });
     spurt.querySelectorAll("[data-loka]").forEach(function (b) { b.addEventListener("click", loka); });
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && opid) loka(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && opid && !document.querySelector(".sb-root.is-open")) loka(); });
 
-    function stada() { senda.disabled = !ivinnslu && !reitur.value.trim(); senda.setAttribute("aria-label", ivinnslu ? "Stöðva svar" : "Senda"); }
+    function stada() {
+      senda.disabled = !ivinnslu && !reitur.value.trim(); senda.setAttribute("aria-label", ivinnslu ? "Stöðva svar" : "Senda");
+      form.classList.toggle("svarar", !!ivinnslu); reitur.placeholder = ivinnslu ? "Svara…" : "Skrifaðu spurningu…";
+    }
     reitur.addEventListener("input", function () { reitur.style.height = "auto"; reitur.style.height = Math.min(reitur.scrollHeight, 170) + "px"; stada(); });
     reitur.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); form.requestSubmit(); } });
     form.addEventListener("submit", function (e) { e.preventDefault(); if (ivinnslu) { ivinnslu.abort(); return; } spyrja(reitur.value); });
 
+    /* ── Spjöldin sem svörin mega sýna ──────────────────────────────────────
+       Spjallþjónninn setur merki aftast í svarið: [[verkefni:kirkjan,takk]],
+       [[teymi]], [[uttekt]] og [[samband:Efni]]. Textinn birtist vinstra megin
+       og spjöldin hægra megin; póstkassinn (samband) kemur undir svarinu.
+       Sömu lyklar og myndir og í spjallþjóninum (reytal-spjall). */
+    var VERK = {
+      orkureiturinn: ["Orkureiturinn", "Safír", "https://orkureiturinn.is"], takk: ["Takk", "Hagar", "https://www.takkkronur.is"],
+      verkis: ["Verkís", "verkis.is", "https://www.verkis.is"], regla: ["Regla", "regla.is", "https://regla.is"],
+      sigurros: ["Sigur Rós", "sigurros.com", "https://sigurros.com"], kirkjan: ["Kirkjan", "Þjóðkirkja Íslands", "https://kirkjan.is"],
+      littupp: ["Líttupp", "Netöryggismiðstöð Íslands", "https://littupp.is"], skjahaetta: ["Skjáhætta", "Sjóvá og Samgöngustofa", "https://www.skjahaetta.is"],
+      klasi: ["Klasi", "klasi.is", "https://klasi.is"], marchforward: ["March Forward 2025", "UN Women", "https://marchforward2025.com"],
+      arnarlax: ["Arnarlax", "arnarlax.is", "https://arnarlax.is"], lbhi: ["LBHÍ", "Landbúnaðarháskóli Íslands", "https://lbhi.is"],
+      colas: ["Colas", "Colas Ísland", "https://colas.is"], oskaskrin: ["Óskaskrín", "oskaskrin.is", "https://oskaskrin.is"],
+      vefold: ["Veföld", "vefold.is", "https://vefold.is"], ki: ["Mótum framtíðina saman", "Kennarasamband Íslands", "https://motumframtidinasaman.ki.is"],
+      vikingheli: ["Viking Heliskiing", "vikingheliskiing.com", "https://vikingheliskiing.com"], aurora: ["Aurora Seafood", "auroraseafood.is", "https://auroraseafood.is"],
+      lotus: ["Hotel Lotus", "hotellotus.is", "https://hotellotus.is"], fle: ["FLE", "fle.is", "https://www.fle.is"],
+      mdf: ["Million Dollar Facial", "milliondollarfacialiceland.is", "https://milliondollarfacialiceland.is"]
+    };
+    var TEYMI = [["Gunnlaugur", "Framkvæmdastjóri", "gudlaugur"], ["Jón Haukur", "Verkefnastjóri", "jon-haukur"], ["Ísak", "Hönnuður", "isak"],
+      ["Pétur", "Hönnuður", "petur"], ["Mikk", "Forritari", "mikk"], ["Daníel", "Forritari", "daniel"], ["Einar", "Forritari", "einar"],
+      ["Dmitri", "Forritari", "dmitri"], ["Ivan", "Forritari", "ivan"], ["Aleksei", "Forritari", "aleksei"], ["Hannes", "Forritari", "hannes"], ["Davíð", "Kerfisstjóri", "david"]];
+    var AFLIFANDI = location.hostname === "reytal.is" || location.hostname === "www.reytal.is";
+    var SIDA = function (hrein, prufa) { return /\.html$/.test(location.pathname) ? prufa : hrein; };   // prufuútgáfan notar flatar skrár
+    var OR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13"/><path d="M13 7l5 5-5 5"/></svg>';
+    function nytt(tag, cls, txt) { var n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; }
+    function mynd(src, alt) { var i = nytt("img"); i.src = src; i.alt = alt || ""; i.loading = "lazy"; i.addEventListener("error", function () { i.style.visibility = "hidden"; }); return i; }
+    function orvarhlekkur(href, heiti) {
+      var a = nytt("a", "sj-or"); a.href = href; a.innerHTML = OR; a.setAttribute("aria-label", heiti);
+      if (/^https?:/.test(href) && href.indexOf("https://reytal.is") !== 0) { a.target = "_blank"; a.rel = "noopener"; }
+      return a;
+    }
+
+    function verkefnaspjald(lyklar) {
+      if (lyklar.length === 1) {
+        var v = VERK[lyklar[0]], st = nytt("div", "sj sj-stort");
+        st.appendChild(mynd(API + "/myndir/" + lyklar[0] + ".jpg", v[0]));
+        var t = nytt("div", "sj-texti"), nafn = nytt("div");
+        nafn.appendChild(nytt("b", null, v[0])); nafn.appendChild(nytt("small", null, v[1]));
+        t.appendChild(nafn); t.appendChild(orvarhlekkur(v[2], "Skoða " + v[0])); st.appendChild(t);
+        return st;
+      }
+      var kassi = nytt("div", "sj sj-gler");
+      lyklar.forEach(function (k) {
+        var v = VERK[k], rod = nytt("div", "sj-rod"), mid = nytt("div");
+        rod.appendChild(mynd(API + "/myndir/" + k + ".jpg", ""));
+        mid.appendChild(nytt("b", null, v[0])); mid.appendChild(nytt("small", null, v[1]));
+        var meira = nytt("button", "sj-meira", "Segðu mér meira"); meira.type = "button";
+        meira.addEventListener("click", function () { spyrja("Segðu mér meira um " + v[0]); });
+        mid.appendChild(meira); rod.appendChild(mid); rod.appendChild(orvarhlekkur(v[2], "Skoða " + v[0]));
+        kassi.appendChild(rod);
+      });
+      return kassi;
+    }
+    function teymisspjald() {
+      var kassi = nytt("div", "sj sj-gler"), grind = nytt("div", "sj-teymi");
+      TEYMI.forEach(function (m) {
+        var f = nytt("figure"); f.appendChild(mynd("https://reytal.is/teymi-" + m[2] + ".jpg", m[0]));
+        var c = nytt("figcaption"); c.appendChild(nytt("b", null, m[0])); c.appendChild(nytt("small", null, m[1])); f.appendChild(c);
+        grind.appendChild(f);
+      });
+      kassi.appendChild(grind);
+      var allt = nytt("a", "sj-hlekkur", "Meira um okkur"); allt.href = SIDA("/um-okkur", "um-okkur.html"); kassi.appendChild(allt);
+      return kassi;
+    }
+    function uttektarspjald() {
+      var kassi = nytt("form", "sj sj-gler sj-uttekt");
+      kassi.appendChild(nytt("b", null, "Ókeypis vefúttekt"));
+      kassi.appendChild(nytt("p", null, "Sláðu inn lénið og sjáðu stöðuna á innan við mínútu."));
+      var lina = nytt("div", "sj-lina"), inn = nytt("input"), takki = nytt("button", "sj-or");
+      inn.type = "text"; inn.placeholder = "mittfyrirtaeki.is"; inn.required = true; inn.setAttribute("aria-label", "Lén"); inn.inputMode = "url";
+      inn.autocapitalize = "off"; inn.spellcheck = false;
+      takki.type = "submit"; takki.innerHTML = OR; takki.setAttribute("aria-label", "Greina vefinn");
+      lina.appendChild(inn); lina.appendChild(takki); kassi.appendChild(lina);
+      kassi.addEventListener("submit", function (e) {
+        e.preventDefault(); var len = inn.value.trim(); if (!len) return;
+        location.href = SIDA("/vefuttekt", "vefuttekt.html") + "?domain=" + encodeURIComponent(len);
+      });
+      return kassi;
+    }
+    /* póstkassinn: spurningin skilin eftir hjá teyminu, fer í sama innhólf og sambandsformið */
+    var POSTKASSI = '<svg viewBox="0 0 240 250" aria-hidden="true"><defs>' +
+      '<linearGradient id="pk1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f6d85"/><stop offset="1" stop-color="#0D4659"/></linearGradient>' +
+      '<linearGradient id="pk2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9dbe6"/><stop offset="1" stop-color="#7fb0c2"/></linearGradient></defs>' +
+      '<rect x="138" y="158" width="24" height="92" rx="6" fill="#08394a"/>' +
+      '<path d="M74 52h96a48 48 0 0 1 48 48v70H74z" fill="url(#pk1)"/>' +
+      '<g class="pk-flagg"><rect x="186" y="34" width="11" height="96" rx="5.500" fill="#E07A45"/><rect x="194" y="34" width="34" height="24" rx="5" fill="#E07A45"/></g>' +
+      '<path d="M22 170v-70a48 48 0 0 1 96 0v70z" fill="url(#pk2)"/>' +
+      '<text x="70" y="104" text-anchor="middle" font-family="DM Sans,sans-serif" font-weight="300" font-size="38" fill="#0D4659">8</text>' +
+      '<rect x="42" y="124" width="56" height="9" rx="4.500" fill="#0D4659"/>' +
+      '<g class="pk-bref"><rect x="6" y="176" width="62" height="40" rx="6" fill="#fff"/><path d="M14 186l23 15 23-15" fill="none" stroke="#0D4659" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g></svg>';
+    function postkassi(efni, spurning) {
+      var kassi = nytt("form", "sj sj-postur"); kassi.noValidate = true;
+      var texti = nytt("div", "sj-postur-texti"), h = nytt("h3");
+      h.appendChild(nytt("span", "lett", "Skildu spurninguna")); h.appendChild(nytt("span", "feitt", "eftir hjá okkur"));
+      texti.appendChild(h); texti.appendChild(nytt("p", null, "Segðu okkur hvað þig vantar og við svörum þér, yfirleitt samdægurs."));
+      var reitir = nytt("div", "sj-postur-reitir");
+      function reitur2(tag, teg, stadg, auto) {
+        var r = nytt(tag); if (teg) r.type = teg; r.placeholder = stadg; r.setAttribute("aria-label", stadg); if (auto) r.autocomplete = auto; r.required = true; reitir.appendChild(r); return r;
+      }
+      var nafn = reitur2("input", "text", "Nafnið þitt", "name"), post = reitur2("input", "email", "Netfangið þitt", "email"), skilabod = reitur2("textarea", null, "Hvað viltu vita?");
+      skilabod.rows = 3; skilabod.value = spurning || "";
+      var gildra = nytt("input", "sj-gildra"); gildra.type = "text"; gildra.tabIndex = -1; gildra.autocomplete = "off"; gildra.setAttribute("aria-hidden", "true"); reitir.appendChild(gildra);
+      var nedst = nytt("div", "sj-postur-nedst"), takki = nytt("button", "pilla pilla-dokk"), villa = nytt("p", "sj-postur-villa");
+      takki.type = "submit"; takki.appendChild(nytt("span", null, "Senda")); villa.setAttribute("role", "alert");
+      nedst.appendChild(takki); nedst.appendChild(villa); reitir.appendChild(nedst);
+      var teikning = nytt("div", "sj-postur-mynd"); teikning.innerHTML = POSTKASSI;
+      kassi.appendChild(texti); kassi.appendChild(reitir); kassi.appendChild(teikning);
+      kassi.addEventListener("submit", function (e) {
+        e.preventDefault(); villa.textContent = "";
+        if (!nafn.value.trim() || !skilabod.value.trim() || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(post.value.trim())) { villa.textContent = "Fylltu út nafn, gilt netfang og skilaboð."; return; }
+        takki.disabled = true; takki.firstChild.textContent = "Sendi…";
+        fetch("https://wisdom.reytal.is/api/public/lead", { method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name: nafn.value.trim(), email: post.value.trim(), phone: "", message: skilabod.value.trim(), topics: efni ? [efni] : [], domain: "", website: gildra.value }) })
+          .then(function (r) { return r.json(); })
+          .then(function (j) {
+            if (!j || !j.ok) throw { fra: (j && j.error) || "" };
+            if (typeof gtag === "function") gtag("event", "samband_sent");
+            kassi.classList.add("sent"); h.firstChild.textContent = "Takk, " + nafn.value.trim().split(" ")[0] + "."; h.lastChild.textContent = "Þetta er komið til okkar";
+            texti.querySelector("p").textContent = "Þú heyrir í okkur innan skamms.";
+          })
+          .catch(function (er) {
+            takki.disabled = false; takki.firstChild.textContent = "Senda";
+            villa.textContent = (er && er.fra) || ("Við náðum ekki sambandi. Reyndu aftur eða sendu línu á hallo@reytal.is." + (AFLIFANDI ? "" : " Sending virkar aðeins á reytal.is."));
+          });
+      });
+      return kassi;
+    }
+
+    // merkin tekin úr textanum; hálf merki og hálfir hlekkir fela sig á meðan svarið streymir
+    function greina(texti) {
+      var spj = [];
+      var hreint = texti.replace(/\[\[([a-z]+)(?::([^\]]*))?\]\]/g, function (_, teg, gildi) { spj.push([teg, (gildi || "").trim()]); return ""; });
+      hreint = hreint.replace(/\[\[[^\]]*\]?$/, "").replace(/\[[^\]\n]*(\]\([^)\n]*)?$/, "");
+      return { hreint: hreint.trim(), spjold: spj };
+    }
     // einföld markdown-birting: málsgreinar, listar, feitletrun og hlekkir
     function linur(el, txt) {
       var re = /\*\*(.+?)\*\*|\[([^\]]+)\]\(([^)\s]+)\)/g, i = 0, m;
@@ -444,9 +582,13 @@
         if (m.index > i) el.appendChild(document.createTextNode(txt.slice(i, m.index)));
         if (m[1]) { var b = document.createElement("strong"); b.textContent = m[1]; el.appendChild(b); }
         else {
-          var u = m[3]; if (u.charAt(0) === "/") u = "https://reytal.is" + u;
-          if (/^https?:\/\//.test(u)) { var a = document.createElement("a"); a.href = u; a.textContent = m[2]; if (u.indexOf("https://reytal.is") !== 0) { a.target = "_blank"; a.rel = "noopener"; } el.appendChild(a); }
-          else el.appendChild(document.createTextNode(m[2]));
+          var u = m[3], a = document.createElement("a"); a.textContent = m[2];
+          if (u === "#samband" || u === "samband:") u = "mailto:hallo@reytal.is";       // sambandsformið tekur við þessum smelli
+          else if (u.charAt(0) === "/") u = "https://reytal.is" + u;
+          if (/^https?:\/\//.test(u) || u.indexOf("mailto:") === 0) {
+            a.href = u; if (/^https?:/.test(u) && u.indexOf("https://reytal.is") !== 0) { a.target = "_blank"; a.rel = "noopener"; }
+            el.appendChild(a);
+          } else el.appendChild(document.createTextNode(m[2]));
         }
         i = re.lastIndex;
       }
@@ -454,64 +596,123 @@
     }
     function birta(el, texti) {
       el.textContent = "";
-      texti.replace(/\[\[[^\]]*\]\]/g, "").trim().split(/\n{2,}/).forEach(function (bl) {
+      var fyrst = true;
+      texti.split(/\n{2,}/).forEach(function (bl) {
         var ls = bl.split("\n").filter(function (l) { return l.trim(); });
         if (!ls.length) return;
-        if (ls.every(function (l) { return /^\s*[-•–*]\s+/.test(l); })) {
-          var ul = document.createElement("ul");
-          ls.forEach(function (l) { var li = document.createElement("li"); linur(li, l.replace(/^\s*[-•–*]\s+/, "")); ul.appendChild(li); });
-          el.appendChild(ul);
-        } else { var p = document.createElement("p"); linur(p, ls.join(" ").replace(/^#+\s*/, "")); el.appendChild(p); }
+        var punktar = ls.every(function (l) { return /^\s*[-•–*]\s+/.test(l); }), tolur = !punktar && ls.every(function (l) { return /^\s*\d+[.)]\s+/.test(l); });
+        if (punktar || tolur) {
+          var listi = document.createElement(tolur ? "ol" : "ul");
+          ls.forEach(function (l) { var li = document.createElement("li"); linur(li, l.replace(/^\s*(?:[-•–*]|\d+[.)])\s+/, "")); listi.appendChild(li); });
+          el.appendChild(listi);
+        } else {
+          var t = ls.join(" ").replace(/^#+\s*/, "");
+          if (fyrst) {
+            // fyrsta setningin er svarið í hnotskurn og fær stærra, feitara letur
+            var m = /^(.{12,180}?[.!?])\s+(?=[A-ZÁÉÍÓÚÝÞÆÖÐ„"(\[*])/.exec(t), a = m ? m[1] : t;
+            var heilt = (a.split("**").length % 2 === 1) && (a.split("[").length === a.split("](").length);
+            if (a.length <= 200 && heilt) {
+              var inng = document.createElement("p"); inng.className = "sp-inngangur"; linur(inng, a.replace(/\*\*/g, "")); el.appendChild(inng);
+              t = m ? t.slice(m[0].length) : "";
+            }
+          }
+          if (t) { var p = document.createElement("p"); linur(p, t); el.appendChild(p); }
+        }
+        fyrst = false;
       });
     }
-    function nidur() { svaedi.scrollTop = svaedi.scrollHeight; }
+
+    /* sýnishornssvör fyrir prufuútgáfuna: spjallþjónninn svarar aðeins reytal.is */
+    var PRUFUSVOR = [
+      [/teymi|fólk|hverjir/i, "Við erum tólf manna teymi í Reykjavík og Tallinn. Hönnuðir, forritarar, verkefnastjóri og kerfisstjóri vinna hlið við hlið og allt er unnið innanhúss.\n\n[[teymi]]"],
+      [/meira um/i, "Orkureiturinn.is var valinn söluvefur ársins 2025. Vefurinn selur íbúðir í nýju hverfi við Suðurlandsbraut með gagnvirku korti, lifandi stöðu íbúða og hreyfimyndum sem sýna hverfið rísa.\n\n[[verkefni:orkureiturinn]]"],
+      [/verkefni|unnið/i, "Við höfum unnið vefi fyrir fyrirtæki og stofnanir af öllum stærðum. Þar má nefna **Orkureitinn**, söluvef ársins 2025, nýjan vef **Verkís** og vef **Þjóðkirkjunnar**.\n\n- Sérsmíðaðir vefir og vefkerfi\n- Netverslanir\n- Herferðarvefir og hreyfimyndir\n\nSjá fleiri á [verkefnasíðunni](/verkefni).\n\n[[verkefni:orkureiturinn,verkis,kirkjan,littupp]]"],
+      [/úttekt|vefnum mínum|vefurinn minn|minn vefur/i, "Vefúttektin les vefinn þinn eins og gestur og leitarvél gera. Hún mælir tækni, hraða, öryggi og leitarvélabestun og skilar einkunn á innan við mínútu.\n\n[[uttekt]]"],
+      [/samband|verð|kost|tilboð|netfang|sím/i, "Best er að senda okkur línu og við svörum með raunhæfu mati. Þú nærð líka í okkur á **hallo@reytal.is** eða í síma 510 9000, og við erum á Guðrúnartúni 8 í Reykjavík.\n\n[[samband:Tilboð]]"],
+      [/./, "REYTAL hannar og smíðar vefi, netverslanir og stafrænar lausnir fyrir íslensk fyrirtæki. Við sjáum um allt ferlið, frá fyrsta samtali þar til vefurinn er kominn í loftið, og getum tekið við rekstrinum eftir það.\n\n- **Vefþróun:** sérsniðnir vefir og netverslanir\n- **Hönnun og vörumerki:** ásýnd sem segir söguna ykkar\n- **Leitarvélabestun:** tækni, efni og mælingar\n\nÞú getur líka prófað [ókeypis vefúttekt](/vefuttekt)."]
+    ];
+    function prufusvar(texti, signal, vidTexta) {
+      var svar = PRUFUSVOR.filter(function (p) { return p[0].test(texti); })[0][1], ord = svar.match(/\S+\s*/g), i = 0;
+      return new Promise(function (res, rej) {
+        signal.addEventListener("abort", function () { rej(new Error("hætt")); });
+        setTimeout(function skref() { if (signal.aborted) return; if (i >= ord.length) { res(true); return; } vidTexta(ord[i++]); setTimeout(skref, 22); }, 1100);
+      });
+    }
 
     function spyrja(texti) {
       texti = String(texti || "").trim().slice(0, 1000);
       if (!texti || ivinnslu) return;
       spurt.classList.add("spjallar");
       saga.push({ role: "user", content: texti });
-      var g = document.createElement("div"); g.className = "sp-gestur"; g.textContent = texti; log.appendChild(g);
-      var h = document.createElement("div"); h.className = "sp-hugsar"; h.innerHTML = "<i></i><i></i><i></i>"; log.appendChild(h);
+      // hver spurning er ein lota: spurningin efst, svarið vinstra megin, spjöldin hægra megin
+      var lota = nytt("section", "sp-lota"), sp = nytt("div", "sp-spurning"), grind = nytt("div", "sp-grind");
+      var svar = nytt("div", "sp-svar"), hlid = nytt("aside", "sp-hlid"), bidur = nytt("div", "sp-bidur");
+      sp.appendChild(nytt("span", null, texti));
+      // afrit af fígúrunni með eigin auðkennum: frumritið er falið á meðan spjallað er og litastigar í földu svg teiknast ekki
+      var fig = spurt.querySelector("#spurt-figura svg");
+      if (fig) bidur.innerHTML = fig.outerHTML.replace(/\bid="([^"]+)"/g, 'id="$1-b"').replace(/url\(#([^)"]+)\)/g, "url(#$1-b)").replace(/href="#([^"]+)"/g, 'href="#$1-b"');
+      grind.appendChild(svar); grind.appendChild(hlid); lota.appendChild(sp); lota.appendChild(bidur); lota.appendChild(grind);
+      [].forEach.call(log.children, function (g) { g.style.minHeight = ""; });
+      log.appendChild(lota);
+      lota.style.minHeight = Math.max(0, svaedi.clientHeight - parseFloat(getComputedStyle(svaedi).paddingTop) - 30) + "px";
+      svaedi.scrollTo({ top: lota.offsetTop - parseFloat(getComputedStyle(svaedi).paddingTop), behavior: rolegt ? "auto" : "smooth" });
       reitur.value = ""; reitur.style.height = "auto";
-      var ctl = new AbortController(), allt = "", svar = null, lokid = false;
-      ivinnslu = ctl; stada(); nidur();
-      function synaSvar() { if (!svar) { h.remove(); svar = document.createElement("div"); svar.className = "sp-svar"; log.appendChild(svar); } birta(svar, allt); nidur(); }
-      fetch(API + "/api/spjall", { method: "POST", headers: { "content-type": "application/json" }, credentials: "omit", signal: ctl.signal, body: JSON.stringify({ messages: saga }) })
-        .then(function (r) {
-          if (!r.ok || !r.body) throw new Error("Tenging við spjallið brást.");
-          var les = r.body.getReader(), dec = new TextDecoder(), buf = "";
-          function lesa() {
-            return les.read().then(function (x) {
-              if (x.done) return;
-              buf += dec.decode(x.value, { stream: true });
-              var i;
-              while ((i = buf.indexOf("\n\n")) >= 0) {
-                var ev = buf.slice(0, i); buf = buf.slice(i + 2);
-                if (ev.indexOf("data:") !== 0) continue;
-                var d; try { d = JSON.parse(ev.slice(5)); } catch (er) { continue; }
-                if (d.t) { allt += d.t; synaSvar(); }
-                if (d.done) lokid = true;
-                if (d.villa) throw new Error(d.villa);
-              }
-              return lesa();
-            });
-          }
-          return lesa();
-        })
+      var ctl = new AbortController(), allt = "", lokid = false, synd = 0;
+      ivinnslu = ctl; stada();
+      function synaSvar(loka) {
+        var g = greina(allt);
+        if (g.hreint) { bidur.remove(); birta(svar, g.hreint); }
+        // spjöldin koma inn um leið og merkið er komið allt
+        for (; synd < g.spjold.length; synd++) {
+          var teg = g.spjold[synd][0], gildi = g.spjold[synd][1], sk = null;
+          if (teg === "verkefni") { var lyklar = gildi.split(",").map(function (k) { return k.trim(); }).filter(function (k) { return VERK[k]; }); if (lyklar.length) sk = verkefnaspjald(lyklar); else if (/uttekt/.test(gildi)) sk = uttektarspjald(); }
+          else if (teg === "teymi") sk = teymisspjald();
+          else if (teg === "uttekt") sk = uttektarspjald();
+          else if (teg === "samband") { var pk = postkassi(gildi, texti); lota.appendChild(pk); }
+          if (sk) { sk.style.setProperty("--n", hlid.children.length); hlid.appendChild(sk); }
+        }
+        if (loka && g.hreint && navigator.clipboard) {
+          var afrita = nytt("button", "sp-afrita", "Afrita svar"); afrita.type = "button";
+          afrita.addEventListener("click", function () { navigator.clipboard.writeText(g.hreint.replace(/\*\*/g, "")).then(function () { afrita.textContent = "Afritað"; setTimeout(function () { afrita.textContent = "Afrita svar"; }, 1800); }); });
+          svar.appendChild(afrita);
+        }
+      }
+      var lestur = AFLIFANDI
+        ? fetch(API + "/api/spjall", { method: "POST", headers: { "content-type": "application/json" }, credentials: "omit", signal: ctl.signal, body: JSON.stringify({ messages: saga }) })
+          .then(function (r) {
+            if (!r.ok || !r.body) throw new Error("Tenging við spjallið brást.");
+            var les = r.body.getReader(), dec = new TextDecoder(), buf = "";
+            function lesa() {
+              return les.read().then(function (x) {
+                if (x.done) return;
+                buf += dec.decode(x.value, { stream: true });
+                var i;
+                while ((i = buf.indexOf("\n\n")) >= 0) {
+                  var ev = buf.slice(0, i); buf = buf.slice(i + 2);
+                  if (ev.indexOf("data:") !== 0) continue;
+                  var d; try { d = JSON.parse(ev.slice(5)); } catch (er) { continue; }
+                  if (d.t) { allt += d.t; synaSvar(); }
+                  if (d.done) lokid = true;
+                  if (d.villa) throw new Error(d.villa);
+                }
+                return lesa();
+              });
+            }
+            return lesa();
+          })
+        : prufusvar(texti, ctl.signal, function (biti) { allt += biti; synaSvar(); }).then(function () { lokid = true; });
+      lestur
         .then(function () {
           if (!allt.trim() || !lokid) throw new Error("Svarið barst ekki allt. Reyndu aftur.");
-          saga.push({ role: "assistant", content: allt });
+          saga.push({ role: "assistant", content: allt }); synaSvar(true);
         })
         .catch(function (e) {
-          if (ctl.signal.aborted) { if (allt.trim()) saga.push({ role: "assistant", content: allt }); else { h.remove(); saga.pop(); } return; }
-          h.remove();
+          bidur.remove();
+          if (ctl.signal.aborted) { if (allt.trim()) saga.push({ role: "assistant", content: allt }); else { lota.remove(); saga.pop(); } return; }
           if (allt.trim()) { saga.push({ role: "assistant", content: allt }); return; }
           saga.pop();
-          var v = document.createElement("div"); v.className = "sp-villa";
-          v.textContent = (e instanceof TypeError || !e || !e.message) ? "Tenging við spjallið brást." : e.message;
-          if (location.hostname !== "reytal.is" && location.hostname !== "www.reytal.is") v.textContent += " Spjallið svarar aðeins á reytal.is, ekki í prufuútgáfunni.";
-          log.appendChild(v); nidur();
+          var v = nytt("div", "sp-villa", (e instanceof TypeError || !e || !e.message) ? "Tenging við spjallið brást." : e.message);
+          svar.appendChild(v);
         })
         .then(function () { ivinnslu = null; stada(); });
     }
