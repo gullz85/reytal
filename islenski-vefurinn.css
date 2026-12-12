@@ -1,0 +1,153 @@
+/* ═══ ÍSLENSKI VEFURINN (v2) ═══
+   Efni, gögn og skrifta eru af reytal.is/islenski-vefurinn (sjá islenski-vefurinn.js).
+   Útlitið er skrifað fyrir dökka grunninn: gögn í himinbláu, samhengi í daufu kremuðu,
+   texti alltaf í textalitum. Engar skillínur, bil og fletir skipta efninu. */
+.iv{position:relative;overflow-x:clip;padding:clamp(60px,8vw,130px) 0;}
+.iv-lykil{padding-top:clamp(30px,4vw,60px);}
+.iv .kafla-haus{margin-bottom:clamp(34px,4.4vw,64px);}
+.iv-inngangur{margin-top:clamp(16px,1.8vw,24px);font-size:clamp(17px,1.4vw,20px);line-height:1.55;font-weight:300;max-width:52ch;color:rgba(243,240,234,.84);}
+/* .birta kviknar úr skriftunni (.inn) því teljararnir hanga á henni */
+.birta{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform 1s cubic-bezier(.2,.7,.2,1);}
+.birta.inn{opacity:1;transform:none;}
+
+/* ─── hetjan ─── */
+.iv-hetja{position:relative;overflow-x:clip;min-height:100vh;min-height:100svh;display:grid;align-items:center;padding:clamp(110px,16vh,170px) 0 clamp(60px,9vh,100px);}
+.iv-hetja-grind{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(30px,5vw,90px);align-items:center;}
+.iv-hetja-texti{container-type:inline-size;min-width:0;}
+.iv-hetja .risi{font-size:clamp(42px,min(17.4cqw,19vh),200px);margin-top:0;}
+.iv-merki span{padding:9px 16px;}
+.tag.lifandi::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:#A9C77E;animation:lifandi 2.4s ease-in-out infinite;}
+@keyframes lifandi{0%,100%{box-shadow:0 0 0 0 rgba(169,199,126,.55);}50%{box-shadow:0 0 0 6px rgba(169,199,126,0);}}
+.iv-svid{min-width:0;}
+.svid{position:relative;width:100%;aspect-ratio:47/38;max-width:640px;margin:0 0 0 auto;}
+.svid canvas{position:absolute;inset:0;width:100%;height:100%;}
+.svid figcaption{position:absolute;left:0;right:0;top:calc(100% + 14px);display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 18px;
+  font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:rgba(243,240,234,.7);}
+.svid figcaption span{white-space:nowrap;}
+.svid figcaption i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--himinn);margin-right:7px;vertical-align:1px;}
+.svid figcaption i.dauf{background:rgba(243,240,234,.22);}
+@media (max-width:980px){
+  .iv-hetja{min-height:0;padding-bottom:clamp(70px,12vh,110px);}
+  .iv-hetja-grind{grid-template-columns:minmax(0,1fr);}
+  .svid{margin:clamp(10px,4vh,30px) auto 0;max-width:560px;}
+  .svid figcaption{justify-content:flex-start;}
+}
+
+/* ─── lykiltölur ─── */
+.kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(22px,3vw,48px);}
+.kpi .v{font-size:clamp(50px,6.6vw,112px);font-weight:200;line-height:.9;letter-spacing:0;margin-left:-.03em;}
+.kpi .l{margin-top:14px;font-size:clamp(15.5px,1.2vw,18px);line-height:1.45;font-weight:300;color:rgba(243,240,234,.82);max-width:22ch;}
+@media (max-width:860px){.kpi{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:34px;}}
+
+/* ─── kerfin: vafla sem stendur kyrr á meðan textinn skrollast ─── */
+.saga{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,110px);}
+.saga-mynd{position:sticky;top:clamp(100px,18vh,180px);align-self:start;}
+.vaffla{display:grid;grid-template-columns:repeat(10,1fr);gap:clamp(4px,.6vw,8px);max-width:500px;}
+.vaffla i{aspect-ratio:1;border-radius:24%;background:rgba(243,240,234,.13);transition:background-color .5s ease;transition-delay:calc(var(--i) * 5ms);}
+.vaffla[data-virk="allt"] i{background:rgba(243,240,234,.3);}
+.vaffla[data-virk="wp"] i[data-k="wp"],
+.vaffla[data-virk="sersmidad"] i[data-k="sersmidad"],
+.vaffla[data-virk="litil"] i[data-k="litil"],
+.vaffla[data-virk="annad"] i[data-k="annad"]{background:var(--himinn);}
+.vaffla-skyring{margin-top:16px;font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:rgba(243,240,234,.66);}
+.saga-skref .skref{min-height:72vh;display:flex;flex-direction:column;justify-content:center;opacity:.26;transition:opacity .5s ease;}
+.saga-skref .skref.virkt{opacity:1;}
+.saga-skref .skref:first-child{min-height:56vh;justify-content:flex-start;}
+.iv-titill{font-size:clamp(34px,4.4vw,76px);}
+.iv-titill span{display:block;}
+.skref .intro{margin-top:clamp(16px,1.8vw,24px);font-size:clamp(17px,1.4vw,20px);line-height:1.55;font-weight:300;max-width:44ch;color:rgba(243,240,234,.84);}
+.skref .stor{font-size:clamp(72px,9.4vw,160px);font-weight:200;line-height:.86;letter-spacing:-.02em;margin-left:-.04em;}
+.skref h3{margin-top:16px;font-size:clamp(24px,2.3vw,36px);font-weight:500;letter-spacing:-.02em;}
+.skref p:not(.intro){margin-top:10px;font-size:clamp(17px,1.35vw,20px);line-height:1.55;font-weight:300;max-width:40ch;color:rgba(243,240,234,.86);}
+.skref ul{list-style:none;margin-top:18px;display:grid;gap:6px;max-width:360px;}
+.skref li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:10px 16px;border-radius:12px;background:rgba(243,240,234,.07);font-size:17px;}
+.skref li span{font-family:'DM Mono',monospace;font-size:13.5px;color:var(--himinn);}
+@media (max-width:900px){
+  .saga{grid-template-columns:minmax(0,1fr);}
+  /* sími: lítil vafla fyrir miðju efst með móðufleti á bak við, textinn lesinn í neðri hlutanum */
+  .saga-mynd{top:64px;z-index:2;padding:12px 0 16px;}
+  .saga-mynd::before{content:'';position:absolute;z-index:-1;top:-64px;bottom:-34px;left:50%;width:100vw;translate:-50% 0;
+    background:rgba(7,38,50,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+    -webkit-mask:linear-gradient(transparent,#000 64px,#000 calc(100% - 48px),transparent);mask:linear-gradient(transparent,#000 64px,#000 calc(100% - 48px),transparent);}
+  .saga-mynd .vaffla{max-width:min(230px,60vw);margin:0 auto;gap:4px;}
+  .saga-mynd .vaffla-skyring{text-align:center;margin-top:12px;}
+  .saga-skref .skref{min-height:82vh;justify-content:flex-end;padding-bottom:9vh;}
+  .saga-skref .skref:first-child{min-height:60vh;justify-content:flex-start;padding:44px 0 0;}
+  .skref .stor{font-size:clamp(64px,19vw,100px);}
+}
+
+/* ─── það sem er að: hringir sem fyllast ─── */
+.hringir{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(22px,3vw,48px);}
+.hringur{margin:0;display:flex;flex-direction:column;gap:20px;}
+.hringur .h{position:relative;width:100%;max-width:230px;aspect-ratio:1;}
+.hringur svg{width:100%;height:100%;transform:rotate(-90deg);overflow:visible;}
+.hringur .spor{fill:none;stroke:rgba(243,240,234,.13);stroke-width:7;}
+.hringur .fylla{fill:none;stroke:var(--himinn);stroke-width:7;stroke-linecap:round;
+  stroke-dasharray:326.73;stroke-dashoffset:326.73;transition:stroke-dashoffset 1.8s cubic-bezier(.2,.7,.2,1);}
+.hringur .tala{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(36px,3.8vw,60px);font-weight:300;letter-spacing:-.015em;}
+.hringur figcaption{font-size:clamp(16px,1.25vw,18.5px);line-height:1.5;font-weight:300;max-width:26ch;color:rgba(243,240,234,.9);}
+.hringur figcaption small{display:block;margin-top:8px;font-family:'DM Mono',monospace;font-size:11.5px;letter-spacing:.04em;color:rgba(243,240,234,.62);}
+@media (max-width:900px){.hringir{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:40px;}}
+
+/* ─── innsýn: stórar tölur í röðum, flötur lýsist við bendil ─── */
+.listi{display:grid;gap:6px;}
+.listi article{display:grid;grid-template-columns:minmax(150px,300px) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:center;
+  margin-inline:clamp(-28px,-2vw,-14px);padding:clamp(20px,2.6vw,34px) clamp(14px,2vw,28px);border-radius:var(--hringur);transition:background .5s var(--ut),opacity .9s ease,transform 1s cubic-bezier(.2,.7,.2,1);}
+@media (hover:hover){.listi article:hover{background:rgba(243,240,234,.06);}}
+.listi .tala{font-size:clamp(54px,6.6vw,108px);font-weight:200;line-height:.9;letter-spacing:-.015em;color:var(--krem);}
+.listi h3{font-size:clamp(22px,2.1vw,32px);font-weight:500;letter-spacing:-.02em;line-height:1.15;}
+.listi p{margin-top:8px;font-size:clamp(16.5px,1.3vw,19px);line-height:1.55;font-weight:300;max-width:58ch;color:rgba(243,240,234,.84);}
+@media (max-width:700px){.listi article{grid-template-columns:minmax(0,1fr);gap:10px;margin-inline:0;padding-inline:0;}}
+
+/* ─── atvinnugreinar ─── */
+.greinar{display:grid;gap:26px;max-width:820px;}
+.grein .topp{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:10px;}
+.grein .topp span{font-size:clamp(18px,1.5vw,22px);font-weight:400;}
+.grein .topp b{font-family:'DM Mono',monospace;font-size:14px;font-weight:500;}
+.grein .lina{height:10px;border-radius:5px;background:rgba(243,240,234,.1);overflow:hidden;}
+.grein .lina i{display:block;height:100%;width:0;border-radius:5px;background:var(--himinn);transition:width 1.4s cubic-bezier(.2,.7,.2,1);}
+.greinar .grein:not(:first-child) .lina i{background:rgba(243,240,234,.42);}
+
+/* ─── hvar stendur þinn vefur ─── */
+.prufa{position:relative;overflow:hidden;isolation:isolate;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:center;
+  padding:clamp(30px,5vw,84px);border-radius:calc(var(--hringur) + 8px);background:linear-gradient(150deg,#14607a 0%,var(--navy) 55%,#08394a 100%);}
+.prufa::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+  background-image:radial-gradient(rgba(243,240,234,.16) 1.2px,transparent 1.3px);background-size:22px 22px;
+  -webkit-mask:radial-gradient(ellipse at 85% 30%,#000 0%,transparent 65%);mask:radial-gradient(ellipse at 85% 30%,#000 0%,transparent 65%);}
+.prufa h2{font-size:clamp(32px,4vw,66px);font-weight:300;line-height:1.02;letter-spacing:-.035em;max-width:12ch;}
+.prufa p{margin-top:clamp(16px,1.8vw,24px);font-size:clamp(17px,1.4vw,21px);line-height:1.5;font-weight:300;max-width:40ch;color:rgba(243,240,234,.9);}
+.prufa-form{display:flex;align-items:center;gap:8px;padding:8px 8px 8px 0;border-radius:999px;background:rgba(243,240,234,.08);box-shadow:inset 0 0 0 1px rgba(243,240,234,.32);
+  transition:box-shadow .45s var(--ut),background .45s var(--ut);}
+.prufa-form:focus-within{background:rgba(243,240,234,.12);box-shadow:inset 0 0 0 1.5px var(--himinn),0 0 0 7px rgba(156,199,212,.13);}
+.prufa-form input{flex:1 1 auto;min-width:0;height:56px;padding:0 10px 0 26px;border:0;outline:0;border-radius:999px;background:none;font:inherit;font-size:clamp(17px,1.4vw,19px);color:var(--krem);}
+.prufa-form input::placeholder{color:rgba(243,240,234,.5);}
+.prufa-form input:-webkit-autofill,.prufa-form input:-webkit-autofill:hover,.prufa-form input:-webkit-autofill:focus{
+  -webkit-text-fill-color:var(--krem);caret-color:var(--krem);-webkit-box-shadow:0 0 0 1000px transparent inset;transition:background-color 600000s 0s,color 600000s 0s;}
+.prufa-form .pilla{flex:none;height:56px;border:0;cursor:pointer;font-size:12.5px;padding-inline:clamp(18px,2vw,28px);}
+@media (max-width:860px){.prufa{grid-template-columns:minmax(0,1fr);}}
+@media (max-width:420px){.prufa-form input{padding-left:18px;height:52px;}.prufa-form .pilla{height:52px;padding-inline:16px;font-size:11.5px;}}
+
+/* ─── aðferð og tafla ─── */
+.iv-adferd{padding-bottom:clamp(70px,9vw,140px);}
+.adferd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,90px);align-items:start;}
+.adferd p{font-size:clamp(17px,1.35vw,20px);line-height:1.6;font-weight:300;color:rgba(243,240,234,.88);max-width:52ch;}
+.adferd p + p{margin-top:14px;}
+details.tafla summary{display:inline-flex;align-items:center;gap:10px;cursor:pointer;list-style:none;padding:11px 20px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(243,240,234,.4);
+  font-family:'DM Mono',monospace;font-size:12px;letter-spacing:.09em;text-transform:uppercase;transition:background .4s var(--ut),color .4s var(--ut);}
+details.tafla summary::-webkit-details-marker{display:none;}
+details.tafla summary::after{content:'+';font-size:16px;line-height:1;transition:rotate .4s var(--ut);}
+details.tafla[open] summary::after{rotate:45deg;}
+@media (hover:hover){details.tafla summary:hover{background:var(--krem);color:var(--navy);}}
+details.tafla table{width:100%;border-collapse:separate;border-spacing:0 4px;margin-top:18px;font-size:16px;}
+details.tafla th{text-align:left;padding:6px 14px;font-family:'DM Mono',monospace;font-size:11px;font-weight:400;letter-spacing:.09em;text-transform:uppercase;color:rgba(243,240,234,.62);}
+details.tafla td{padding:11px 14px;background:rgba(243,240,234,.06);}
+details.tafla td:first-child{border-radius:10px 0 0 10px;}
+details.tafla td:last-child{border-radius:0 10px 10px 0;}
+details.tafla .n{text-align:right;font-variant-numeric:tabular-nums;font-family:'DM Mono',monospace;font-size:13.5px;}
+@media (max-width:860px){.adferd{grid-template-columns:minmax(0,1fr);}}
+
+@media (prefers-reduced-motion:reduce){
+  .tag.lifandi::before{animation:none !important;}
+  .birta,.vaffla i,.hringur .fylla,.grein .lina i,.saga-skref .skref{transition:none !important;}
+  .birta{opacity:1;transform:none;}
+}

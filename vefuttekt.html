@@ -1,17 +1,9 @@
 <!DOCTYPE html>
 <html lang="is">
 <head>
-<script>/* REYTAL 8-bit: ræsing */try{if(localStorage.getItem("r8-hamur")==="8bit"&&!/[?&]r8=af/.test(location.search)&&!(matchMedia("(pointer:coarse)").matches&&Math.min(screen.width,screen.height)<600))document.documentElement.classList.add("r8-raesing")}catch(e){}</script>
-<style>html.r8-raesing body{visibility:hidden}html.r8-raesing{background:#000}</style>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<!-- Sett STRAX, á undan CSS: reglur sem fela efni fyrir innkomu eru bundnar
-     við html.js, svo þær taka aldrei gildi ef skriftur eru óvirkar. -->
-<script>document.documentElement.className+=" js";</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ókeypis vefúttekt - Greindu vefinn þinn - REYTAL</title>
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="description" content="Fáðu ókeypis vefúttekt á innan við mínútu. Við greinum tækni, hraða, öryggi, SEO og fleiri lykilþætti sem hafa áhrif á árangur vefsins.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://reytal.is/vefuttekt">
@@ -24,11 +16,14 @@
 <meta property="og:image:alt" content="REYTAL">
 <meta property="og:site_name" content="REYTAL">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#F3F0EA">
 <link rel="canonical" href="https://reytal.is/vefuttekt">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#062C38">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,200..800&family=DM+Mono:wght@400;500&display=swap">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-KZYV12RDN2"></script>
 <script>
@@ -37,660 +32,76 @@
   gtag('js', new Date());
   gtag('config', 'G-KZYV12RDN2');
 </script>
-
-<link rel="stylesheet" href="style.css?v=14">
-<link rel="stylesheet" href="reytal-ui.css?v=2">
-<style>
-  /* ── VEFÚTTEKT: lendingarsíða ────────────────────────────────────────
-     Sama myndmál og aðrar undirsíður (page-hero, wrap, btn-primary). Það
-     eina sem er nýtt hér er formið sjálft og stöðulistinn — og hann er
-     RAUNVERULEGUR: hvert skref kviknar þegar Wisdom segir að það sé búið,
-     ekki eftir tímamæli. Falsað prósentuhlutfall væri fljótlegra að smíða
-     og lygi í hvert einasta skipti. */
-  .top{position:relative;}
-  h1,h2{text-transform:uppercase;}
-  .page-hero{position:relative;padding:clamp(72px,11vh,128px) 0 clamp(40px,6vh,72px);}
-
-  h1{
-    font-family:'DM Sans',sans-serif;font-weight:700;
-    font-size:clamp(40px,6.5vw,104px);line-height:0.9;letter-spacing:-0.008em;
-    position:relative;z-index:1;
-    display:flex;flex-direction:column;align-items:flex-start;gap:0.05em;
-    margin-top:clamp(36px,6vw,88px);
-  }
-  h1 .accent{color:var(--navy);}
-  @media (max-width:620px){ h1{line-height:0.98;gap:0.08em;} }
-
-  .page-hero p.lede{
-    font-size:19px;line-height:1.6;color:#2a2a2a;max-width:580px;
-    margin-top:clamp(28px,4vh,40px);position:relative;z-index:1;
-  }
-
-  /* ── Formið ─────────────────────────────────────────────────────── */
-  .va-form{
-    position:relative;z-index:1;
-    margin-top:clamp(28px,4vh,40px);
-    display:flex;flex-wrap:wrap;gap:12px;align-items:stretch;
-    max-width:620px;
-  }
-  .va-field{flex:1 1 280px;display:block;position:relative;}
-  .va-field input{
-    width:100%;height:100%;min-height:54px;
-    padding:16px 20px;
-    font-family:'DM Sans',sans-serif;font-size:17px;color:var(--black);
-    background:rgba(255,255,255,0.55);
-    border:1px solid rgba(11,12,13,0.22);border-radius:999px;
-    transition:border-color .3s ease, background .3s ease, box-shadow .3s ease;
-  }
-  /* --grey á rjóma gefur aðeins 2,3:1 birtuskil og fellur á WCAG AA.
-     --slate er 4,0:1 og les vel án þess að keppa við innslegna textann. */
-  .va-field input::placeholder{color:var(--slate);opacity:1;}
-  .va-field input:focus{
-    outline:none;border-color:var(--navy);background:#fff;
-    box-shadow:0 0 0 4px rgba(13,70,89,0.10);
-  }
-  .va-form .btn-primary{min-height:54px;padding:16px 32px;}
-  .va-form .btn-primary:disabled{opacity:0.55;cursor:default;transform:none;}
-  /* Hunangsgildra: hvorki sýnileg né í flipa-röðinni. */
-  .va-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;}
-
-  .va-error{
-    margin-top:16px;max-width:620px;position:relative;z-index:1;
-    font-size:15px;line-height:1.55;color:#8a2b2b;
-  }
-
-  /* ── Stöðulistinn ───────────────────────────────────────────────── */
-  .va-status{
-    position:relative;z-index:1;max-width:620px;
-    margin-top:clamp(26px,4vh,36px);
-    padding:clamp(22px,3vh,28px) clamp(22px,3vw,30px);
-    border:1px solid rgba(11,12,13,0.14);border-radius:22px;
-    background:rgba(255,255,255,0.45);
-    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-  }
-  .va-steps{list-style:none;display:grid;gap:14px;}
-  .va-steps li{
-    display:flex;align-items:flex-start;gap:12px;
-    /* --slate (4,0:1) í stað --grey (2,3:1): skrefin sem eru ekki byrjuð
-       eiga að vera lágstemmd en samt læsileg */
-    font-size:15.5px;line-height:1.4;color:var(--slate);
-    transition:color .3s ease;
-  }
-  .va-steps .dot{
-    flex:0 0 auto;width:18px;height:18px;margin-top:1px;
-    border-radius:50%;border:1.5px solid rgba(11,12,13,0.22);
-    display:grid;place-items:center;
-    font-size:11px;line-height:1;color:transparent;
-    transition:border-color .3s ease, background .3s ease, color .3s ease;
-  }
-  .va-steps li[data-state="active"]{color:var(--black);font-weight:600;}
-  .va-steps li[data-state="active"] .dot{
-    border-color:var(--navy);
-    background:radial-gradient(circle at center, var(--navy) 38%, transparent 40%);
-    animation:va-pulse 1.6s ease-in-out infinite;
-  }
-  .va-steps li[data-state="done"]{color:var(--black);}
-  .va-steps li[data-state="done"] .dot{
-    border-color:var(--navy);background:var(--navy);color:var(--cream);
-  }
-  @keyframes va-pulse{
-    0%,100%{box-shadow:0 0 0 0 rgba(13,70,89,0.28);}
-    50%{box-shadow:0 0 0 7px rgba(13,70,89,0);}
-  }
-  @media (prefers-reduced-motion:reduce){
-    .va-steps li[data-state="active"] .dot{animation:none;}
-  }
-  .va-msg{
-    margin-top:18px;padding-top:16px;
-    border-top:1px solid rgba(11,12,13,0.10);
-    font-size:14.5px;line-height:1.55;color:#2a2a2a;
-  }
-  .va-msg a{color:var(--navy);font-weight:600;}
-
-  /* ── „Hvað færðu" ───────────────────────────────────────────────── */
-  .work{position:relative;z-index:1;padding:clamp(56px,8vh,96px) 0 clamp(96px,13vh,150px);}
-  .work-index{border-top:1px solid rgba(11,12,13,0.14);}
-  .work-row{
-    display:grid;grid-template-columns:1fr auto;
-    gap:clamp(20px,3vw,48px);align-items:start;
-    padding:clamp(26px,4vh,40px) 0;
-    border-bottom:1px solid rgba(11,12,13,0.14);
-    text-decoration:none;color:inherit;
-  }
-  .work-row h3{
-    font-family:'DM Sans',sans-serif;font-weight:700;
-    font-size:clamp(22px,3vw,36px);line-height:1.05;letter-spacing:-0.02em;
-  }
-  .work-row p{font-size:15px;line-height:1.6;color:#2a2a2a;max-width:560px;margin-top:10px;}
-  .work-tags{display:flex;flex-wrap:nowrap;gap:8px;justify-content:flex-end;padding-top:12px;}
-  .work-tag{
-    font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.04em;text-transform:uppercase;
-    border:1px solid rgba(11,12,13,0.22);border-radius:999px;padding:6px 14px;color:var(--navy);
-    white-space:nowrap;
-  }
-
-  .cta{position:relative;z-index:1;padding:0 0 clamp(96px,13vh,150px);}
-  .cta-box{
-    border-top:1px solid rgba(11,12,13,0.12);
-    padding-top:clamp(48px,7vh,72px);
-    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px;
-  }
-  .cta-box h2{
-    font-family:'DM Sans',sans-serif;font-weight:700;
-    font-size:clamp(24px,2.8vw,34px);letter-spacing:-0.01em;max-width:520px;
-  }
-
-  @media (max-width:760px){
-    .work-row{grid-template-columns:1fr;gap:8px;}
-    .work-tags{flex-wrap:wrap;justify-content:flex-start;padding-top:6px;}
-    .cta-box{flex-direction:column;align-items:flex-start;}
-    .va-form .btn-primary{width:100%;}
-  }
-
-  /* ── HERO Í TVEIMUR DÁLKUM: form vinstra megin, sýnishorn hægra ── */
-  .va-hero{
-    display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,0.9fr);
-    gap:clamp(36px,5vw,80px);align-items:center;
-    transition:grid-template-columns .5s cubic-bezier(.25,.6,.25,1);
-  }
-  @media (max-width:1080px){
-    .va-hero{grid-template-columns:1fr;}
-    .va-mock{max-width:460px;margin:clamp(32px,6vh,48px) auto 0;}
-  }
-
-  /* Meðan greiningin stendur yfir HVERFUR kortið EKKI. Það var fyrri
-     útfærslan og hún var röng: notandinn horfir á kortið þegar hann ýtir,
-     og ef það hverfur missir hann kjölfestuna á versta augnabliki. Í stað
-     þess breytist innihaldið - kortið verður beinagrindin af skýrslunni
-     sem er verið að smíða. */
-  .va-hero.is-scanning .va-mock{pointer-events:none;}
-  @media (prefers-reduced-motion:reduce){
-    .va-hero{transition:none;}
-  }
-
-  /* ── KORTIÐ Í VINNSLU ────────────────────────────────────────────
-     Krossfeid milli sýnishornsins og beinagrindarinnar. Bæði lögin liggja
-     hvort ofan á öðru í grind svo hæðin haldist og kortið hoppi ekki. */
-  .mock-card{display:grid;}
-  .mock-view,.mock-scan{grid-area:1/1;}
-  .mock-scan{
-    opacity:0;visibility:hidden;
-    transition:opacity .45s ease, visibility 0s linear .45s;
-  }
-  .mock-card.is-loading .mock-view{
-    opacity:0;visibility:hidden;
-    transition:opacity .35s ease, visibility 0s linear .35s;
-  }
-  .mock-card.is-loading .mock-scan{
-    opacity:1;visibility:visible;
-    transition:opacity .5s ease .15s, visibility 0s;
-  }
-  .mock-view{transition:opacity .35s ease;}
-
-  /* Beinagrindin speglar byggingu skýrslunnar: eitt stórt skor, fjórir
-     flokkar, þrjár línur. Skimmerið segir "í vinnslu" án þess að ljúga
-     til um hlutfall - við VITUM ekki hvað er langt komið. */
-  .scan-rows{display:grid;gap:9px;margin-top:clamp(18px,2.4vh,24px);}
-  .skel{
-    border-radius:12px;
-    background:linear-gradient(90deg,
-      rgba(11,12,13,0.05) 25%,
-      rgba(11,12,13,0.10) 37%,
-      rgba(11,12,13,0.05) 63%);
-    background-size:400% 100%;
-    animation:skelShine 1.5s ease-in-out infinite;
-  }
-  @keyframes skelShine{0%{background-position:100% 0;}100%{background-position:0 0;}}
-  @media (prefers-reduced-motion:reduce){
-    .skel{animation:none;background:rgba(11,12,13,0.07);}
-  }
-  .skel-row{height:42px;}
-  .scan-top{display:flex;align-items:center;gap:clamp(18px,2.4vw,28px);}
-  /* Óákveðinn hringur: snýst án þess að halda fram prósentu */
-  .scan-ring{
-    position:relative;flex:0 0 auto;
-    width:clamp(96px,10vw,124px);aspect-ratio:1;border-radius:50%;
-    background:conic-gradient(var(--navy) 0 25%, rgba(11,12,13,0.07) 25% 100%);
-    animation:scanSpin 1.1s linear infinite;
-  }
-  .scan-ring::before{content:'';position:absolute;inset:10px;background:#fff;border-radius:50%;}
-  @keyframes scanSpin{to{transform:rotate(360deg);}}
-  @media (prefers-reduced-motion:reduce){ .scan-ring{animation:none;} }
-  .scan-meta{min-width:0;}
-  .scan-meta h4{
-    font-family:'DM Sans',sans-serif;font-weight:700;
-    font-size:clamp(19px,2vw,23px);letter-spacing:-0.01em;
-  }
-  .scan-meta p{
-    font-size:14px;line-height:1.5;color:#2a2a2a;margin-top:6px;max-width:260px;
-  }
-  .scan-elapsed{
-    font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.06em;
-    text-transform:uppercase;color:var(--slate);margin-top:10px;
-  }
-  .mock-cats.is-skel .ring{background:none;}
-
-  /* stærra input: þetta er aðal-aðgerð síðunnar og á að líta þannig út */
-  .va-form{max-width:640px;}
-  .va-field input{
-    min-height:66px;
-    padding:20px 28px;
-    font-size:19px;
-  }
-  .va-form .btn-primary{min-height:66px;padding:20px 38px;font-size:17px;}
-
-  /* ── SÝNISHORN AF ÚTTEKT: teiknað í HTML/CSS, alltaf skarpt ────── */
-  /* perspective lengri en í litlu elementunum (1400px): sama halli, en
-     minni bjögun á stóru spjaldi með texta sem þarf að lesast */
-  .va-mock{position:relative;z-index:1;perspective:1400px;}
-  /* Hallinn er RANGSÆLIS: textinn er vinstra megin og kortið hægra megin,
-     svo brúnin sem snýr að textanum lækkar og kortið opnast á móti auganu
-     sem kemur úr lestrinum. Réttsælis halli hallar frá lesandanum og les
-     eins og kortið dragi sig undan.
-     1,2° en ekki meira: við þá gráðu les hallinn sem eðlilegur ófullkomleiki
-     frekar en meðvituð skreyting, sem er sterkara.
-     Snúningurinn er í eigin lagi (.mock-card) en innkoman í ytra lagi
-     (.va-mock) - annars myndu transformin tvö skrifa hvort yfir annað. */
-  .mock-card{
-    background:#fff;
-    border:1px solid rgba(11,12,13,0.10);
-    border-radius:24px;
-    box-shadow:0 24px 70px rgba(11,12,13,0.13);
-    padding:clamp(22px,2.6vw,32px);
-    /* hallinn og músarhreyfingin koma úr .u-tilt (reytal-ui.css) svo
-       sýnishornið sé hluti af sömu fjölskyldu og elementin á þjónustusíðunum */
-    transform-origin:50% 50%;
-  }
-
-  /* INNKOMA: kortið kemur inn frá hægri, örlítið neðar og minna, og sest
-     á sinn stað. Byrjunarstaðan er sett hér svo ekkert blikk sjáist áður
-     en JS nær að merkja það - .is-in tekur hana svo af.
-
-     Falda staðan er BUNDIN VIÐ html.js. Væri hún ótengd myndi kortið
-     hverfa alveg hjá þeim sem hafa JS slökkt eða ef skriftan bregst -
-     falið efni sem aldrei birtist er verri villa en engin hreyfing. */
-  html.js .va-mock{
-    opacity:0;
-    transform:translate(40px,26px) scale(0.94);
-  }
-  html.js .va-mock.is-in{opacity:1;transform:none;}
-
-  @media (prefers-reduced-motion:no-preference){
-    /* Aðeins opacity og transform eru animeruð - hvort tveggja keyrir á
-       skjákortinu og þvingar hvorki layout né paint. */
-    html.js .va-mock{
-      transition:opacity .7s cubic-bezier(.25,.7,.25,1),
-                 transform .9s cubic-bezier(.22,.85,.28,1);
-      will-change:opacity,transform;
-    }
-    /* will-change tekið af um leið og innkoman er búin: það heldur
-       compositing-lagi lifandi og á aldrei að standa varanlega. */
-    html.js .va-mock.is-in{will-change:auto;}
-
-  }
-  /* Í mobile fyllir spjaldið nær alla breiddina, og fullur halli (18°) ýtti
-     hægri brúninni út að skjábrún og skekkti textann. Mýkri halli þar. */
-  @media (max-width:760px){
-    .mock-card.u-tilt{animation-name:vaTiltSoft;}
-  }
-  @keyframes vaTiltSoft{0%,100%{transform:rotateX(8deg) rotateY(-7deg);}50%{transform:rotateX(10deg) rotateY(-3deg);}}
-  /* Enginn hreyfihrifning: kortið er einfaldlega á sínum stað strax. */
-  @media (prefers-reduced-motion:reduce){
-    html.js .va-mock{opacity:1;transform:none;}
-  }
-  .mock-head{
-    display:flex;align-items:center;gap:8px;
-    padding-bottom:16px;margin-bottom:20px;
-    border-bottom:1px solid rgba(11,12,13,0.10);
-  }
-  .mock-head .mdot{width:9px;height:9px;border-radius:50%;background:rgba(11,12,13,0.14);}
-  .mock-url{
-    font-family:'DM Mono',monospace;font-size:12px;letter-spacing:0.04em;
-    color:var(--slate);margin-left:8px;
-  }
-  .mock-badge{
-    margin-left:auto;
-    font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.08em;text-transform:uppercase;
-    color:var(--navy);border:1px solid rgba(11,12,13,0.22);border-radius:999px;
-    padding:5px 12px;white-space:nowrap;
-  }
-
-  .mock-score{display:flex;align-items:center;gap:clamp(18px,2.4vw,28px);}
-  .ring{
-    position:relative;border-radius:50%;
-    display:grid;place-items:center;
-    background:conic-gradient(var(--rc,var(--navy)) calc(var(--p)*1%), rgba(11,12,13,0.07) 0);
-  }
-  .ring::before{
-    content:'';position:absolute;inset:var(--rw,8px);
-    background:#fff;border-radius:50%;
-  }
-  .ring>span{position:relative;z-index:1;font-family:'DM Sans',sans-serif;font-weight:700;}
-  .ring-main{width:clamp(96px,10vw,124px);aspect-ratio:1;--rw:10px;}
-  .ring-main>span{font-size:clamp(30px,3vw,38px);letter-spacing:-0.02em;}
-  .mock-grade{
-    font-family:'DM Sans',sans-serif;font-weight:700;
-    font-size:clamp(19px,2vw,23px);letter-spacing:-0.01em;
-  }
-  .mock-grade-sub{font-size:14px;line-height:1.5;color:#2a2a2a;margin-top:6px;max-width:260px;}
-
-  .mock-cats{
-    display:grid;grid-template-columns:repeat(4,1fr);gap:12px;
-    margin-top:clamp(20px,2.6vh,26px);padding-top:clamp(18px,2.4vh,24px);
-    border-top:1px solid rgba(11,12,13,0.10);
-  }
-  .mock-cat{display:flex;flex-direction:column;align-items:center;gap:8px;}
-  .ring-sm{width:54px;aspect-ratio:1;--rw:6px;}
-  .ring-sm>span{font-size:15px;}
-  .mock-cat b{
-    font-family:'DM Mono',monospace;font-weight:400;
-    font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:var(--slate);
-  }
-
-  .mock-findings{display:grid;gap:9px;margin-top:clamp(18px,2.4vh,24px);}
-  .mock-find{
-    display:flex;align-items:center;gap:10px;
-    font-size:13.5px;line-height:1.4;color:#2a2a2a;
-    border:1px solid rgba(11,12,13,0.08);border-radius:12px;
-    padding:10px 14px;background:rgba(243,240,234,0.5);
-  }
-  .mock-find .fi{
-    flex:0 0 auto;width:18px;height:18px;border-radius:50%;
-    display:grid;place-items:center;font-size:10.5px;font-weight:700;
-  }
-  .mock-find.ok .fi{background:var(--navy);color:var(--cream);}
-  .mock-find.warn .fi{background:#C68A2D;color:#fff;}
-
-
-  /* ── SVONA VIRKAR ÞAÐ: þrjú skref með stórum mono-tölum ────────── */
-  .how{position:relative;z-index:1;padding:clamp(72px,10vh,120px) 0 0;}
-  .how-grid{
-    display:grid;grid-template-columns:repeat(3,1fr);
-    gap:clamp(20px,3vw,36px);
-    margin-top:clamp(36px,5vh,52px);
-  }
-  /* sama uppskrift og elementin á þjónustusíðunum: hvít plata, element
-     á rjómalitum fleti efst, texti undir */
-  .how-card{
-    position:relative;display:flex;flex-direction:column;
-    background:#fff;border:1px solid rgba(11,12,13,.08);border-radius:22px;
-    padding:clamp(12px,1.2vw,14px) clamp(12px,1.2vw,14px) clamp(24px,2.6vw,30px);
-    box-shadow:0 18px 40px rgba(11,12,13,.06);
-  }
-  .how-el{
-    position:relative;aspect-ratio:4/3;border-radius:14px;background:var(--cream);
-    display:grid;place-items:center;overflow:hidden;perspective:900px;
-  }
-  .how-el .u-gauge{width:52%;}
-  .how-el .u-rank{width:58%;}
-  .how-el .u-lock{width:62%;}
-  .how-card .num,.how-card h3,.how-card p{padding:0 clamp(12px,1.4vw,18px);}
-  .how-card .num{
-    font-family:'DM Mono',monospace;font-size:11.5px;letter-spacing:0.1em;text-transform:uppercase;
-    color:var(--slate);margin-top:clamp(20px,2.4vw,26px);
-  }
-  .how-card h3{
-    font-family:'DM Sans',sans-serif;font-weight:700;
-    font-size:clamp(19px,2vw,24px);letter-spacing:-0.01em;
-    margin-top:10px;color:var(--black);
-  }
-  .how-card p{font-size:15px;line-height:1.6;color:#2a2a2a;margin-top:10px;}
-  @media (max-width:860px){ .how-grid{grid-template-columns:1fr;} }
-
-  .section-head{max-width:640px;}
-  .section-head h2{
-    font-family:'DM Sans',sans-serif;font-weight:700;
-    font-size:clamp(26px,3vw,38px);line-height:1.1;letter-spacing:-0.01em;
-    margin-top:14px;
-  }
-  .section-head p{font-size:16.5px;line-height:1.65;color:#2a2a2a;margin-top:16px;}
-
-  /* ── TRAUST + SKREF: dökkt, stórt spjald sem rýfur takt síðunnar - talan
-     telur upp vinstra megin, skrefin stór hægra megin með tengilínu. Talan
-     er RAUNVERULEG: fjöldi .is-vefsvæða í gagnasafni Wisdom, ekki
-     uppspunnin úttektartala. ── */
-  .trust{position:relative;z-index:1;padding:clamp(80px,11vh,130px) 0;overflow:hidden;}
-  .trust-panel{
-    position:relative;overflow:hidden;
-    background:var(--navy);color:var(--cream);
-    border-radius:clamp(24px,3vw,40px);
-    padding:clamp(48px,7vw,88px) clamp(28px,6vw,72px);
-  }
-  /* mjúkur ljómi ofan í dökka spjaldinu svo það sé aldrei alveg flatt */
-  .trust-panel::before{
-    content:'';position:absolute;inset:0;pointer-events:none;
-    background:
-      radial-gradient(560px 420px at 8% 0%, rgba(76,124,147,0.55), transparent 60%),
-      radial-gradient(500px 500px at 100% 100%, rgba(190,191,166,0.20), transparent 65%);
-  }
-  .trust-split{
-    position:relative;z-index:1;
-    display:grid;grid-template-columns:minmax(0,0.95fr) minmax(0,1.05fr);
-    gap:clamp(40px,5vw,80px);align-items:center;
-  }
-  @media (max-width:860px){
-    .trust-split{grid-template-columns:1fr;gap:clamp(44px,7vh,64px);}
-  }
-  .trust-stat{position:relative;}
-  .trust-stat .eyebrow{color:rgba(243,240,234,0.65);}
-  .trust-stat .eyebrow::before{background:var(--sage);}
-  .trust-stat .num{
-    font-family:'DM Sans',sans-serif;font-weight:700;
-    /* letrið verður alltaf að passa í dálkinn (um 40% af rammanum) - ekki
-       bara vw, annars sker overflow:hidden á rammanum töluna af */
-    font-size:clamp(40px,5.6vw,88px);line-height:0.9;letter-spacing:-0.03em;
-    white-space:nowrap;margin-top:10px;
-    background:linear-gradient(180deg,#fff, var(--sage) 130%);
-    -webkit-background-clip:text;background-clip:text;color:transparent;
-  }
-  .trust-stat p{
-    font-size:17.5px;line-height:1.6;color:rgba(243,240,234,0.82);
-    max-width:360px;margin-top:16px;
-  }
-  /* „pro"-stimpillinn: lítið vottunarmerki sem gefur tölunni faglegt vægi */
-  .trust-badge{
-    display:inline-flex;align-items:center;gap:9px;
-    margin-top:20px;padding:9px 16px 9px 10px;
-    border:1px solid rgba(190,191,166,0.45);border-radius:999px;
-    background:rgba(190,191,166,0.08);
-  }
-  .trust-badge svg{
-    flex:0 0 auto;width:19px;height:19px;
-    background:var(--sage);border-radius:50%;
-    fill:var(--navy);padding:3px;box-sizing:border-box;
-  }
-  .trust-badge span{
-    font-family:'DM Mono',monospace;font-size:11.5px;letter-spacing:0.06em;text-transform:uppercase;
-    color:var(--cream);
-  }
-  .trust-steps{
-    list-style:none;display:grid;gap:0;
-    position:relative;
-  }
-  .trust-steps li{
-    display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:start;
-    padding:clamp(18px,2.4vh,26px) 0;
-    position:relative;
-  }
-  .trust-steps li + li{border-top:1px solid rgba(243,240,234,0.14);}
-  .trust-steps .snum{
-    font-family:'DM Sans',sans-serif;font-weight:700;
-    font-size:clamp(38px,4.6vw,60px);line-height:1;letter-spacing:-0.02em;
-    color:rgba(243,240,234,0.28);
-    transition:color .3s ease;
-  }
-  .trust-steps li:hover .snum{color:var(--sage);}
-  .trust-steps h3{
-    font-family:'DM Sans',sans-serif;font-weight:700;
-    font-size:clamp(20px,2.3vw,27px);letter-spacing:-0.01em;
-    color:var(--cream);
-  }
-  .trust-steps p{font-size:15.5px;line-height:1.6;color:rgba(243,240,234,0.72);margin-top:8px;max-width:440px;}
-  /* ── ÍSLENSKI VEFURINN: hlekkur á markaðssíðuna, lifandi úr Wisdom ── */
-  .trust-iv{display:inline-flex;align-items:center;gap:10px;margin-top:18px;margin-left:14px;
-    font-family:'DM Mono',monospace;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;
-    color:var(--cream);text-decoration:none;border-bottom:1px solid rgba(190,191,166,.45);padding-bottom:4px;
-    transition:border-color .3s ease,gap .3s ease;}
-  .trust-iv:hover{border-color:var(--cream);gap:14px;}
-  .trust-iv svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6;}
-
-  .ivk-band{position:relative;z-index:1;padding:clamp(72px,10vh,120px) 0 0;}
-  .ivk{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(36px,6vw,96px);align-items:center;
-    padding:clamp(40px,6vw,76px) clamp(26px,5vw,72px);border-radius:clamp(24px,3vw,40px);
-    background:linear-gradient(135deg,#ECE8DF 0%,#F6F3ED 55%,#E9E6DA 100%);
-    border:1px solid rgba(13,70,89,.10);color:var(--black);text-decoration:none;overflow:hidden;isolation:isolate;
-    transition:box-shadow .5s ease,transform .5s cubic-bezier(.2,.7,.2,1);}
-  /* ljóminn sem fylgir músinni: fastur 840×640 flötur sem er FÆRÐUR (transform), ekki
-     málaður upp á nýtt. Áður var hallinn 180% af kortinu og málaður aftur við hverja
-     hreyfingu, sem hægði á skrollinu yfir kaflanum */
-  .ivk::before{content:'';position:absolute;left:0;top:0;width:840px;height:640px;z-index:-1;pointer-events:none;
-    background:radial-gradient(closest-side,rgba(76,124,147,.16),transparent 70%);
-    transform:translate3d(calc(var(--mx,860px) - 420px),calc(var(--my,160px) - 320px),0);will-change:transform;}
-  .ivk:hover{box-shadow:0 30px 70px -40px rgba(13,70,89,.45);transform:translateY(-3px);}
-  .ivk .eyebrow{display:flex;align-items:center;gap:10px;}
-  .ivk .nytt{font-family:'DM Mono',monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
-    padding:4px 9px;border-radius:999px;background:var(--navy);color:var(--cream);}
-  .ivk h2{margin-top:16px;font-size:clamp(34px,4.2vw,60px);line-height:.98;letter-spacing:-.025em;max-width:13ch;}
-  .ivk p{font-size:18px;line-height:1.6;color:#2a2a2a;max-width:46ch;margin-top:18px;}
-  .ivk p b{font-weight:600;color:var(--navy);font-variant-numeric:tabular-nums;}
-  .ivk-hlekkur{display:inline-flex;align-items:center;gap:12px;margin-top:28px;
-    font-family:'DM Mono',monospace;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--navy);}
-  .ivk-hlekkur i{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:1px solid rgba(13,70,89,.35);
-    transition:background .35s ease,border-color .35s ease,transform .45s cubic-bezier(.2,.7,.2,1);}
-  .ivk-hlekkur svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;transition:transform .45s cubic-bezier(.2,.7,.2,1);}
-  .ivk:hover .ivk-hlekkur i{background:var(--navy);border-color:var(--navy);color:var(--cream);}
-  .ivk:hover .ivk-hlekkur svg{transform:translateX(3px);}
-  .ivk-mynd{position:relative;}
-  /* vafflan birtist sem EIN heild (gegnsæi og hliðrun á eigin lagi, sem skjákortið
-     sér um). Áður hreyfðust 100 reitir hver um sig og það hökti í skrollinu */
-  .ivk-vaffla{display:grid;grid-template-columns:repeat(10,1fr);gap:clamp(4px,.55vw,7px);max-width:360px;margin-left:auto;
-    opacity:0;transform:translate3d(0,18px,0);will-change:transform,opacity;
-    transition:opacity .9s ease,transform 1.1s cubic-bezier(.2,.7,.2,1);}
-  .ivk.inn .ivk-vaffla{opacity:1;transform:none;}
-  .ivk-vaffla i{aspect-ratio:1;border-radius:clamp(3px,.45vw,5px);background:#D9D4C7;
-    transition:transform .6s cubic-bezier(.2,.8,.2,1.2);}
-  .ivk.inn .ivk-vaffla i[data-k="wp"]{background:var(--navy);}
-  .ivk.inn .ivk-vaffla i[data-k="sersmidad"]{background:var(--slate);}
-  .ivk.inn .ivk-vaffla i[data-k="litil"]{background:var(--sage);}
-  .ivk:hover .ivk-vaffla i[data-k="wp"]{transform:scale(.86);transition-delay:calc(var(--i) * 4ms);}
-  .ivk-skyring{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:flex-end;max-width:440px;margin:16px 0 0 auto;
-    font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.04em;color:#555;}
-  .ivk-skyring span{display:inline-flex;align-items:center;gap:7px;}
-  .ivk-skyring span::before{content:'';width:9px;height:9px;border-radius:2px;background:var(--c);}
-  @media (max-width:860px){
-    .ivk{grid-template-columns:1fr;}
-    .ivk-vaffla,.ivk-skyring{margin-left:0;justify-content:flex-start;}
-  }
-  @media (prefers-reduced-motion:reduce){
-    .ivk,.ivk-vaffla,.ivk-vaffla i,.ivk-hlekkur svg{transition:none !important;}
-    .ivk-vaffla{opacity:1;transform:none;}
-  }
-</style>
-
-
-<style>
-  /* JÓL (1. des. til 6. jan.): snjóskafl á merkinu; html.jol er sett í <head> eftir dagsetningu */
-  .snjoskafl{display:none;}
-  html.jol .snjoskafl{display:block;}
-  .snjoskafl path{vector-effect:non-scaling-stroke;}
-</style>
-<script>
-// jólaskraut 1. desember til 6. janúar (?jol=1 sýnir það utan tímabils, til prófunar)
-(function(){ var n = new Date(), m = n.getMonth(), d = n.getDate();
-  if (m === 11 || (m === 0 && d <= 6) || /[?&]jol=1/.test(location.search)) document.documentElement.classList.add('jol'); })();
-</script>
+<link rel="stylesheet" href="/stilar.css?v=1212x">
+<link rel="stylesheet" href="/vefuttekt.css?v=1212x">
 </head>
-<body class="tone-orange">
+<body>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="markStack" viewBox="0 0 23.19 18.89">
-    <g id="sT">
-      <path d="M14.83,18.89v-1.81h3.17s0-6.73,0-6.73h2.03v6.73s3.17,0,3.17,0v1.81h-8.36Z"/>
-      <path d="M9.37,10.35l.5,1.49h3.55l.49-1.49h2.07l-3.14,8.54h-2.41l-3.21-8.54h2.15ZM12.86,13.53h-2.41l.49,1.46c.15.43.39,1.15.72,2.16.42-1.3.66-2.02.71-2.16l.49-1.46Z"/>
-      <path d="M3.91,12.16H0v-1.81h5.94v8.54h-2.03v-6.73Z"/>
-    </g>
-    <g id="sR">
-      <path d="M7.03,7.62c0,.38.09.69.24.92h-2.09c-.13-.24-.2-.55-.2-.94l-.04-.96c-.02-.47-.12-.8-.32-.98-.2-.18-.51-.27-.94-.27h-1.66v3.14H0V0h4.04c1,0,1.77.22,2.3.67s.8,1.05.8,1.8c0,.98-.46,1.66-1.38,2.03.44.14.75.36.92.66.17.3.27.72.29,1.26l.06,1.2ZM2.03,3.87h1.79c.39,0,.7-.1.91-.29.22-.2.32-.48.32-.85,0-.74-.42-1.12-1.27-1.12h-1.75v2.25Z"/>
-      <path d="M14.25,1.81h-4.1v1.55h3.38v1.7h-3.38v1.67h4.09v1.81h-6.11V0h6.13v1.81Z"/>
-      <path d="M20.96,0h2.23l-3.17,5.22v3.32h-2.03v-3.32L14.8,0h2.29l1.97,3.36,1.91-3.36Z"/>
-      <path d="M16.65,7.31c.15.14.22.31.22.52s-.07.37-.22.51c-.15.14-.33.21-.53.21s-.39-.07-.54-.21c-.15-.14-.22-.31-.22-.51s.07-.38.22-.52c.15-.14.33-.21.54-.21s.39.07.53.21ZM16.53,8.23c.11-.11.16-.24.16-.4s-.05-.3-.16-.41c-.11-.11-.25-.16-.41-.16s-.3.05-.41.16c-.11.11-.17.24-.17.41s.06.3.17.4c.11.11.25.16.41.16s.3-.05.41-.16ZM16.44,8.1s.01.07.03.09h-.21s-.02-.06-.02-.09v-.08s-.01-.06-.03-.07c-.01-.01-.04-.02-.07-.02h-.12v.26h-.2v-.74h.35c.09,0,.15.02.2.06s.07.09.07.16c0,.08-.03.13-.1.17.06.03.09.08.09.16v.1ZM16.02,7.78h.13c.06,0,.09-.03.09-.08s-.03-.08-.09-.08h-.13v.16Z"/>
-    </g>
-  </symbol>
-  <symbol id="markWide" viewBox="0 0 46.38 8.54">
-    <g>
-      <path d="M7.03,7.62c0,.38.09.69.24.92h-2.09c-.13-.24-.2-.55-.2-.94l-.04-.96c-.02-.47-.12-.8-.32-.98-.2-.18-.51-.27-.94-.27h-1.66v3.14H0V0h4.04c1,0,1.77.22,2.3.67s.8,1.05.8,1.8c0,.98-.46,1.66-1.38,2.03.44.14.75.36.92.66.17.3.27.72.29,1.26l.06,1.2ZM2.03,3.87h1.79c.39,0,.7-.1.91-.29.22-.2.32-.48.32-.85,0-.74-.42-1.12-1.27-1.12h-1.75v2.25Z"/>
-      <path d="M14.25,1.81h-4.1v1.55h3.38v1.7h-3.38v1.67h4.09v1.81h-6.11V0h6.13v1.81Z"/>
-      <path d="M20.96,0h2.23l-3.17,5.22v3.32h-2.03v-3.32L14.8,0h2.29l1.97,3.36,1.91-3.36Z"/>
-      <path d="M16.65,7.31c.15.14.22.31.22.52s-.07.37-.22.51c-.15.14-.33.21-.53.21s-.39-.07-.54-.21c-.15-.14-.22-.31-.22-.51s.07-.38.22-.52c.15-.14.33-.21.54-.21s.39.07.53.21ZM16.53,8.23c.11-.11.16-.24.16-.4s-.05-.3-.16-.41c-.11-.11-.25-.16-.41-.16s-.3.05-.41.16c-.11.11-.17.24-.17.41s.06.3.17.4c.11.11.25.16.41.16s.3-.05.41-.16ZM16.44,8.1s.01.07.03.09h-.21s-.02-.06-.02-.09v-.08s-.01-.06-.03-.07c-.01-.01-.04-.02-.07-.02h-.12v.26h-.2v-.74h.35c.09,0,.15.02.2.06s.07.09.07.16c0,.08-.03.13-.1.17.06.03.09.08.09.16v.1ZM16.02,7.78h.13c.06,0,.09-.03.09-.08s-.03-.08-.09-.08h-.13v.16Z"/>
-    </g>
-    <g transform="translate(23.19,-10.35)">
-      <path d="M14.83,18.89v-1.81h3.17s0-6.73,0-6.73h2.03v6.73s3.17,0,3.17,0v1.81h-8.36Z"/>
-      <path d="M9.37,10.35l.5,1.49h3.55l.49-1.49h2.07l-3.14,8.54h-2.41l-3.21-8.54h2.15ZM12.86,13.53h-2.41l.49,1.46c.15.43.39,1.15.72,2.16.42-1.3.66-2.02.71-2.16l.49-1.46Z"/>
-      <path d="M3.91,12.16H0v-1.81h5.94v8.54h-2.03v-6.73Z"/>
-    </g>
-  </symbol>
-</svg>
-
-<!-- SPLASH: síðuskipta-skjár -->
-<div class="splash" id="splashB" aria-hidden="true">
-  <svg class="splash-mark" viewBox="0 0 23.19 18.89"><use href="#markStack"/></svg>
-  <div class="splash-bar"><span></span></div>
+<!-- Bakgrunnur: hægfara litaský og korn, fast á bak við allt -->
+<div class="bakgrunnur" aria-hidden="true">
+  <i class="sky sky1"></i><i class="sky sky2"></i><i class="sky sky3"></i>
+  <i class="ljosblettur"></i>
+  <svg class="sidu-form" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g class="sf" style="--i:0;--hr:.35"><path class="sf-blettur" d="M-120 -80H820C760 110 580 210 400 300 220 390 70 500-120 560Z"/></g>
+    <g class="sf" style="--i:1;--hr:.7"><path class="sf-bordi" pathLength="1" d="M-160 1040C160 700 380 330 720 210S1290 250 1600-120"/></g>
+    <g class="sf" style="--i:2;--hr:1.1"><circle class="sf-hringur" cx="1170" cy="-10" r="170"/></g>
+  </svg>
+  <svg class="korn"><filter id="kornsia"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0"/></filter><rect width="100%" height="100%" filter="url(#kornsia)"/></svg>
 </div>
 
-
-<!-- FARSÍMAVALMYND -->
-<div class="mobile-menu" id="mobileMenu">
-  <button class="menu-close" id="menuClose" aria-label="Loka valmynd">Loka</button>
-  <a href="/">Heim</a>
-  <a href="/thjonusta">Þjónusta</a>
-  <a href="/verkefni">Verkefni</a>
-  <a href="/vefuttekt" class="active">Vefúttekt</a>
-  <a href="/um-okkur">Um okkur</a>
-</div>
-<div class="site">
-<div class="top">
-  <div class="orb"><div class="blob"></div></div>
-<header>
-  <nav class="wrap">
-    <a href="/" class="logo-mark" aria-label="REYTAL">
-      <svg viewBox="0 0 23.19 18.89" style="overflow:visible">
-        <g class="snjoskafl" fill="#fff" stroke="#BDB8AE" stroke-width="1" vector-effect="non-scaling-stroke" stroke-linejoin="round">
-          <path d="M-.45.3C-.3-1.5 1.5-2.2 3.1-1.75 4.8-2.4 6.9-1.85 7.3.1c.1.6-.3.9-.8.8-.4.6-1.2.6-1.5.05-1 .25-1.9.15-2.6.3-.5.55-1.4.45-1.6-.15C.3 1.1-.5.9-.45.3Z"/>
-          <path d="M7.8.3C8-1.5 9.8-2.05 11.2-1.6c1.6-.6 3.3-.1 3.45 1.6.05.6-.35.95-.85.85-.4.6-1.2.55-1.4 0-.9.25-1.9.2-2.6.35-.4.6-1.3.5-1.45-.05C7.95 1.1 7.75.8 7.8.3Z"/>
-          <path d="M14.5.35c.15-1.35 1.7-1.95 3-1.25.55.35.45 1.1-.05 1.25-.3.5-1 .45-1.2.05-.6.1-1.1.2-1.45.25-.25.05-.35-.1-.3-.3Z"/>
-          <path d="M20.65.35c.2-1.4 1.75-1.85 2.9-1.05.45.4.3 1.1-.2 1.2-.6.1-1 .5-1.4.1-.5.05-1 .1-1.25 0-.1-.05-.1-.15-.05-.25Z"/>
-        </g>
-        <path d="M14.83,18.89v-1.81h3.17s0-6.73,0-6.73h2.03v6.73s3.17,0,3.17,0v1.81h-8.36Z"/>
-        <path d="M9.37,10.35l.5,1.49h3.55l.49-1.49h2.07l-3.14,8.54h-2.41l-3.21-8.54h2.15ZM12.86,13.53h-2.41l.49,1.46c.15.43.39,1.15.72,2.16.42-1.3.66-2.02.71-2.16l.49-1.46Z"/>
-        <path d="M3.91,12.16H0v-1.81h5.94v8.54h-2.03v-6.73Z"/>
-        <path d="M7.03,7.62c0,.38.09.69.24.92h-2.09c-.13-.24-.2-.55-.2-.94l-.04-.96c-.02-.47-.12-.8-.32-.98-.2-.18-.51-.27-.94-.27h-1.66v3.14H0V0h4.04c1,0,1.77.22,2.3.67s.8,1.05.8,1.8c0,.98-.46,1.66-1.38,2.03.44.14.75.36.92.66.17.3.27.72.29,1.26l.06,1.2ZM2.03,3.87h1.79c.39,0,.7-.1.91-.29.22-.2.32-.48.32-.85,0-.74-.42-1.12-1.27-1.12h-1.75v2.25Z"/>
-        <path d="M14.25,1.81h-4.1v1.55h3.38v1.7h-3.38v1.67h4.09v1.81h-6.11V0h6.13v1.81Z"/>
-        <path d="M20.96,0h2.23l-3.17,5.22v3.32h-2.03v-3.32L14.8,0h2.29l1.97,3.36,1.91-3.36Z"/>
-        <path d="M16.65,7.31c.15.14.22.31.22.52s-.07.37-.22.51c-.15.14-.33.21-.53.21s-.39-.07-.54-.21c-.15-.14-.22-.31-.22-.51s.07-.38.22-.52c.15-.14.33-.21.54-.21s.39.07.53.21ZM16.53,8.23c.11-.11.16-.24.16-.4s-.05-.3-.16-.41c-.11-.11-.25-.16-.41-.16s-.3.05-.41.16c-.11.11-.17.24-.17.41s.06.3.17.4c.11.11.25.16.41.16s.3-.05.41-.16ZM16.44,8.1s.01.07.03.09h-.21s-.02-.06-.02-.09v-.08s-.01-.06-.03-.07c-.01-.01-.04-.02-.07-.02h-.12v.26h-.2v-.74h.35c.09,0,.15.02.2.06s.07.09.07.16c0,.08-.03.13-.1.17.06.03.09.08.09.16v.1ZM16.02,7.78h.13c.06,0,.09-.03.09-.08s-.03-.08-.09-.08h-.13v.16Z"/>
-      </svg>
-    </a>
-    <ul>
-      <li><a href="/">Heim</a></li>
-      <li><a href="/thjonusta">Þjónusta</a></li>
-      <li><a href="/verkefni">Verkefni</a></li>
-      <li><a href="/vefuttekt" class="active">Vefúttekt</a></li>
-      <li><a href="/um-okkur">Um okkur</a></li>
-    </ul>
-    <button class="menu-btn" id="menuBtn" aria-label="Opna valmynd">Valmynd</button>
+<!-- ═══ HAUS ═══ -->
+<header class="haus" id="haus">
+  <a href="/" class="haus-merki" aria-label="REYTAL, forsíða">
+    <svg viewBox="-.5 -.5 24.2 19.9" class="merki-lina" aria-hidden="true">
+      <path pathLength="1" style="--i:0" d="M7.03,7.62c0,.38.09.69.24.92h-2.09c-.13-.24-.2-.55-.2-.94l-.04-.96c-.02-.47-.12-.8-.32-.98-.2-.18-.51-.27-.94-.27h-1.66v3.14H0V0h4.04c1,0,1.77.22,2.3.67s.8,1.05.8,1.8c0,.98-.46,1.66-1.38,2.03.44.14.75.36.92.66.17.3.27.72.29,1.26l.06,1.2ZM2.03,3.87h1.79c.39,0,.7-.1.91-.29.22-.2.32-.48.32-.85,0-.74-.42-1.12-1.27-1.12h-1.75v2.25Z"/>
+      <path pathLength="1" style="--i:1" d="M14.25,1.81h-4.1v1.55h3.38v1.7h-3.38v1.67h4.09v1.81h-6.11V0h6.13v1.81Z"/>
+      <path pathLength="1" style="--i:2" d="M20.96,0h2.23l-3.17,5.22v3.32h-2.03v-3.32L14.8,0h2.29l1.97,3.36,1.91-3.36Z"/>
+      <path pathLength="1" style="--i:3" d="M3.91,12.16H0v-1.81h5.94v8.54h-2.03v-6.73Z"/>
+      <path pathLength="1" style="--i:4" d="M9.37,10.35l.5,1.49h3.55l.49-1.49h2.07l-3.14,8.54h-2.41l-3.21-8.54h2.15ZM12.86,13.53h-2.41l.49,1.46c.15.43.39,1.15.72,2.16.42-1.3.66-2.02.71-2.16l.49-1.46Z"/>
+      <path pathLength="1" style="--i:5" d="M14.83,18.89v-1.81h3.17s0-6.73,0-6.73h2.03v6.73s3.17,0,3.17,0v1.81h-8.36Z"/>
+    </svg>
+  </a>
+  <nav class="haus-valmynd" aria-label="Aðalvalmynd">
+    <a href="/thjonusta">Þjónusta</a>
+    <a href="/verkefni">Verkefni</a>
+    <a href="/vefuttekt" aria-current="page">Vefúttekt</a>
+    <a href="/um-okkur">Um okkur</a>
   </nav>
+  <a class="pilla pilla-ljos haus-samband" href="mailto:hallo@reytal.is"><span>Hafa samband</span></a>
+  <button class="valmyndarhnappur" id="valmyndarhnappur" aria-expanded="false" aria-controls="valmynd" aria-label="Opna valmynd">
+    <i></i><i></i><i></i>
+  </button>
 </header>
 
-<section class="page-hero">
-  <div class="wrap">
-    <div class="va-hero">
-    <div class="va-hero-main">
-    <h1><span>Sjáðu</span><span>stöðuna</span></h1>
-    <p class="lede">
-      Sláðu inn vefinn þinn. Greiningarvél okkar les hann, mælir tækni, hraða,
-      öryggi og sýnileika og skilar faglegri úttekt sem þú getur lesið strax.
-    </p>
+<div class="valmynd" id="valmynd" hidden>
+  <div class="valmynd-spjald">
+    <a href="/" style="--n:0">Heim</a>
+    <a href="/thjonusta" style="--n:1">Þjónusta</a>
+    <a href="/thjonusta/vefthroun/" class="smaa" style="--n:2">Vefþróun <b>→</b></a>
+    <a href="/thjonusta/honnun/" class="smaa" style="--n:3">Hönnun og vörumerki <b>→</b></a>
+    <a href="/thjonusta/seo/" class="smaa" style="--n:4">Leitarvélabestun <b>→</b></a>
+    <a href="/thjonusta/hysing/" class="smaa" style="--n:5">Hýsing og rekstur <b>→</b></a>
+    <a href="/thjonusta/gervigreind/" class="smaa" style="--n:6">Gervigreind og sjálfvirkni <b>→</b></a>
+    <a href="/verkefni" style="--n:7">Verkefni</a>
+    <a href="/vefuttekt" style="--n:8">Vefúttekt</a>
+    <a href="/um-okkur" style="--n:9">Um okkur</a>
+    <a href="mailto:hallo@reytal.is" style="--n:10">Hafa samband</a>
+  </div>
+</div>
 
-    <form class="va-form" id="vaForm" novalidate>
+<main>
+
+<!-- ═══ HETJAN: SJÁÐU / STÖÐUNA, formið og sýnishorn af úttekt ═══ -->
+<section class="vu-hetja" id="hetja-sida">
+  <div class="umgjord va-hero">
+    <div class="va-hero-main">
+      <h1 class="risi">
+        <span class="lina" style="--n:0"><span class="ytri"><span class="inn">Sjáðu</span></span></span>
+        <span class="lina har" style="--n:1"><span class="ytri"><span class="inn"><span class="flipp" id="flipp">stöðuna</span></span></span></span>
+      </h1>
+      <p class="sidu-inngangur sidu-inngangur-breidur kemur" style="--d:1.1s">Sláðu inn vefinn þinn. Greiningarvél okkar les hann, mælir tækni, hraða, öryggi og sýnileika og skilar faglegri úttekt sem þú getur lesið strax.</p>
+      <div class="kemur" style="--d:1.25s">
+      <form class="va-form" id="vaForm" novalidate>
       <label class="va-field">
         <span class="sr-only" style="position:absolute;left:-9999px;">Vefslóð</span>
         <input
@@ -709,12 +120,12 @@
       </label>
       <!-- Hunangsgildra fyrir vélmenni: manneskja sér þennan reit aldrei. -->
       <input class="va-hp" id="vaHp" name="website" tabindex="-1" aria-hidden="true" autocomplete="off">
-      <button class="btn-primary" type="submit" id="vaSubmit">
+      <button class="pilla pilla-ljos vu-takki" type="submit" id="vaSubmit">
         <span class="btn-label">Skoða vefinn</span>
       </button>
     </form>
-
-    <p class="va-error" id="vaError" hidden></p>
+      </div>
+      <p class="va-error" id="vaError" hidden></p>
 
     <div class="va-status" id="vaStatus" role="status" aria-live="polite" hidden>
       <ol class="va-steps" id="vaSteps">
@@ -725,715 +136,207 @@
       </ol>
       <p class="va-msg" id="vaMsg">Athuga lénið…</p>
     </div>
-    </div><!-- /.va-hero-main -->
-
-    <!-- SÝNISHORN: dæmi um hvernig úttektin lítur út, teiknað í CSS -->
+    </div>
     <div class="va-mock" aria-hidden="true">
-      <div class="mock-card u-tilt" id="mockCard">
-        <div class="mock-head">
-          <span class="mdot"></span><span class="mdot"></span><span class="mdot"></span>
-          <span class="mock-url" id="mockUrl">mittfyrirtaeki.is</span>
-          <span class="mock-badge" id="mockBadge">Sýnishorn</span>
+      <div class="uk" id="mockCard">
+        <div class="uk-haus">
+          <span class="uk-len" id="mockUrl">mittfyrirtaeki.is</span>
+          <span class="uk-merki" id="mockBadge">Sýnishorn</span>
         </div>
 
-        <!-- SÝNISHORNIÐ -->
-        <div class="mock-view">
-          <div class="mock-score">
-            <div class="ring ring-main" data-p="86" style="--p:0"><span>0</span></div>
-            <div>
-              <div class="mock-grade">Góður grunnur</div>
-              <p class="mock-grade-sub">7 ábendingar um það sem má bæta, raðað eftir því hvað skiptir mestu máli.</p>
-            </div>
-          </div>
-          <div class="mock-cats">
-            <div class="mock-cat"><div class="ring ring-sm" data-p="92" style="--p:0"><span>0</span></div><b>Tækni</b></div>
-            <div class="mock-cat"><div class="ring ring-sm" data-p="78" style="--p:0;--rc:#4C7C93"><span>0</span></div><b>Hraði</b></div>
-            <div class="mock-cat"><div class="ring ring-sm" data-p="95" style="--p:0"><span>0</span></div><b>Öryggi</b></div>
-            <div class="mock-cat"><div class="ring ring-sm" data-p="71" style="--p:0;--rc:#C68A2D"><span>0</span></div><b>SEO</b></div>
-          </div>
-          <div class="mock-findings">
-            <div class="mock-find ok"><span class="fi">✓</span>SSL-skírteini gilt og rétt uppsett</div>
-            <div class="mock-find ok"><span class="fi">✓</span>Svartími vel innan viðmiða</div>
-            <div class="mock-find warn"><span class="fi">!</span>Myndir án alt-texta draga úr sýnileika í leit</div>
+        <!-- SÝNISHORNIÐ: heildareinkunn, dómur og flokkarnir fjórir -->
+        <div class="uk-syn">
+          <div class="ring uk-stor" data-p="86"><span>0</span></div>
+          <div class="uk-einkunn">Góður grunnur</div>
+          <div class="uk-flokkar">
+            <div class="ring uk-flokkur" data-p="92"><span>0</span><b>Tækni</b></div>
+            <div class="ring uk-flokkur" data-p="78"><span>0</span><b>Hraði</b></div>
+            <div class="ring uk-flokkur" data-p="95"><span>0</span><b>Öryggi</b></div>
+            <div class="ring uk-flokkur" data-p="71"><span>0</span><b>SEO</b></div>
           </div>
         </div>
 
-        <!-- Í VINNSLU: sama bygging, óútfyllt. Textinn kemur frá Wisdom,
-             ekki frá tímamæli - sjá skýringu efst í skránni. -->
-        <div class="mock-scan" aria-hidden="true">
-          <div class="scan-top">
-            <div class="scan-ring"></div>
-            <div class="scan-meta">
-              <h4 id="scanTitle">Skanna vefinn</h4>
-              <p id="scanMsg">Sæki síðuna og les uppsetninguna.</p>
-              <div class="scan-elapsed" id="scanElapsed">0 sek</div>
-            </div>
-          </div>
-          <div class="mock-cats is-skel">
-            <div class="mock-cat"><div class="skel" style="width:54px;height:54px;border-radius:50%"></div><b>Tækni</b></div>
-            <div class="mock-cat"><div class="skel" style="width:54px;height:54px;border-radius:50%"></div><b>Hraði</b></div>
-            <div class="mock-cat"><div class="skel" style="width:54px;height:54px;border-radius:50%"></div><b>Öryggi</b></div>
-            <div class="mock-cat"><div class="skel" style="width:54px;height:54px;border-radius:50%"></div><b>SEO</b></div>
-          </div>
-          <div class="scan-rows">
-            <div class="skel skel-row"></div>
-            <div class="skel skel-row"></div>
-            <div class="skel skel-row"></div>
-          </div>
+        <!-- Í VINNSLU: textinn kemur frá Wisdom, ekki frá tímamæli -->
+        <div class="uk-skann" aria-hidden="true">
+          <h4 id="scanTitle">Skanna vefinn</h4>
+          <p id="scanMsg">Sæki síðuna og les uppsetninguna.</p>
+          <div class="uk-timi" id="scanElapsed">0 sek</div>
+          <div class="uk-bid"></div>
         </div>
-      </div>
-    </div>
-    </div><!-- /.va-hero -->
-  </div>
-</section>
-</div><!-- /.top -->
-
-<section class="trust">
-  <div class="wrap">
-    <div class="trust-panel">
-      <div class="trust-split">
-        <div class="trust-stat">
-          <div class="eyebrow">Gagnasafnið okkar</div>
-          <div class="num" id="trustCount" data-target="30000" data-suffix="">0</div>
-          <p>Höfum greint yfir <span id="trustYfir">30.000</span> íslenska vefi. Við erum sérfræðingar í vefþróun, hraða og öryggi og vitum nákvæmlega hvert á að leita.</p>
-          <div class="trust-badge">
-            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 13.4 4.1 10l-1.4 1.4L7.5 16.2 17.3 6.4 15.9 5z"/></svg>
-            <span>Vottuð greining</span>
-          </div>
-          <a class="trust-iv" href="/islenski-vefurinn">Staðan á íslenska vefnum<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
-        </div>
-        <ol class="trust-steps">
-          <li>
-            <span class="snum">1</span>
-            <div>
-              <h3>Sláðu inn lén</h3>
-              <p>Ekkert notandanafn, ekkert kreditkort. Bara vefslóðin þín og einn smellur.</p>
-            </div>
-          </li>
-          <li>
-            <span class="snum">2</span>
-            <div>
-              <h3>Vélin les vefinn</h3>
-              <p>Greiningarvélin heimsækir vefinn eins og notandi og leitarvél gera: mælir tækni, hraða, öryggi og sýnileika.</p>
-            </div>
-          </li>
-          <li>
-            <span class="snum">3</span>
-            <div>
-              <h3>Úttektin opnast</h3>
-              <p>Innan mínútu færðu skor, sundurliðun og skýrar ábendingar, skrifaðar á mannamáli.</p>
-            </div>
-          </li>
-        </ol>
       </div>
     </div>
   </div>
 </section>
 
-<section class="how">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="eyebrow">Af hverju að skanna?</div>
-      <h2>Veistu hvernig vefnum þínum gengur?</h2>
+<!-- ═══ GAGNASAFNIÐ: talan kemur beint úr Wisdom, skrefin þrjú við hliðina ═══ -->
+<section class="vu-traust">
+  <div class="umgjord vu-traust-grind">
+    <div class="vu-tala-hluti">
+      <div class="vu-tala synd" id="trustCount" data-target="30000" data-suffix="">0</div>
+      <p class="synd" style="--n:1">Höfum greint yfir <span id="trustYfir">30.000</span> íslenska vefi. Við erum sérfræðingar í vefþróun, hraða og öryggi og vitum nákvæmlega hvert á að leita.</p>
+      <div class="vu-traust-nedst synd" style="--n:2">
+        <span class="vu-vottun"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.4-2.9 8.2-7 10-4.100-1.800-7-5.600-7-10V6l7-3z"/><path d="M8.800 12.200l2.300 2.300 4.300-4.600"/></svg>Vottuð greining</span>
+        <a class="pilla pilla-lina" href="/islenski-vefurinn"><span>Staðan á íslenska vefnum</span></a>
+      </div>
     </div>
-    <div class="how-grid">
-      <div class="how-card">
-        <div class="how-el" aria-hidden="true"><div class="u-gauge" data-value="94"><div class="arc"></div><div class="needle"></div><div class="val"><b>0</b><s></s></div></div></div>
-        <div class="num">Hraði</div>
+    <ol class="vu-skref">
+      <li class="synd"><span class="skref-tala" aria-hidden="true">1</span><div><h3>Sláðu inn lén</h3><p>Ekkert notandanafn, ekkert kreditkort. Bara vefslóðin þín og einn smellur.</p></div></li>
+      <li class="synd"><span class="skref-tala" aria-hidden="true">2</span><div><h3>Vélin les vefinn</h3><p>Greiningarvélin heimsækir vefinn eins og notandi og leitarvél gera: mælir tækni, hraða, öryggi og sýnileika.</p></div></li>
+      <li class="synd"><span class="skref-tala" aria-hidden="true">3</span><div><h3>Úttektin opnast</h3><p>Innan mínútu færðu skor, sundurliðun og skýrar ábendingar, skrifaðar á mannamáli.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ═══ AF HVERJU AÐ SKANNA ═══ -->
+<section class="vu-hvers">
+  <div class="umgjord">
+    <header class="kafla-haus">
+      <h2 class="kafla-titill klippt"><span class="lina"><span class="inn lett">Veistu hvernig</span></span><span class="lina"><span class="inn feitt">vefnum þínum gengur?</span></span></h2>
+    </header>
+    <div class="hurd" data-hurd>
+      <article class="thj-kort thj-skref thj-dokkt" style="--n:0">
         <h3>Fyrsta sýn tekur sekúndur</h3>
         <p>Hægur vefur missir heimsóknir áður en nokkur les fyrsta orðið. Úttektin sýnir svart á hvítu hvort vefurinn þinn svarar nógu hratt.</p>
-      </div>
-      <div class="how-card">
-        <div class="how-el" aria-hidden="true"><div class="u-rank u-tilt"><div class="search u-plate"><span class="mag"></span><s></s><i class="caret"></i></div><div class="list"><div class="res u-plate" style="--p:0"><b></b><s></s><s></s><span class="pos">#1</span></div><div class="res u-plate" style="--p:1"><b></b><s></s><s></s><span class="pos">#2</span></div><div class="res me u-plate" style="--p:2"><b></b><s></s><s></s><span class="pos">#3</span></div></div></div></div>
-        <div class="num">Sýnileiki</div>
+        <div class="thj-merki"><span>Hraði</span></div>
+      </article>
+      <article class="thj-kort thj-skref thj-ljost" style="--n:1">
         <h3>Google er að meta þig núna</h3>
         <p>Leitarvélar verðlauna tæknilega heilbrigða vefi. Úttektin finnur það sem heldur þér neðar í leitarniðurstöðum en þú átt skilið.</p>
-      </div>
-      <div class="how-card">
-        <div class="how-el" aria-hidden="true"><div class="u-lock"><i class="ring"></i><i class="ring"></i><div class="plate u-plate u-tilt"><div class="lock"><span class="shackle"></span><span class="body"></span></div><span class="ok">✓</span></div></div></div>
-        <div class="num">Öryggi</div>
+        <div class="thj-merki"><span>Sýnileiki</span></div>
+      </article>
+      <article class="thj-kort thj-skref thj-blatt" style="--n:2">
         <h3>Traust byggist á smáatriðum</h3>
         <p>Útrunnin skírteini og gamlar viðbætur fæla bæði viðskiptavini og leitarvélar. Betra að finna það sjálfur en að láta aðra reka sig á það.</p>
-      </div>
+        <div class="thj-merki"><span>Öryggi</span></div>
+      </article>
     </div>
   </div>
 </section>
 
-<section class="ivk-band">
-  <div class="wrap">
-    <a class="ivk" id="ivk" href="/islenski-vefurinn">
+<!-- ═══ ÍSLENSKI VEFURINN: lifandi tölur úr Wisdom, geymdar tölur til vara ═══ -->
+<section class="vu-iv">
+  <div class="umgjord">
+    <a class="ivk synd" id="ivk" href="/islenski-vefurinn">
       <div class="ivk-texti">
-        <div class="eyebrow"><span class="nytt">Nýtt</span>Íslenski vefurinn</div>
         <h2>Hvernig stendur íslenski vefurinn?</h2>
         <p>Vélin okkar les <b data-iv="total">35.720</b> íslenska vefi. <b data-iv="wp">42%</b> þeirra keyra á WordPress og <b data-iv="maela">56%</b> mæla ekki umferð. Sjáðu hvað annað kom í ljós.</p>
-        <span class="ivk-hlekkur"><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i>Skoða stöðuna</span>
+        <span class="pilla pilla-ljos"><span>Skoða stöðuna</span></span>
       </div>
-      <div class="ivk-mynd">
-        <div class="ivk-vaffla" id="ivkVaffla" aria-hidden="true"></div>
-      </div>
+      <div class="ivk-mynd"><div class="ivk-vaffla" id="ivkVaffla" aria-hidden="true"></div></div>
     </a>
   </div>
 </section>
 
-<section class="work">
-  <div class="blob2 blob2--a"></div>
-  <div class="blob2 blob2--b"></div>
-  <div class="wrap">
-    <div class="work-index">
-
-      <div class="work-row">
-        <div class="work-main">
-          <h3>Hvað er mælt</h3>
-          <p>Vefkerfið sem vefurinn keyrir á, útgáfur og viðbætur, svartími og
-             hraði, SSL og öryggisstillingar, mælingar og sýnileiki í leit.
-             Allt lesið beint af vefnum, ekkert giskað.</p>
-        </div>
-        <div class="work-tags"><span class="work-tag">Tækni</span><span class="work-tag">Hraði</span><span class="work-tag">Öryggi</span><span class="work-tag">SEO</span></div>
-      </div>
-
-      <div class="work-row">
-        <div class="work-main">
-          <h3>Hvað færðu?</h3>
-          <p>Heildarskor með sundurliðun, það sem er í góðu lagi, það sem má
-             laga og hvers vegna það skiptir máli. Skrifað á mannamáli, ekki
-             sem tæknilegur útprentaður listi.</p>
-        </div>
-        <div class="work-tags"><span class="work-tag">Skor</span><span class="work-tag">Niðurstöður</span></div>
-      </div>
-
-      <div class="work-row">
-        <div class="work-main">
-          <h3>Hvað kostar úttektin?</h3>
-          <p>Ekkert. Úttektin er gefin án skilyrða og án skráningar. Viljirðu
-             fara yfir niðurstöðurnar með okkur er hnappur til þess neðst á
-             úttektinni. Það er þitt val, ekki skilyrði.</p>
-        </div>
-        <div class="work-tags"><span class="work-tag">Ókeypis</span></div>
-      </div>
-
-    </div>
+<!-- ═══ HVAÐ ER MÆLT, HVAÐ FÆRÐU, HVAÐ KOSTAR ═══ -->
+<section class="vu-spurt">
+  <div class="umgjord vu-spurt-grind">
+    <article class="thattur synd" style="--n:0">
+      <h3>Hvað er mælt</h3>
+      <p>Vefkerfið sem vefurinn keyrir á, útgáfur og viðbætur, svartími og hraði, SSL og öryggisstillingar, mælingar og sýnileiki í leit. Allt lesið beint af vefnum, ekkert giskað.</p>
+      <div class="thj-merki"><span>Tækni</span><span>Hraði</span><span>Öryggi</span><span>SEO</span></div>
+    </article>
+    <article class="thattur synd" style="--n:1">
+      <h3>Hvað færðu?</h3>
+      <p>Heildarskor með sundurliðun, það sem er í góðu lagi, það sem má laga og hvers vegna það skiptir máli. Skrifað á mannamáli, ekki sem tæknilegur útprentaður listi.</p>
+      <div class="thj-merki"><span>Skor</span><span>Niðurstöður</span></div>
+    </article>
+    <article class="thattur synd" style="--n:2">
+      <h3>Hvað kostar úttektin?</h3>
+      <p>Ekkert. Úttektin er gefin án skilyrða og án skráningar. Viljirðu fara yfir niðurstöðurnar með okkur er hnappur til þess neðst á úttektinni. Það er þitt val, ekki skilyrði.</p>
+      <div class="thj-merki"><span>Ókeypis</span></div>
+    </article>
   </div>
 </section>
 
-<section class="cta">
-  <div class="wrap">
-    <div class="cta-box">
-      <h2>Ertu með spurningu áður en þú byrjar?</h2>
-      <a href="mailto:hallo@reytal.is?subject=Vef%C3%BAttekt" class="btn-primary"><span class="btn-label" data-label="Hafa samband">Hafa samband</span></a>
-    </div>
+<section class="samband samband-rond" id="samband">
+  <div class="umgjord samband-rod">
+    <h2 class="samband-spurn klippt"><span class="lina"><span class="inn">Ertu með spurningu áður en þú byrjar?</span></span></h2>
+    <div class="synd" style="--n:1"><a class="pilla pilla-ljos pilla-stor" href="mailto:hallo@reytal.is?subject=Vef%C3%BAttekt"><span>Hafa samband</span></a></div>
   </div>
 </section>
 
-<!-- FÓTUR -->
-<footer class="footer">
-  <div class="wrap">
-    <div class="f2-rod">
-      <div>RVK DGT ehf.<br><span class="f2-lag">© 2026</span></div>
-      <address>Guðrúnartún 8<br>105 Reykjavík<br><span class="f2-lag">og Tallinn</span></address>
-      <div><a href="mailto:hallo@reytal.is">hallo@reytal.is</a><br><a href="tel:+3545109000">510 9000</a></div>
-      <a class="f2-takki" href="mailto:hallo@reytal.is?subject=Fyrirspurn%20af%20vef" data-samband="">Hafa samband</a>
+</main>
+
+<footer class="fotur">
+  <div class="umgjord fotur-grind">
+    <div>
+      <p class="fotur-nafn">RVK DGT ehf.</p>
+      <p>Guðrúnartún 8, 105 Reykjavík<br>og Tallinn</p>
     </div>
+    <div>
+      <a href="mailto:hallo@reytal.is">hallo@reytal.is</a><br>
+      <a href="tel:+3545109000">510 9000</a>
+    </div>
+    <nav aria-label="Fótur">
+      <a href="/thjonusta">Þjónusta</a>
+      <a href="/verkefni">Verkefni</a>
+      <a href="/vefuttekt" aria-current="page">Vefúttekt</a>
+      <a href="/um-okkur">Um okkur</a>
+    </nav>
+    <p class="fotur-ar">© 2026</p>
   </div>
-  <a class="f2-merki" href="/" aria-label="REYTAL, aftur efst">
-    <svg class="f2-lina" viewBox="0 0 48.4 8.54" aria-hidden="true">
-      <g class="f2-rey">
-        <path d="M7.03,7.62c0,.38.09.69.24.92h-2.09c-.13-.24-.2-.55-.2-.94l-.04-.96c-.02-.47-.12-.8-.32-.98-.2-.18-.51-.27-.94-.27h-1.66v3.14H0V0h4.04c1,0,1.77.22,2.3.67s.8,1.05.8,1.8c0,.98-.46,1.66-1.38,2.03.44.14.75.36.92.66.17.3.27.72.29,1.26l.06,1.2ZM2.03,3.87h1.79c.39,0,.7-.1.91-.29.22-.2.32-.48.32-.85,0-.74-.42-1.12-1.27-1.12h-1.75v2.25Z"/>
-        <path d="M14.25,1.81h-4.1v1.55h3.38v1.7h-3.38v1.67h4.09v1.81h-6.11V0h6.13v1.81Z"/>
-        <path d="M20.96,0h2.23l-3.17,5.22v3.32h-2.03v-3.32L14.8,0h2.29l1.97,3.36,1.91-3.36Z"/>
-        <path d="M16.65,7.31c.15.14.22.31.22.52s-.07.37-.22.51c-.15.14-.33.21-.53.21s-.39-.07-.54-.21c-.15-.14-.22-.31-.22-.51s.07-.38.22-.52c.15-.14.33-.21.54-.21s.39.07.53.21ZM16.53,8.23c.11-.11.16-.24.16-.4s-.05-.3-.16-.41c-.11-.11-.25-.16-.41-.16s-.3.05-.41.16c-.11.11-.17.24-.17.41s.06.3.17.4c.11.11.25.16.41.16s.3-.05.41-.16ZM16.44,8.1s.01.07.03.09h-.21s-.02-.06-.02-.09v-.08s-.01-.06-.03-.07c-.01-.01-.04-.02-.07-.02h-.12v.26h-.2v-.74h.35c.09,0,.15.02.2.06s.07.09.07.16c0,.08-.03.13-.1.17.06.03.09.08.09.16v.1ZM16.02,7.78h.13c.06,0,.09-.03.09-.08s-.03-.08-.09-.08h-.13v.16Z"/>
-      </g>
-      <g transform="translate(25.2 -10.35)"><g>
-        <path d="M14.83,18.89v-1.81h3.17s0-6.73,0-6.73h2.03v6.73s3.17,0,3.17,0v1.81h-8.36Z"/>
-        <path d="M9.37,10.35l.5,1.49h3.55l.49-1.49h2.07l-3.14,8.54h-2.41l-3.21-8.54h2.15ZM12.86,13.53h-2.41l.49,1.46c.15.43.39,1.15.72,2.16.42-1.3.66-2.02.71-2.16l.49-1.46Z"/>
-        <path d="M3.91,12.16H0v-1.81h5.94v8.54h-2.03v-6.73Z"/>
-      </g></g>
+  <div class="fotmerki" aria-hidden="true">
+    <svg class="fot-bylgja" viewBox="0 0 1440 420" preserveAspectRatio="none"><path d="M0 260C300 170 760 120 1080 60 1240 30 1360 10 1440 0V420H0Z"/></svg>
+    <svg class="fot-stafir" viewBox="-.6 -3.2 48.4 12.9">
+      <defs><path id="fs0" d="M7.03,7.62c0,.38.09.69.24.92h-2.09c-.13-.24-.2-.55-.2-.94l-.04-.96c-.02-.47-.12-.8-.32-.98-.2-.18-.51-.27-.94-.27h-1.66v3.14H0V0h4.04c1,0,1.77.22,2.3.67s.8,1.05.8,1.8c0,.98-.46,1.66-1.38,2.03.44.14.75.36.92.66.17.3.27.72.29,1.26l.06,1.2ZM2.03,3.87h1.79c.39,0,.7-.1.91-.29.22-.2.32-.48.32-.85,0-.74-.42-1.12-1.27-1.12h-1.75v2.25Z"/><path id="fs1" d="M14.25,1.81h-4.1v1.55h3.38v1.7h-3.38v1.67h4.09v1.81h-6.11V0h6.13v1.81Z"/><path id="fs2" d="M20.96,0h2.23l-3.17,5.22v3.32h-2.03v-3.32L14.8,0h2.29l1.97,3.36,1.91-3.36Z"/><path id="fs3" d="M3.91,12.16H0v-1.81h5.94v8.54h-2.03v-6.73Z"/><path id="fs4" d="M9.37,10.35l.5,1.49h3.55l.49-1.49h2.07l-3.14,8.54h-2.41l-3.21-8.54h2.15ZM12.86,13.53h-2.41l.49,1.46c.15.43.39,1.15.72,2.16.42-1.3.66-2.02.71-2.16l.49-1.46Z"/><path id="fs5" d="M14.83,18.89v-1.81h3.17s0-6.73,0-6.73h2.03v6.73s3.17,0,3.17,0v1.81h-8.36Z"/><linearGradient id="fgljai" gradientUnits="userSpaceOnUse" x1="0" y1="-2" x2="30" y2="14"><stop offset="0" stop-color="#f3f0ea" stop-opacity=".92"/><stop offset=".38" stop-color="#f3f0ea" stop-opacity=".92"/><stop offset=".385" stop-color="#e3ecee" stop-opacity=".72"/><stop offset="1" stop-color="#dbe7ea" stop-opacity=".62"/></linearGradient></defs>
+      <g class="fs" style="--i:0"><use class="l3" href="#fs0"/><use class="l2" href="#fs0"/><use class="l1" href="#fs0"/></g><g class="fs" style="--i:1"><use class="l3" href="#fs1"/><use class="l2" href="#fs1"/><use class="l1" href="#fs1"/></g><g class="fs" style="--i:2"><use class="l3" href="#fs2"/><use class="l2" href="#fs2"/><use class="l1" href="#fs2"/></g><g class="fs" style="--i:3" transform="translate(24.1 -10.35)"><use class="l3" href="#fs3"/><use class="l2" href="#fs3"/><use class="l1" href="#fs3"/></g><g class="fs" style="--i:4" transform="translate(24.1 -10.35)"><use class="l3" href="#fs4"/><use class="l2" href="#fs4"/><use class="l1" href="#fs4"/></g><g class="fs" style="--i:5" transform="translate(24.1 -10.35)"><use class="l3" href="#fs5"/><use class="l2" href="#fs5"/><use class="l1" href="#fs5"/></g>
     </svg>
-    <svg class="f2-stafli" viewBox="0 0 23.19 18.89" aria-hidden="true">
-      <path d="M7.03,7.62c0,.38.09.69.24.92h-2.09c-.13-.24-.2-.55-.2-.94l-.04-.96c-.02-.47-.12-.8-.32-.98-.2-.18-.51-.27-.94-.27h-1.66v3.14H0V0h4.04c1,0,1.77.22,2.3.67s.8,1.05.8,1.8c0,.98-.46,1.66-1.38,2.03.44.14.75.36.92.66.17.3.27.72.29,1.26l.06,1.2ZM2.03,3.87h1.79c.39,0,.7-.1.91-.29.22-.2.32-.48.32-.85,0-.74-.42-1.12-1.27-1.12h-1.75v2.25Z"/><path d="M14.25,1.81h-4.1v1.55h3.38v1.7h-3.38v1.67h4.09v1.81h-6.11V0h6.13v1.81Z"/><path d="M20.96,0h2.23l-3.17,5.22v3.32h-2.03v-3.32L14.8,0h2.29l1.97,3.36,1.91-3.36Z"/><path d="M16.65,7.31c.15.14.22.31.22.52s-.07.37-.22.51c-.15.14-.33.21-.53.21s-.39-.07-.54-.21c-.15-.14-.22-.31-.22-.51s.07-.38.22-.52c.15-.14.33-.21.54-.21s.39.07.53.21ZM16.53,8.23c.11-.11.16-.24.16-.4s-.05-.3-.16-.41c-.11-.11-.25-.16-.41-.16s-.3.05-.41.16c-.11.11-.17.24-.17.41s.06.3.17.4c.11.11.25.16.41.16s.3-.05.41-.16ZM16.44,8.1s.01.07.03.09h-.21s-.02-.06-.02-.09v-.08s-.01-.06-.03-.07c-.01-.01-.04-.02-.07-.02h-.12v.26h-.2v-.74h.35c.09,0,.15.02.2.06s.07.09.07.16c0,.08-.03.13-.1.17.06.03.09.08.09.16v.1ZM16.02,7.78h.13c.06,0,.09-.03.09-.08s-.03-.08-.09-.08h-.13v.16Z"/>
-      <g><path d="M14.83,18.89v-1.81h3.17s0-6.73,0-6.73h2.03v6.73s3.17,0,3.17,0v1.81h-8.36Z"/><path d="M9.37,10.35l.5,1.49h3.55l.49-1.49h2.07l-3.14,8.54h-2.41l-3.21-8.54h2.15ZM12.86,13.53h-2.41l.49,1.46c.15.43.39,1.15.72,2.16.42-1.3.66-2.02.71-2.16l.49-1.46Z"/><path d="M3.91,12.16H0v-1.81h5.94v8.54h-2.03v-6.73Z"/></g>
-    </svg>
-  </a>
+  </div>
 </footer>
-<script>
-// REYTAL lyftist upp frá botninum: er alveg niðri þegar fóturinn birtist og
-// situr fullt þegar komið er neðst á síðuna
-(function(){
-  var m = document.querySelector('.f2-merki');
-  if (!m || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var bidur = false;
-  function lyfta(){
-    bidur = false;
-    var r = m.getBoundingClientRect(), vh = window.innerHeight;
-    // 0 þegar efri brún merkisins kemur inn neðst, 1 þegar neðri brúnin er komin að botni gluggans
-    var p = Math.min(1, Math.max(0, (vh - r.top) / Math.max(1, r.height)));
-    p = 1 - Math.pow(1 - p, 2);
-    [].forEach.call(m.querySelectorAll('svg'), function(x){ x.style.transform = 'translate3d(0,' + ((1 - p) * 100).toFixed(2) + '%,0)'; });
-  }
-  addEventListener('scroll', function(){ if (!bidur) { bidur = true; requestAnimationFrame(lyfta); } }, { passive: true });
-  addEventListener('resize', lyfta); addEventListener('load', lyfta); lyfta();
-})();
-</script>
 
-</div><!-- /.site -->
 
-<script src="main.js?v=9"></script>
-<script src="reytal-ui.js?v=2"></script>
+<script src="/vefuttekt.js?v=1212x" defer></script>
+<!-- ═══ SPYRÐU REYTAL: stikan birtist þegar skrunað er niður fyrir toppinn og opnar spjallið ═══ -->
+<button class="spurnarstika spurnarstika-fost" id="spurnarstika" type="button" tabindex="-1" data-spurt aria-haspopup="dialog">
+  <canvas class="spurnarstika-ljos" aria-hidden="true"></canvas>
+  <span class="spurnarstika-texti">Spyrðu REYTAL…</span>
+  <span class="spurnarstika-merki">Spjall</span>
+</button>
 
-<script>
-/* ============================================================================
-   VEFÚTTEKT — tengingin við Wisdom.
+<div class="spurt" id="spurt" role="dialog" aria-modal="true" aria-labelledby="spurt-titill" hidden>
+  <div class="spurt-bak" data-loka></div>
+  <div class="spurt-spjald">
+    <span class="spurt-merki">Spyrðu REYTAL</span>
+    <button class="spurt-loka" type="button" aria-label="Loka" data-loka><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="spurt-svaedi" id="spurt-svaedi">
+      <div class="spurt-kynning" id="spurt-kynning">
+        <div class="spurt-kynning-texti">
+          <h2 class="spurt-titill" id="spurt-titill"><span class="feitt">Hæ, hvernig getum</span><span class="lett">við aðstoðað?</span></h2>
+          <p class="spurt-lysing" data-ord-ris>Spurðu um þjónustuna, verkefnin, teymið eða vefinn þinn.</p>
+          <div class="spurt-tillogur" id="spurt-tillogur"></div>
+        </div>
+        <div class="spurt-figura" id="spurt-figura" aria-hidden="true">
+          <svg viewBox="0 0 200 200">
+            <defs>
+              <radialGradient id="sfl" cx="34%" cy="28%" r="78%"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#F3F0EA"/><stop offset="1" stop-color="#BDB6A6"/></radialGradient>
+              <radialGradient id="sfr" cx="78%" cy="82%" r="40%"><stop offset="0" stop-color="#BEBFA6" stop-opacity=".55"/><stop offset="1" stop-color="#BEBFA6" stop-opacity="0"/></radialGradient>
+              <filter id="sfb" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+              <filter id="sfs" filterUnits="userSpaceOnUse" x="0" y="130" width="200" height="110"><feGaussianBlur stdDeviation="7"/></filter>
+            </defs>
+            <ellipse class="sf-skuggi" cx="100" cy="186" rx="52" ry="8" fill="#031820" opacity=".6" filter="url(#sfs)"/>
+            <g class="sf-likami">
+              <path d="M100 38c22-2 41 8 52 24 13 6 22 22 18 40 6 20-4 40-22 48-12 16-34 22-52 16-20 6-42-2-52-18-16-8-22-28-14-44-4-20 8-38 26-46 10-14 26-20 44-20z" fill="url(#sfl)"/><path d="M100 38c22-2 41 8 52 24 13 6 22 22 18 40 6 20-4 40-22 48-12 16-34 22-52 16-20 6-42-2-52-18-16-8-22-28-14-44-4-20 8-38 26-46 10-14 26-20 44-20z" fill="url(#sfr)"/>
+              <ellipse cx="68" cy="66" rx="20" ry="11" transform="rotate(-32 68 66)" fill="#fff" opacity=".5" filter="url(#sfb)"/>
+              <ellipse cx="62" cy="62" rx="6" ry="3.500" transform="rotate(-32 62 62)" fill="#fff" opacity=".85"/>
+              <g class="sf-horf"><g class="sf-augu"><ellipse cx="84" cy="104" rx="8" ry="13" fill="#0B0C0D"/><ellipse cx="118" cy="104" rx="8" ry="13" fill="#0B0C0D"/><ellipse cx="86" cy="98" rx="2.400" ry="3.400" fill="#fff" opacity=".85"/><ellipse cx="120" cy="98" rx="2.400" ry="3.400" fill="#fff" opacity=".85"/></g></g>
+            </g>
+            <g class="sf-hae" fill="none" stroke="#E07A45" stroke-width="6" stroke-linecap="round"><path d="M150 40l10-14"/><path d="M162 50l14-8"/><path d="M140 32l2-16"/></g>
+          </svg>
+        </div>
+      </div>
+      <div class="spurt-log" id="spurt-log" aria-live="polite"></div>
+    </div>
+    <form class="spurt-stika" id="spurt-form">
+      <canvas class="spurt-stika-ljos" aria-hidden="true"></canvas>
+      <label class="sr" for="spurt-reitur">Skrifaðu spurningu</label>
+      <textarea id="spurt-reitur" rows="1" placeholder="Skrifaðu spurningu…" maxlength="1000"></textarea>
+      <button class="spurt-senda" type="submit" aria-label="Senda" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+    </form>
+    <p class="spurt-fyrirvari">Svörin geta verið röng. Ekki setja inn persónuupplýsingar.</p>
+  </div>
+</div>
 
-   Þetta er ALLT sem reytal.is þarf að kunna: senda lén, spyrja hvort úttektin
-   sé tilbúin, opna slóðina sem Wisdom skilar. Engin skýrslugerð, ekkert
-   skannaraviðmót, ENGINN API-lykill — endapunktarnir eru raunverulega
-   opinberir og verjast sjálfir (lénastaðfesting, netvörn, hraðamörk).
-
-   Sjá REYTAL_INTEGRATION.md í Wisdom fyrir fullan samning.
-
-   TVÆR REGLUR SEM MÁ EKKI BRJÓTA:
-     1. Slóðin á úttektina er BÚIN TIL AF WISDOM. Hér er hún meðhöndluð sem
-        ógegnsær strengur. Að setja hana saman úr auðkennum myndi brotna um
-        leið og Wisdom breytir innri byggingu sinni.
-     2. Framvindan er RAUNVERULEG. Hvert skref kviknar við svar frá Wisdom,
-        aldrei við tímamæli. Prósentutala sem hreyfist af sjálfu sér er lygi
-        sem kostar ekkert að smíða og allt að treysta á.
-   ========================================================================= */
-(function () {
-  var API = "https://wisdom.reytal.is";
-  var POLL_MS = 3000;        // hæfilegt: skönnun tekur sekúndur, ekki millisekúndur
-  var MAX_WAIT_MS = 180000;  // þrjár mínútur, svo hættum við að spyrja
-
-  var form = document.getElementById("vaForm");
-  var input = document.getElementById("vaDomain");
-  var hp = document.getElementById("vaHp");
-  var btn = document.getElementById("vaSubmit");
-  var status = document.getElementById("vaStatus");
-  var steps = document.getElementById("vaSteps");
-  var msg = document.getElementById("vaMsg");
-  var errorBox = document.getElementById("vaError");
-  var hero = document.querySelector(".va-hero");
-  var mockCard = document.getElementById("mockCard");
-  var mockUrl = document.getElementById("mockUrl");
-  var mockBadge = document.getElementById("mockBadge");
-  var scanMsg = document.getElementById("scanMsg");
-  var scanElapsed = document.getElementById("scanElapsed");
-  if (!form) return;
-
-  /* ── Kortið í vinnslu ────────────────────────────────────────────────
-     Textinn hér er ALLTAF sá sami og í stöðulistanum vinstra megin: hvort
-     tveggja kemur frá Wisdom. Klukkan telur raunverulegar sekúndur - hún
-     er þarna til að sýna að ekkert sé frosið, ekki til að gefa í skyn
-     hversu langt sé eftir. Það vitum við ekki og segjumst ekki vita. */
-  var elapsedTimer = null;
-
-  function scanOn(domain) {
-    if (!mockCard) return;
-    if (mockUrl) mockUrl.textContent = domain || "vefurinn þinn";
-    if (mockBadge) mockBadge.textContent = "Í vinnslu";
-    mockCard.classList.add("is-loading");
-
-    var t0 = Date.now();
-    clearInterval(elapsedTimer);
-    if (scanElapsed) scanElapsed.textContent = "0 sek";
-    elapsedTimer = setInterval(function () {
-      if (!scanElapsed) return;
-      scanElapsed.textContent = Math.round((Date.now() - t0) / 1000) + " sek";
-    }, 1000);
-  }
-
-  function scanOff() {
-    clearInterval(elapsedTimer);
-    elapsedTimer = null;
-    if (!mockCard) return;
-    mockCard.classList.remove("is-loading");
-    if (mockBadge) mockBadge.textContent = "Sýnishorn";
-    if (mockUrl) mockUrl.textContent = "mittfyrirtaeki.is";
-  }
-
-  var busy = false;
-
-  function setStep(n, state) {
-    var li = steps.querySelector('[data-step="' + n + '"]');
-    if (li) li.setAttribute("data-state", state);
-  }
-  function resetSteps() {
-    [1, 2, 3, 4].forEach(function (n) { setStep(n, "todo"); });
-  }
-  // say() skrifar á BÁÐA staði svo þeir geti ekki sagt sitt hvað
-  function say(text) {
-    msg.textContent = text;
-    if (scanMsg) scanMsg.textContent = text;
-  }
-  function showError(text) {
-    errorBox.textContent = text;
-    errorBox.hidden = false;
-    status.hidden = true;
-    if (hero) hero.classList.remove("is-scanning");
-    scanOff();
-  }
-  function clearError() {
-    errorBox.hidden = true;
-    errorBox.textContent = "";
-  }
-  function lock(on) {
-    busy = on;
-    btn.disabled = on;
-    input.disabled = on;
-    btn.querySelector(".btn-label").textContent = on ? "Augnablik…" : "Skoða vefinn";
-  }
-
-  /* Wisdom skilar tilbúnum íslenskum texta í `error`. Þessi kort eru aðeins
-     öryggisnet ef svarið berst ekki (netvilla, þjónn niðri). */
-  var FALLBACK = {
-    network: "Við náðum ekki sambandi við úttektarvélina. Reyndu aftur eftir augnablik.",
-    failed: "Ekki tókst að klára úttektina að þessu sinni. Vefurinn gæti verið niðri eða svarað of hægt.",
-    slow: "Þetta tekur lengri tíma en venjulega. Úttektin heldur áfram hjá okkur. Prófaðu aftur eftir smástund."
-  };
-
-  function openReport(url) {
-    setStep(3, "done");
-    setStep(4, "done");
-    say("Úttektin er tilbúin. Opna…");
-    window.location.assign(url);
-  }
-
-  function poll(auditId, startedAt) {
-    if (Date.now() - startedAt > MAX_WAIT_MS) {
-      setStep(3, "todo");
-      say(FALLBACK.slow);
-      lock(false);
-      scanOff();
-      return;
-    }
-    setTimeout(function () {
-      // Ekki spyrja úr földum flipa — það hjálpar engum og telur upp í þakið.
-      if (document.visibilityState === "hidden") return poll(auditId, startedAt);
-
-      fetch(API + "/api/public/audits/" + encodeURIComponent(auditId))
-        .then(function (r) {
-          if (r.status === 404) throw new Error("gone");
-          return r.json();
-        })
-        .then(function (data) {
-          if (data.status === "ready" && data.reportUrl) return openReport(data.reportUrl);
-          if (data.status === "failed") {
-            setStep(3, "todo");
-            say(FALLBACK.failed);
-            lock(false);
-            scanOff();
-            return;
-          }
-          if (data.status === "scanning") {
-            setStep(2, "done");
-            setStep(3, "active");
-            say("Wisdom er að fara yfir vefinn. Þetta tekur yfirleitt hálfa mínútu.");
-          }
-          poll(auditId, startedAt);
-        })
-        .catch(function (e) {
-          if (e && e.message === "gone") {
-            showError(FALLBACK.network);
-            lock(false);
-            return;
-          }
-          poll(auditId, startedAt); // stök netvilla stöðvar ekki biðina
-        });
-    }, POLL_MS);
-  }
-
-  form.addEventListener("submit", function (e) {
-    e.preventDefault();
-    if (busy) return;
-    var domain = (input.value || "").trim();
-    if (!domain) { input.focus(); return; }
-
-    clearError();
-    resetSteps();
-    lock(true);
-    status.hidden = false;
-    if (hero) hero.classList.add("is-scanning");
-    scanOn(domain);
-    setStep(1, "active");
-    say("Athuga lénið…");
-
-    if (typeof gtag === "function") {
-      gtag("event", "vefuttekt_beidni");
-    }
-
-    fetch(API + "/api/public/audits", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ domain: domain, website: hp ? hp.value : "" })
-    })
-      .then(function (r) {
-        return r.json().then(function (data) { return { http: r.status, data: data }; });
-      })
-      .then(function (res) {
-        var data = res.data || {};
-        if (!data.ok) {
-          // Wisdom sendir sýnanlegan texta með hverri höfnun.
-          showError(data.error || FALLBACK.network);
-          lock(false);
-          return;
-        }
-
-        setStep(1, "done");
-        if (data.domain) {
-          input.value = data.domain;                 // sýnum lénið eins og það var lesið
-          if (mockUrl) mockUrl.textContent = data.domain;
-        }
-
-        if (data.status === "ready" && data.reportUrl) {
-          setStep(2, "done");
-          return openReport(data.reportUrl);
-        }
-
-        setStep(2, "done");
-        setStep(3, "active");
-        say("Beiðnin er komin í röð. Þú mátt bíða hér, úttektin opnast sjálf.");
-        poll(data.auditId, Date.now());
-      })
-      .catch(function () {
-        showError(FALLBACK.network);
-        lock(false);
-      });
-  });
-
-  // FRÁ FORSÍÐUNNI: lénið kemur í slóðinni (/vefuttekt?domain=…). Reiturinn
-  // er fylltur og greiningin ræst strax, svo gesturinn þurfi ekki að slá það
-  // inn aftur. Slóðin er hreinsuð um leið, annars færi ný greining af stað
-  // við hverja endurhleðslu eða þegar komið er til baka úr skýrslunni.
-  (function () {
-    var q = "";
-    try { q = new URLSearchParams(window.location.search).get("domain") || ""; } catch (e) { return; }
-    q = q.trim().slice(0, 253);
-    if (!q) return;
-    try { history.replaceState(null, "", window.location.pathname + window.location.hash); } catch (e) {}
-    input.value = q;
-    if (form.requestSubmit) form.requestSubmit();
-    else form.dispatchEvent(new Event("submit", { cancelable: true }));
-  })();
-
-  // TIL BAKA ÚR SKÝRSLUNNI: þegar ýtt er á bakk-hnappinn skilar vafrinn
-  // síðunni úr bfcache nákvæmlega eins og hún var þegar skýrslan opnaðist:
-  // formið læst og "Úttektin er tilbúin. Opna…" í stöðulistanum. Þá er
-  // síðan hreinsuð svo hægt sé að skanna annan vef strax.
-  window.addEventListener("pageshow", function (e) {
-    if (!e.persisted) return;
-    lock(false);
-    clearError();
-    status.hidden = true;
-    if (hero) hero.classList.remove("is-scanning");
-    scanOff();
-    resetSteps();
-  });
-})();
-</script>
-
-<script>
-// ── TRAUST-TALAN: telur upp þegar hún kemur í sjónmál, aðeins einu sinni ──
-(function () {
-  var el = document.getElementById("trustCount");
-  if (!el) return;
-  var target = parseInt(el.getAttribute("data-target"), 10) || 0;
-  var suffix = el.getAttribute("data-suffix") || "";
-  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  // Handvirk þúsundapunktun í stað toLocaleString("is-IS") - sum vafraumhverfi
-  // vantar full ICU-gögn fyrir íslensku og skila kommu í staðinn fyrir punkt.
-  function formatIs(n) {
-    return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
-  }
-  function render(n) { el.textContent = formatIs(n) + suffix; }
-
-  if (reduceMotion) { render(target); return; }
-
-  function run() {
-    target = parseInt(el.getAttribute("data-target"), 10) || target;
-    var start = null;
-    var DUR = 1200;
-    function frame(ts) {
-      if (start === null) start = ts;
-      var p = Math.min(1, (ts - start) / DUR);
-      var eased = 1 - Math.pow(1 - p, 3);
-      render(Math.round(eased * target));
-      if (p < 1) requestAnimationFrame(frame); else el.setAttribute("data-lokid", "1");
-    }
-    requestAnimationFrame(frame);
-  }
-
-  if (!("IntersectionObserver" in window)) { render(target); return; }
-  var seen = false;
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      if (entry.isIntersecting && !seen) {
-        seen = true;
-        run();
-        io.disconnect();
-      }
-    });
-  }, { threshold: 0.5 });
-  io.observe(el);
-})();
-</script>
-
-<script>
-// ── SÝNISHORN-HRINGIRNIR: hlaðast upp í raungildi þegar spjaldið kemur í sjónmál ──
-(function () {
-  var rings = document.querySelectorAll(".ring[data-p]");
-  if (!rings.length) return;
-  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  function animateRing(el, target, delay) {
-    var label = el.querySelector("span");
-    if (reduceMotion) {
-      el.style.setProperty("--p", target);
-      if (label) label.textContent = target;
-      return;
-    }
-    setTimeout(function () {
-      var start = null;
-      var DUR = 1100;
-      function frame(ts) {
-        if (start === null) start = ts;
-        var p = Math.min(1, (ts - start) / DUR);
-        var eased = 1 - Math.pow(1 - p, 3);
-        var val = eased * target;
-        el.style.setProperty("--p", val.toFixed(1));
-        if (label) label.textContent = Math.round(val);
-        if (p < 1) requestAnimationFrame(frame);
-      }
-      requestAnimationFrame(frame);
-    }, delay);
-  }
-
-  function run() {
-    rings.forEach(function (el, i) {
-      var target = parseFloat(el.getAttribute("data-p")) || 0;
-      animateRing(el, target, i * 110);
-    });
-  }
-
-  var mock = document.querySelector(".va-mock");
-  if (!mock) return;
-
-  // Kortið rennur inn fyrst, hringirnir byrja að telja rétt á eftir - svo
-  // hreyfingarnar tvær renni saman í eina í stað þess að keppa.
-  function enter() {
-    mock.classList.add("is-in");
-    setTimeout(run, reduceMotion ? 0 : 260);
-  }
-
-  if (!("IntersectionObserver" in window)) { enter(); return; }
-  var seen = false;
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      if (entry.isIntersecting && !seen) {
-        seen = true;
-        // næsti rammi: tryggir að byrjunarstaðan hafi verið teiknuð svo
-        // vafrinn hafi eitthvað til að animera FRÁ
-        requestAnimationFrame(enter);
-        io.disconnect();
-      }
-    });
-  }, { threshold: 0.2 });
-  io.observe(mock);
-})();
-</script>
-
-<script src="samband.js?v=9" defer></script>
-<script>
-// ── ÍSLENSKI VEFURINN: tölurnar beint úr Wisdom (sama slóð og markaðssíðan) ──
-// Svari vélin ekki standa geymdu tölurnar frá 7. október 2026.
-(function () {
-  var API = "https://wisdom.reytal.is";
-  try {
-    var stadb = new URLSearchParams(location.search).get("wisdom");
-    if (stadb && /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && /^http:\/\/(localhost|127\.0\.0\.1):\d+$/.test(stadb)) API = stadb;
-  } catch (e) {}
-  var KEY = "reytal-iv-v1:" + API;
-  var GEYMT = { total: 35720, base: 26849, wp: 11228, custom: 7952, litil: 4356, noAnalytics: 15081, measured: 26849 };
-  var rolegt = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  function snid(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "."); }
-
-  function ur(j) {
-    if (!j || !j.sites || !j.platforms || !j.signals) return null;
-    var rows = (j.platforms.rows || []).slice().sort(function (a, b) { return b.count - a.count; });
-    function f(p) { var r = rows.filter(function (x) { return x.platform === p; })[0]; return r ? r.count : 0; }
-    var litil = rows.filter(function (r) { return r.platform !== "wordpress" && r.platform !== "custom"; })
-      .slice(0, 4).reduce(function (a, r) { return a + r.count; }, 0);
-    return { total: j.sites.total, base: j.platforms.base, wp: f("wordpress"), custom: f("custom"), litil: litil,
-      noAnalytics: j.signals.noAnalytics, measured: j.signals.measured, live: true };
-  }
-
-  var kort = document.getElementById("ivk"), vaffla = document.getElementById("ivkVaffla");
-  if (vaffla && !vaffla.children.length) for (var k = 0; k < 100; k++) {
-    var c = document.createElement("i"); c.style.setProperty("--i", k); vaffla.appendChild(c);
-  }
-
-  function nota(d) {
-    var pc = function (a, b) { return b > 0 ? Math.round(a / b * 100) : 0; };
-    var set = function (k, v) { var el = document.querySelector('[data-iv="' + k + '"]'); if (el) el.textContent = v; };
-    set("total", snid(d.total));
-    set("wp", pc(d.wp, d.base) + "%");
-    set("maela", pc(d.noAnalytics, d.measured) + "%");
-    // vaflan: stærstu leifar svo reitirnir verði nákvæmlega 100
-    var g = [d.wp, d.custom, d.litil, Math.max(0, d.base - d.wp - d.custom - d.litil)], alls = d.base || 1;
-    var h = g.map(function (v) { return v / alls * 100; }), n = h.map(Math.floor), afg = 100 - n.reduce(function (a, b) { return a + b; }, 0);
-    h.map(function (v, i) { return [v - n[i], i]; }).sort(function (a, b) { return b[0] - a[0]; }).slice(0, afg).forEach(function (x) { n[x[1]]++; });
-    var hopar = ["wp", "sersmidad", "litil", "annad"], hi = 0;
-    [].forEach.call(vaffla ? vaffla.children : [], function (c) {
-      while (hi < 3 && n[hi] <= 0) hi++;
-      c.setAttribute("data-k", hopar[hi]); n[hi]--;
-    });
-    if (kort) kort.classList.toggle("lifandi", !!d.live);
-    // traust-spjaldið: heildartalan og „yfir X.000"
-    var tc = document.getElementById("trustCount");
-    if (tc) {
-      tc.setAttribute("data-target", d.total);
-      if (tc.getAttribute("data-lokid")) tc.textContent = snid(d.total);
-    }
-    var yfir = document.getElementById("trustYfir");
-    if (yfir) yfir.textContent = snid(Math.floor(d.total / 1000) * 1000);
-  }
-
-  var d0 = GEYMT;
-  try { var g = JSON.parse(localStorage.getItem(KEY) || "null"); if (g && Date.now() - g.t < 30 * 60000) d0 = ur(g.d) || GEYMT; } catch (e) {}
-  nota(d0);
-
-  var ctl = window.AbortController ? new AbortController() : null;
-  if (ctl) setTimeout(function () { ctl.abort(); }, 8000);
-  fetch(API + "/api/public/market?market=is", { credentials: "omit", signal: ctl ? ctl.signal : undefined })
-    .then(function (r) { return r.ok ? r.json() : null; })
-    .then(function (j) {
-      var d = j && j.ok ? ur(j) : null;
-      if (!d) return;
-      try { localStorage.setItem(KEY, JSON.stringify({ t: Date.now(), d: j })); } catch (e) {}
-      nota(d);
-    })
-    .catch(function () {});
-
-  // birtist þegar spjaldið kemur inn á skjá (skrollstýrt, virkar líka í földum flipa)
-  function athuga() {
-    if (!kort || kort.classList.contains("inn")) return;
-    if (rolegt || kort.getBoundingClientRect().top < innerHeight * 0.8) kort.classList.add("inn");
-  }
-  addEventListener("scroll", athuga, { passive: true });
-  athuga();
-  // ljóminn fylgir músinni (í px, svo hann færist sem lag en málist ekki aftur)
-  function ljomi(x, y) { kort.style.setProperty("--mx", x.toFixed(0) + "px"); kort.style.setProperty("--my", y.toFixed(0) + "px"); }
-  if (kort) {
-    var upphaf = function () { var r = kort.getBoundingClientRect(); ljomi(r.width * .86, r.height * .32); };
-    upphaf(); addEventListener("resize", upphaf);
-  }
-  if (kort && !rolegt) kort.addEventListener("pointermove", function (e) {
-    var r = kort.getBoundingClientRect();
-    ljomi(e.clientX - r.left, e.clientY - r.top);
-  });
-})();
-</script>
-<!-- Spyrðu REYTAL: Dropi, spjallið (~/Developer/reytal-spjall) -->
-<script src="https://reytal-spjall-n8uzv.sevalla.app/widget.js" defer></script>
-<script type="module" src="/8bit/9/trigger.js"></script>
+<script src="/hreyfing.js?v=1212x" defer></script>
+<script src="/hafa-samband.js?v=1212x" defer></script>
 </body>
 </html>

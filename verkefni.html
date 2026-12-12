@@ -1,14 +1,9 @@
 <!DOCTYPE html>
 <html lang="is">
 <head>
-<script>/* REYTAL 8-bit: ræsing */try{if(localStorage.getItem("r8-hamur")==="8bit"&&!/[?&]r8=af/.test(location.search)&&!(matchMedia("(pointer:coarse)").matches&&Math.min(screen.width,screen.height)<600))document.documentElement.classList.add("r8-raesing")}catch(e){}</script>
-<style>html.r8-raesing body{visibility:hidden}html.r8-raesing{background:#000}</style>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Verkefnin okkar - REYTAL</title>
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="description" content="Skoðaðu verkefni REYTAL og sjáðu hvernig við höfum hannað og þróað vefi, netverslanir og stafrænar lausnir fyrir ólík fyrirtæki.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://reytal.is/verkefni">
@@ -21,11 +16,14 @@
 <meta property="og:image:alt" content="REYTAL">
 <meta property="og:site_name" content="REYTAL">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#F3F0EA">
 <link rel="canonical" href="https://reytal.is/verkefni">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#062C38">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,200..800&family=DM+Mono:wght@400;500&display=swap">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-KZYV12RDN2"></script>
 <script>
@@ -34,434 +32,93 @@
   gtag('js', new Date());
   gtag('config', 'G-KZYV12RDN2');
 </script>
-
-<link rel="stylesheet" href="style.css?v=14">
-<link rel="stylesheet" href="reytal-ui.css?v=2">
-<style>
-  
-  
-
-  /* NAV: fastur efst, morphast mjúklega í miðjusetta pillu þegar skrollað er */
-  
-
-  /* PAGE-HERO */
-  .top{position:relative;}
-  h1,h2{text-transform:uppercase;}
-  .page-hero{position:relative;padding:clamp(72px,11vh,128px) 0 clamp(56px,8vh,96px);}
-  
-
-  
-
-  h1{
-    font-family:'DM Sans',sans-serif;font-weight:700;
-    font-size:clamp(40px,6.5vw,104px);line-height:0.9;letter-spacing:-0.008em;
-    position:relative;z-index:1;
-    display:flex;flex-direction:column;align-items:flex-start;gap:0.05em;
-    margin-top:clamp(36px,6vw,80px);
-  }
-  h1 .accent{color:var(--navy);}
-  /* smá aukabil og hærri línuhæð í mobile - annars geta há/lág stafi eins og
-     Þ og Í í efri og neðri línu skarast og virkað eins og þeir skerist af */
-  @media (max-width:620px){
-    h1{line-height:0.98;gap:0.08em;}
-  }
-
-  .page-hero p.lede{
-    font-size:19px;line-height:1.6;color:#2a2a2a;max-width:560px;
-    margin-top:clamp(28px,4vh,40px);position:relative;z-index:1;
-  }
-
-  /* ── VERKEFNA-INDEX: sami stíll og á forsíðunni ─────────────── */
-  .work{position:relative;z-index:1;padding:clamp(72px,10vh,120px) 0 clamp(96px,13vh,150px);}
-  .work-index{border-top:1px solid rgba(11,12,13,0.14);}
-  .work-row{
-    display:grid;grid-template-columns:1fr auto;
-    gap:clamp(20px,3vw,48px);align-items:start;
-    padding:clamp(26px,4vh,40px) 0;
-    border-bottom:1px solid rgba(11,12,13,0.14);
-    text-decoration:none;color:inherit;
-  }
-  .work-row h3{
-    font-family:'DM Sans',sans-serif;font-weight:700;
-    font-size:clamp(26px,3.6vw,44px);line-height:1.05;letter-spacing:-0.02em;
-    display:flex;align-items:center;gap:0.35em;
-    transition:color .3s ease;
-  }
-  .work-row .arrow{
-    font-size:0.62em;
-    opacity:0;transform:translateX(-8px);
-    transition:opacity .3s ease, transform .3s cubic-bezier(.25,.6,.25,1);
-    color:var(--slate);
-  }
-  .work-row:hover h3{color:var(--navy);}
-  .work-row:hover .arrow{opacity:1;transform:translateX(0);}
-  .work-client{
-    font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;
-    color:var(--slate);display:block;margin-top:8px;
-  }
-  .work-row p{
-    font-size:15px;line-height:1.6;color:#2a2a2a;max-width:520px;margin-top:10px;
-  }
-  .work-tags{
-    display:flex;flex-wrap:nowrap;gap:8px;justify-content:flex-end;
-    padding-top:12px;
-  }
-  .work-tag{
-    font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.04em;text-transform:uppercase;
-    border:1px solid rgba(11,12,13,0.22);border-radius:999px;padding:6px 14px;color:var(--navy);
-    white-space:nowrap;
-  }
-
-  /* ── CTA ────────────────────────────────────────────────────── */
-  .cta{position:relative;z-index:1;padding:0 0 clamp(96px,13vh,150px);}
-  .cta-box{
-    border-top:1px solid rgba(11,12,13,0.12);
-    padding-top:clamp(48px,7vh,72px);
-    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px;
-  }
-  .cta-box h2{
-    font-family:'DM Sans',sans-serif;font-weight:700;
-    font-size:clamp(24px,2.8vw,34px);letter-spacing:-0.01em;max-width:480px;
-  }
-  
-
-  @media (max-width:760px){
-    .work-row{grid-template-columns:1fr;gap:8px;}
-    .work-tags{flex-wrap:wrap;justify-content:flex-start;padding-top:6px;}
-    .cta-box{flex-direction:column;align-items:flex-start;}
-  }
-
-  /* ── SPLASH: síðuskipta-skjár (sami og B á forsíðunni) ────────── */
-  
-  
-
-  /* ── FYRIRSAGNA-REVEAL: orðin rísa upp úr ósýnilegri línu, hvert á
-     fætur öðru, með örlitlum halla sem réttir úr sér á leiðinni ── */
-
-
-  /* ── LOGO-VAFRAGLUGGI: vafragluggi sem hallar í rými (sama og
-     Vafragluggi-elementið í reytal-ui.css) og byggist upp aftur og aftur
-     með nýju logoi efst: vefirnir sem við smíðuðum. Í tölvu hægra megin
-     við fyrirsögnina, í síma undir textanum. Kemur í stað logo-hringekjunnar
-     og logo-borðans. ── */
-  .page-hero .wrap{position:relative;}
-  .logo-win-host{
-    position:absolute;right:0;top:50%;transform:translateY(-50%);
-    width:min(420px,34vw);aspect-ratio:1;
-    display:grid;place-items:center;perspective:1100px;z-index:1;
-  }
-  .logo-win{position:relative;width:92%;aspect-ratio:4/3.1;}
-  .logo-win .inner{position:absolute;inset:0;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;}
-  .logo-win .lw-body{flex:1;padding:7%;display:flex;flex-direction:column;gap:6%;}
-  .logo-win .lw-brand{flex:0 0 36%;position:relative;border-radius:10px;background:rgba(243,240,234,.8);}
-  /* hvít SVG þvinguð í svart með brightness(0), eins og annars staðar */
-  .logo-win .lw-brand img{
-    position:absolute;left:50%;top:50%;display:block;width:auto;height:auto;max-width:62%;max-height:52%;object-fit:contain;
-    filter:brightness(0);opacity:0;transform:translate(-50%,-50%) scale(.94);
-    transition:opacity .45s ease,transform .6s cubic-bezier(.25,.6,.25,1);
-  }
-  .logo-win .lw-brand img.on{opacity:.86;transform:translate(-50%,-50%) scale(1);}
-  .logo-win .lw-lines{display:flex;flex-direction:column;gap:9px;}
-  .logo-win .lw-lines s{display:block;height:6px;border-radius:3px;background:rgba(13,70,89,.14);transform-origin:left;}
-  .logo-win .lw-lines s:nth-child(1){width:74%;}
-  .logo-win .lw-lines s:nth-child(2){width:52%;}
-  .logo-win .lw-cols{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:6%;}
-  .logo-win .lw-cols b{display:block;border-radius:8px;background:rgba(190,191,166,.4);transform-origin:bottom;}
-  .logo-win.build .lw-lines s{animation:lwGrow .8s cubic-bezier(.25,.6,.25,1) both;}
-  .logo-win.build .lw-lines s:nth-child(2){animation-delay:.08s;}
-  .logo-win.build .lw-cols b{animation:lwGrowY .8s cubic-bezier(.25,.6,.25,1) both;}
-  .logo-win.build .lw-cols b:nth-child(2){animation-delay:.08s;}
-  .logo-win.build .lw-cols b:nth-child(3){animation-delay:.16s;}
-  @keyframes lwGrow{from{transform:scaleX(0);opacity:0;}to{transform:none;opacity:1;}}
-  @keyframes lwGrowY{from{transform:scaleY(0);opacity:0;}to{transform:none;opacity:1;}}
-  .logo-win .lw-chip{position:absolute;right:-10%;bottom:12%;transform:translateZ(50px);display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:999px;}
-  .logo-win .lw-chip i{width:6px;height:6px;border-radius:50%;background:var(--navy);animation:lwPulse 1.8s ease-in-out infinite;}
-  .logo-win .lw-chip span{display:flex;gap:4px;}
-  .logo-win .lw-chip b{display:block;width:14px;height:4px;border-radius:2px;background:rgba(13,70,89,.16);transition:background .3s ease;}
-  .logo-win .lw-chip b.on{background:var(--navy);}
-  @keyframes lwPulse{0%,100%{box-shadow:0 0 0 0 rgba(13,70,89,.35);}50%{box-shadow:0 0 0 6px rgba(13,70,89,0);}}
-  @media (max-width:1100px){
-    .logo-win-host{position:relative;top:auto;right:auto;transform:none;width:min(360px,100%);aspect-ratio:5/4;margin:clamp(28px,5vh,44px) auto 0;}
-    /* merkið fer ekki út fyrir skjábrún í mjóum glugga */
-    .logo-win .lw-chip{right:-3%;}
-    .logo-win.u-tilt{animation-name:lwTiltSoft;}
-  }
-  @keyframes lwTiltSoft{0%,100%{transform:rotateX(8deg) rotateY(-8deg);}50%{transform:rotateX(10deg) rotateY(-3deg);}}
-  @media (prefers-reduced-motion:reduce){
-    .logo-win.build .lw-lines s,.logo-win.build .lw-cols b,.logo-win .lw-chip i{animation:none;}
-    .logo-win .lw-brand img{transition:none;}
-  }
-
-  /* ── VERKEFNIN: fljótandi spjöld í þremur dálkum, í sama stíl og
-     teymið á /um-okkur (hliðraðir dálkar, hraði við skrun, snúningsrammi) ───── */
-  .vg{padding:clamp(24px,6vh,64px) 0 clamp(64px,10vh,120px);}
-  .vg-dalkar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(32px,4vw,44px);align-items:start;
-    --p:0;padding-bottom:clamp(90px,11vw,170px);}
-  .vg-dalkur{display:flex;flex-direction:column;gap:clamp(32px,4vw,44px);
-    transform:translate3d(0,calc(var(--ofs,0px) + var(--p) * var(--rek,0px)),0);will-change:transform;}
-  .vg-dalkur:nth-child(1){--ofs:0px;--rek:-14px;}
-  .vg-dalkur:nth-child(2){--ofs:clamp(70px,10vw,150px);--rek:-70px;}
-  .vg-dalkur:nth-child(3){--ofs:clamp(30px,4.5vw,70px);--rek:-36px;}
-  .vg-kort{position:relative;display:block;color:#fff;text-decoration:none;}
-  .vg-flotur{position:relative;width:100%;aspect-ratio:var(--hlutfall,4/5);border-radius:6px;overflow:hidden;background:var(--navy);}
-  .vg-flotur img.vg-midill,.vg-flotur video.vg-midill{width:100%;height:100%;object-fit:cover;object-position:center center;display:block;
-    transition:transform .8s cubic-bezier(.25,.6,.25,1);}
-  .vg-kort:hover .vg-midill{transform:scale(1.045);}
-  .vg-flotur::after{content:'';position:absolute;left:0;right:0;bottom:0;height:52%;
-    background:linear-gradient(to top,rgba(0,0,0,0.62),rgba(0,0,0,0.2) 55%,transparent);pointer-events:none;}
-  /* lógóspjöld í þremur litum: svart, kremað og navy */
-  .vg-kort.logo .vg-flotur{display:grid;place-items:center;}
-  .vg-kort.logo .vg-flotur > *{grid-area:1/1;}
-  .vg-kort.svart .vg-flotur{background:var(--black);}
-  .vg-kort.krem .vg-flotur{background:#E9E5DC;}
-  .vg-kort.blar .vg-flotur{background:var(--navy);}
-  .vg-kort.logo .vg-flotur::after{opacity:0;transition:opacity .5s ease;}
-  .vg-logo{position:relative;z-index:1;width:56%;max-height:30%;object-fit:contain;transition:transform .8s cubic-bezier(.25,.6,.25,1),opacity .45s ease;}
-  .vg-kort.krem .vg-logo{filter:brightness(0);}
-  .vg-kort.svart .vg-logo,.vg-kort.blar .vg-logo{filter:brightness(0) invert(1);}
-  .vg-kort.logo:hover .vg-logo{transform:scale(1.06);}
-  /* lyfta: lógóið hverfur ekki við hover heldur rennur upp ofan á myndbandið */
-  .vg-kort.logo.medmynd.lyfta:hover .vg-merkjahopur{opacity:1;transform:translateY(-62%) scale(.94);transition:transform 1.1s cubic-bezier(.22,.61,.24,1),opacity .45s ease;}
-  .vg-kort.logo.medmynd.lyfta:hover .vg-logo{opacity:1;}
-  /* hreyfð lógó (Lottie): orðmerkið sem mynd og hreyfimyndin ofan á henni */
-  .vg-lottie{display:block;height:auto;max-height:none;}
-  .vg-lottie img{display:block;width:100%;height:100%;}
-  .vg-lottie img.laust{position:absolute;inset:0;margin:auto;width:70%;height:70%;object-fit:contain;}
-  .vg-lottie-svid{position:absolute;top:0;bottom:0;}
-  .vg-lottie-svid svg{display:block;width:100% !important;height:100% !important;}
-  /* mjög breitt og grannt lógó: fær meira pláss svo það lesist */
-  .vg-logo[src*="logo-aurora"]{width:80%;}
-  .vg-logo[src*="logo-fle"]{width:74%;}
-  .vg-logo[src*="logo-mdf"]{width:58%;max-height:44%;}
-  /* myndbandið er með merkið brennt í hægra horn; við sýnum vinstri hlutann svo það skerist ekki í tvennt */
-  .vg-flotur video.vg-midill[src*="mdf-web"]{object-position:30% 50%;}
-  .vg-kort.krem .vg-info h3,.vg-kort.krem .vg-pilla,.vg-kort.krem .vg-or{color:var(--black);border-color:rgba(11,12,13,.3);}
-  /* lógóspjald sem á myndefni: vefurinn kemur í ljós við hover */
-  .vg-kort.logo .vg-midill{position:absolute;inset:0;opacity:0;transition:opacity .5s ease,transform .8s cubic-bezier(.25,.6,.25,1);}
-  .vg-kort.logo.medmynd:hover .vg-midill{opacity:1;}
-  .vg-kort.logo.medmynd:hover .vg-logo{opacity:0;}
-  .vg-kort.logo.medmynd:hover .vg-flotur::after{opacity:1;}
-  .vg-kort.krem.medmynd:hover .vg-info h3,.vg-kort.krem.medmynd:hover .vg-pilla,.vg-kort.krem.medmynd:hover .vg-or{color:#fff;border-color:rgba(255,255,255,.45);}
-  /* Veföld: rist af kössum eins og á vefold.is, púlsa og lýsast upp við músina */
-  .vg-rist{position:absolute;inset:0;display:grid;grid-template-columns:repeat(7,1fr);grid-auto-rows:1fr;gap:2.4%;padding:5%;
-    background:radial-gradient(70% 55% at 22% 18%,rgba(28,116,217,.28),transparent 70%),linear-gradient(160deg,#191a26,#101119 55%,#08090d);}
-  .vg-rist i{position:relative;border-radius:18%;border:1px solid rgba(255,255,255,.06);background:rgba(255,255,255,.016);}
-  .vg-rist i::before,.vg-rist i::after{content:'';position:absolute;inset:-1px;border-radius:inherit;opacity:0;pointer-events:none;}
-  .vg-rist i.p::before{border:1px solid rgba(255,255,255,.32);background:rgba(255,255,255,.07);
-    animation:vgRistPuls var(--pd,4s) ease-in-out var(--pt,0s) infinite;animation-play-state:paused;}
-  .vg-rist i::after{border:1px solid rgba(120,178,255,.75);
-    background:radial-gradient(120% 120% at 50% 0,rgba(28,116,217,.22),rgba(28,116,217,.06));
-    box-shadow:0 0 18px -4px rgba(28,116,217,.55),inset 0 1px 0 rgba(255,255,255,.12);
-    opacity:calc(var(--g,0) * .85);transition:opacity .9s ease;}
-  .vg-rist i.h::after{opacity:1;border-color:rgba(160,200,255,.95);
-    background:radial-gradient(120% 120% at 50% 0,rgba(43,131,232,.55),rgba(28,116,217,.22));
-    box-shadow:0 0 28px -2px rgba(28,116,217,.75),inset 0 1px 0 rgba(255,255,255,.25);transition-duration:.12s;}
-  @keyframes vgRistPuls{0%,100%{opacity:.08;}50%{opacity:1;}}
-  .vg-kort:hover .vg-rist i.p::before{animation-play-state:running;}
-  .vg-kort.logo.medrist:hover .vg-midill{opacity:1;transform:none;}
-  .vg-kort.logo.medrist:hover .vg-flotur::after{opacity:1;}
-  /* lógóið rennur rólega upp (hópurinn, því lógóið sjálft er án hreyfingar innan hópsins) */
-  .vg-kort.logo.medrist .vg-merkjahopur{transition:transform 1.1s cubic-bezier(.22,.61,.24,1);}
-  .vg-kort.logo.medrist:hover .vg-merkjahopur{transform:translateY(-62%) scale(.94);}
-  @media (hover:none){.vg-kort.medrist .vg-midill,.vg-kort.logo.medrist .vg-flotur::after{opacity:1;}.vg-rist i.p::before{animation-play-state:running;}}
-  @media (prefers-reduced-motion:reduce){.vg-rist i.p::before{animation:none;opacity:.5;}}
-  /* snúningsramminn, sami og á teymismyndunum */
-  @property --hornid{syntax:'<angle>';inherits:false;initial-value:0deg;}
-  .vg-flotur::before{content:'';position:absolute;inset:0;z-index:3;border-radius:inherit;padding:1.5px;
-    background:conic-gradient(from var(--hornid),rgba(255,255,255,.95) 0deg,var(--rak,#E07A45) 70deg,var(--rak,#E07A45) 150deg,
-      var(--rak2,#6E9FB8) 230deg,var(--rak2,#6E9FB8) 300deg,rgba(255,255,255,.95) 360deg);
-    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
-    opacity:0;transition:opacity .55s ease;pointer-events:none;animation:rammiSnyst 9s linear infinite;animation-play-state:paused;}
-  .vg-kort:hover .vg-flotur::before{opacity:.95;animation-play-state:running;}
-  @keyframes rammiSnyst{to{--hornid:360deg;}}
-  .vg-info{position:absolute;left:18px;right:18px;bottom:16px;z-index:2;display:flex;flex-direction:column;gap:3px;text-align:left;
-    transition:transform .5s cubic-bezier(.25,.6,.25,1);}
-  .vg-kort:hover .vg-info{transform:translateY(-5px);}
-  .vg-info h3{font-family:'DM Sans',sans-serif;font-weight:500;font-size:20px;letter-spacing:-0.01em;color:#fff;margin:0;}
-  .vg-pillur{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;}
-  .vg-pilla{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:#fff;
-    border:1px solid rgba(255,255,255,0.45);border-radius:999px;padding:6px 13px;width:fit-content;}
-  .vg-or{position:absolute;top:14px;right:16px;z-index:2;color:#fff;font-size:18px;opacity:0;transform:translate(-6px,6px);
-    transition:opacity .3s ease,transform .45s cubic-bezier(.2,.8,.2,1);}
-  .vg-kort:hover .vg-or{opacity:1;transform:none;}
-
-  /* skjáskot í litlum vafraglugga: sést heilt, ekkert klippt */
-  .vg-vafri{position:absolute;left:12%;right:12%;top:8%;z-index:2;border-radius:8px;overflow:hidden;background:#fff;
-    box-shadow:0 28px 60px -22px rgba(0,0,0,.55),0 0 0 1px rgba(0,0,0,.06);
-    opacity:0;transform:translateY(18px) scale(.96);transition:opacity .45s ease,transform .7s cubic-bezier(.2,.8,.2,1);}
-  .vg-vafri-bar{display:flex;align-items:center;gap:5px;height:20px;padding:0 9px;background:#ECE9E2;}
-  .vg-vafri-bar i{width:7px;height:7px;border-radius:50%;background:rgba(11,12,13,.18);}
-  .vg-vafri-bar span{margin-left:8px;font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.04em;color:rgba(11,12,13,.5);white-space:nowrap;overflow:hidden;}
-  .vg-vafri img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top center;}
-  .vg-kort.medskot:hover .vg-vafri,.vg-kort.medskot:focus-visible .vg-vafri{opacity:1;transform:none;}
-  .vg-kort.medskot:hover .vg-logo,.vg-kort.medskot:hover .vg-ord{opacity:0;transform:translateY(-10px) scale(.96);}
-  .vg-ord{position:relative;z-index:1;font-family:'Archivo',sans-serif;font-weight:900;text-transform:uppercase;line-height:.95;letter-spacing:-.015em;
-    text-align:center;padding:0 12%;font-size:clamp(26px,3vw,46px);transition:transform .8s cubic-bezier(.25,.6,.25,1),opacity .45s ease;}
-  .vg-kort.krem .vg-ord{color:var(--black);}
-  .vg-kort.svart .vg-ord,.vg-kort.blar .vg-ord{color:var(--cream);}
-  .vg-merkjahopur{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:14px;width:100%;
-    transition:transform .8s cubic-bezier(.25,.6,.25,1),opacity .45s ease;}
-  .vg-merkjahopur .vg-logo{transition:none;}
-  .vg-kort.logo:hover .vg-merkjahopur{transform:scale(1.06);}
-  .vg-kort.logo.medmynd:hover .vg-merkjahopur{opacity:0;}
-  .vg-logo.litad{filter:none !important;width:38%;max-height:none;}
-  .vg-undir{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;opacity:.7;}
-  .vg-kort.krem .vg-undir{color:var(--black);}
-  .vg-kort.svart .vg-undir,.vg-kort.blar .vg-undir{color:var(--cream);}
-  /* nafn, lýsing og pillur eru falin í hvíld; lógóið stendur eitt og sér */
-  @media (hover:hover){
-    .vg-info{opacity:0;transform:translateY(10px);transition:opacity .35s ease,transform .5s cubic-bezier(.25,.6,.25,1);}
-    .vg-kort:hover .vg-info,.vg-kort:focus-visible .vg-info{opacity:1;transform:none;transition-delay:.08s;}
-  }
-  /* örstutt lýsing sem opnast undir nafninu við hover (grid 0fr → 1fr) */
-  .vg-lysing{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .45s cubic-bezier(.25,.6,.25,1),opacity .35s ease;}
-  .vg-lysing > span{overflow:hidden;font-family:'DM Sans',sans-serif;font-size:14px;line-height:1.4;color:rgba(255,255,255,.88);max-width:34ch;}
-  .vg-kort.krem .vg-lysing > span{color:rgba(11,12,13,.75);}
-  .vg-kort.krem.medmynd:hover .vg-lysing > span{color:rgba(255,255,255,.88);}
-  .vg-kort:hover .vg-lysing,.vg-kort:focus-visible .vg-lysing{grid-template-rows:1fr;opacity:1;}
-  .vg-kort:hover .vg-lysing > span{padding-top:2px;}
-  @media (hover:none){.vg-lysing{grid-template-rows:1fr;opacity:1;}
-    /* sími: textinn er alltaf sýnilegur, svo öll spjöld eru jafnhá og lógóið situr ofar */
-    .vg-flotur{aspect-ratio:4/5 !important;}
-    .vg-kort.logo .vg-flotur{padding-bottom:34%;}}
-  /* hin verkefnin: sömu línur og á verkefnasíðunni, bara minni og þéttari */
-  .vg-fleiri{margin-top:clamp(24px,5vh,56px);}
-  .vg-fleiri h2{font-family:'DM Mono',monospace;font-weight:500;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 18px;opacity:.7;}
-  .vg-litil .work-row{padding:clamp(16px,2.4vh,22px) 0;gap:clamp(16px,2vw,32px);}
-  .vg-litil .work-row h3{font-size:clamp(19px,1.9vw,26px);}
-  .vg-litil .work-client{font-size:10px;margin-top:6px;}
-  .vg-litil .work-row p{font-size:14px;line-height:1.55;margin-top:6px;max-width:560px;}
-  .vg-litil .work-tags{padding-top:4px;gap:6px;}
-  .vg-litil .work-tag{font-size:10px;padding:5px 11px;}
-  @media (max-width:760px){
-    .vg-dalkar{grid-template-columns:1fr;padding-bottom:0;}
-    .vg-dalkur{transform:none !important;}
-    .vg-fleiri{grid-template-columns:1fr;}
-  }
-  @media (prefers-reduced-motion:reduce){.vg-dalkar{--p:0 !important;}.vg-flotur::before{animation:none;}}
-</style>
-<style>
-  /* JÓL (1. des. til 6. jan.): snjóskafl á merkinu; html.jol er sett í <head> eftir dagsetningu */
-  .snjoskafl{display:none;}
-  html.jol .snjoskafl{display:block;}
-  .snjoskafl path{vector-effect:non-scaling-stroke;}
-</style>
-<script>
-// jólaskraut 1. desember til 6. janúar (?jol=1 sýnir það utan tímabils, til prófunar)
-(function(){ var n = new Date(), m = n.getMonth(), d = n.getDate();
-  if (m === 11 || (m === 0 && d <= 6) || /[?&]jol=1/.test(location.search)) document.documentElement.classList.add('jol'); })();
-</script>
+<link rel="stylesheet" href="/stilar.css?v=1212x">
+<link rel="stylesheet" href="/verkefni.css?v=1212x">
 </head>
-<body class="tone-sage">
+<body>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="markStack" viewBox="0 0 23.19 18.89">
-    <g id="sT">
-      <path d="M14.83,18.89v-1.81h3.17s0-6.73,0-6.73h2.03v6.73s3.17,0,3.17,0v1.81h-8.36Z"/>
-      <path d="M9.37,10.35l.5,1.49h3.55l.49-1.49h2.07l-3.14,8.54h-2.41l-3.21-8.54h2.15ZM12.86,13.53h-2.41l.49,1.46c.15.43.39,1.15.72,2.16.42-1.3.66-2.02.71-2.16l.49-1.46Z"/>
-      <path d="M3.91,12.16H0v-1.81h5.94v8.54h-2.03v-6.73Z"/>
-    </g>
-    <g id="sR">
-      <path d="M7.03,7.62c0,.38.09.69.24.92h-2.09c-.13-.24-.2-.55-.2-.94l-.04-.96c-.02-.47-.12-.8-.32-.98-.2-.18-.51-.27-.94-.27h-1.66v3.14H0V0h4.04c1,0,1.77.22,2.3.67s.8,1.05.8,1.8c0,.98-.46,1.66-1.38,2.03.44.14.75.36.92.66.17.3.27.72.29,1.26l.06,1.2ZM2.03,3.87h1.79c.39,0,.7-.1.91-.29.22-.2.32-.48.32-.85,0-.74-.42-1.12-1.27-1.12h-1.75v2.25Z"/>
-      <path d="M14.25,1.81h-4.1v1.55h3.38v1.7h-3.38v1.67h4.09v1.81h-6.11V0h6.13v1.81Z"/>
-      <path d="M20.96,0h2.23l-3.17,5.22v3.32h-2.03v-3.32L14.8,0h2.29l1.97,3.36,1.91-3.36Z"/>
-      <path d="M16.65,7.31c.15.14.22.31.22.52s-.07.37-.22.51c-.15.14-.33.21-.53.21s-.39-.07-.54-.21c-.15-.14-.22-.31-.22-.51s.07-.38.22-.52c.15-.14.33-.21.54-.21s.39.07.53.21ZM16.53,8.23c.11-.11.16-.24.16-.4s-.05-.3-.16-.41c-.11-.11-.25-.16-.41-.16s-.3.05-.41.16c-.11.11-.17.24-.17.41s.06.3.17.4c.11.11.25.16.41.16s.3-.05.41-.16ZM16.44,8.1s.01.07.03.09h-.21s-.02-.06-.02-.09v-.08s-.01-.06-.03-.07c-.01-.01-.04-.02-.07-.02h-.12v.26h-.2v-.74h.35c.09,0,.15.02.2.06s.07.09.07.16c0,.08-.03.13-.1.17.06.03.09.08.09.16v.1ZM16.02,7.78h.13c.06,0,.09-.03.09-.08s-.03-.08-.09-.08h-.13v.16Z"/>
-    </g>
-  </symbol>
-  <symbol id="markWide" viewBox="0 0 46.38 8.54">
-    <g>
-      <path d="M7.03,7.62c0,.38.09.69.24.92h-2.09c-.13-.24-.2-.55-.2-.94l-.04-.96c-.02-.47-.12-.8-.32-.98-.2-.18-.51-.27-.94-.27h-1.66v3.14H0V0h4.04c1,0,1.77.22,2.3.67s.8,1.05.8,1.8c0,.98-.46,1.66-1.38,2.03.44.14.75.36.92.66.17.3.27.72.29,1.26l.06,1.2ZM2.03,3.87h1.79c.39,0,.7-.1.91-.29.22-.2.32-.48.32-.85,0-.74-.42-1.12-1.27-1.12h-1.75v2.25Z"/>
-      <path d="M14.25,1.81h-4.1v1.55h3.38v1.7h-3.38v1.67h4.09v1.81h-6.11V0h6.13v1.81Z"/>
-      <path d="M20.96,0h2.23l-3.17,5.22v3.32h-2.03v-3.32L14.8,0h2.29l1.97,3.36,1.91-3.36Z"/>
-      <path d="M16.65,7.31c.15.14.22.31.22.52s-.07.37-.22.51c-.15.14-.33.21-.53.21s-.39-.07-.54-.21c-.15-.14-.22-.31-.22-.51s.07-.38.22-.52c.15-.14.33-.21.54-.21s.39.07.53.21ZM16.53,8.23c.11-.11.16-.24.16-.4s-.05-.3-.16-.41c-.11-.11-.25-.16-.41-.16s-.3.05-.41.16c-.11.11-.17.24-.17.41s.06.3.17.4c.11.11.25.16.41.16s.3-.05.41-.16ZM16.44,8.1s.01.07.03.09h-.21s-.02-.06-.02-.09v-.08s-.01-.06-.03-.07c-.01-.01-.04-.02-.07-.02h-.12v.26h-.2v-.74h.35c.09,0,.15.02.2.06s.07.09.07.16c0,.08-.03.13-.1.17.06.03.09.08.09.16v.1ZM16.02,7.78h.13c.06,0,.09-.03.09-.08s-.03-.08-.09-.08h-.13v.16Z"/>
-    </g>
-    <g transform="translate(23.19,-10.35)">
-      <path d="M14.83,18.89v-1.81h3.17s0-6.73,0-6.73h2.03v6.73s3.17,0,3.17,0v1.81h-8.36Z"/>
-      <path d="M9.37,10.35l.5,1.49h3.55l.49-1.49h2.07l-3.14,8.54h-2.41l-3.21-8.54h2.15ZM12.86,13.53h-2.41l.49,1.46c.15.43.39,1.15.72,2.16.42-1.3.66-2.02.71-2.16l.49-1.46Z"/>
-      <path d="M3.91,12.16H0v-1.81h5.94v8.54h-2.03v-6.73Z"/>
-    </g>
-  </symbol>
-</svg>
-
-<!-- SPLASH: síðuskipta-skjár -->
-<div class="splash" id="splashB" aria-hidden="true">
-  <svg class="splash-mark" viewBox="0 0 23.19 18.89"><use href="#markStack"/></svg>
-  <div class="splash-bar"><span></span></div>
+<!-- Bakgrunnur: hægfara litaský og korn, fast á bak við allt -->
+<div class="bakgrunnur" aria-hidden="true">
+  <i class="sky sky1"></i><i class="sky sky2"></i><i class="sky sky3"></i>
+  <i class="ljosblettur"></i>
+  <svg class="sidu-form" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g class="sf" style="--i:0;--hr:.35"><path class="sf-blettur" d="M-120 -80H820C760 110 580 210 400 300 220 390 70 500-120 560Z"/></g>
+    <g class="sf" style="--i:1;--hr:.7"><path class="sf-bordi" pathLength="1" d="M-160 1040C160 700 380 330 720 210S1290 250 1600-120"/></g>
+    <g class="sf" style="--i:2;--hr:1.1"><circle class="sf-hringur" cx="1170" cy="-10" r="170"/></g>
+  </svg>
+  <svg class="korn"><filter id="kornsia"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0"/></filter><rect width="100%" height="100%" filter="url(#kornsia)"/></svg>
 </div>
 
-
-<!-- FARSÍMAVALMYND -->
-<div class="mobile-menu" id="mobileMenu">
-  <button class="menu-close" id="menuClose" aria-label="Loka valmynd">Loka</button>
-  <a href="/">Heim</a>
-  <a href="/thjonusta">Þjónusta</a>
-  <a href="/verkefni" class="active">Verkefni</a>
-  <a href="/vefuttekt">Vefúttekt</a>
-  <a href="/um-okkur">Um okkur</a>
-</div>
-<div class="site">
-<div class="top">
-  <div class="orb"><div class="blob"></div></div>
-<header>
-  <nav class="wrap">
-    <a href="/" class="logo-mark" aria-label="REYTAL">
-      <svg viewBox="0 0 23.19 18.89" style="overflow:visible">
-        <g class="snjoskafl" fill="#fff" stroke="#BDB8AE" stroke-width="1" vector-effect="non-scaling-stroke" stroke-linejoin="round">
-          <path d="M-.45.3C-.3-1.5 1.5-2.2 3.1-1.75 4.8-2.4 6.9-1.85 7.3.1c.1.6-.3.9-.8.8-.4.6-1.2.6-1.5.05-1 .25-1.9.15-2.6.3-.5.55-1.4.45-1.6-.15C.3 1.1-.5.9-.45.3Z"/>
-          <path d="M7.8.3C8-1.5 9.8-2.05 11.2-1.6c1.6-.6 3.3-.1 3.45 1.6.05.6-.35.95-.85.85-.4.6-1.2.55-1.4 0-.9.25-1.9.2-2.6.35-.4.6-1.3.5-1.45-.05C7.95 1.1 7.75.8 7.8.3Z"/>
-          <path d="M14.5.35c.15-1.35 1.7-1.95 3-1.25.55.35.45 1.1-.05 1.25-.3.5-1 .45-1.2.05-.6.1-1.1.2-1.45.25-.25.05-.35-.1-.3-.3Z"/>
-          <path d="M20.65.35c.2-1.4 1.75-1.85 2.9-1.05.45.4.3 1.1-.2 1.2-.6.1-1 .5-1.4.1-.5.05-1 .1-1.25 0-.1-.05-.1-.15-.05-.25Z"/>
-        </g>
-        <path d="M14.83,18.89v-1.81h3.17s0-6.73,0-6.73h2.03v6.73s3.17,0,3.17,0v1.81h-8.36Z"/>
-        <path d="M9.37,10.35l.5,1.49h3.55l.49-1.49h2.07l-3.14,8.54h-2.41l-3.21-8.54h2.15ZM12.86,13.53h-2.41l.49,1.46c.15.43.39,1.15.72,2.16.42-1.3.66-2.02.71-2.16l.49-1.46Z"/>
-        <path d="M3.91,12.16H0v-1.81h5.94v8.54h-2.03v-6.73Z"/>
-        <path d="M7.03,7.62c0,.38.09.69.24.92h-2.09c-.13-.24-.2-.55-.2-.94l-.04-.96c-.02-.47-.12-.8-.32-.98-.2-.18-.51-.27-.94-.27h-1.66v3.14H0V0h4.04c1,0,1.77.22,2.3.67s.8,1.05.8,1.8c0,.98-.46,1.66-1.38,2.03.44.14.75.36.92.66.17.3.27.72.29,1.26l.06,1.2ZM2.03,3.87h1.79c.39,0,.7-.1.91-.29.22-.2.32-.48.32-.85,0-.74-.42-1.12-1.27-1.12h-1.75v2.25Z"/>
-        <path d="M14.25,1.81h-4.1v1.55h3.38v1.7h-3.38v1.67h4.09v1.81h-6.11V0h6.13v1.81Z"/>
-        <path d="M20.96,0h2.23l-3.17,5.22v3.32h-2.03v-3.32L14.8,0h2.29l1.97,3.36,1.91-3.36Z"/>
-        <path d="M16.65,7.31c.15.14.22.31.22.52s-.07.37-.22.51c-.15.14-.33.21-.53.21s-.39-.07-.54-.21c-.15-.14-.22-.31-.22-.51s.07-.38.22-.52c.15-.14.33-.21.54-.21s.39.07.53.21ZM16.53,8.23c.11-.11.16-.24.16-.4s-.05-.3-.16-.41c-.11-.11-.25-.16-.41-.16s-.3.05-.41.16c-.11.11-.17.24-.17.41s.06.3.17.4c.11.11.25.16.41.16s.3-.05.41-.16ZM16.44,8.1s.01.07.03.09h-.21s-.02-.06-.02-.09v-.08s-.01-.06-.03-.07c-.01-.01-.04-.02-.07-.02h-.12v.26h-.2v-.74h.35c.09,0,.15.02.2.06s.07.09.07.16c0,.08-.03.13-.1.17.06.03.09.08.09.16v.1ZM16.02,7.78h.13c.06,0,.09-.03.09-.08s-.03-.08-.09-.08h-.13v.16Z"/>
-      </svg>
-    </a>
-    <ul>
-      <li><a href="/">Heim</a></li>
-      <li><a href="/thjonusta">Þjónusta</a></li>
-      <li><a href="/verkefni" class="active">Verkefni</a></li>
-      <li><a href="/vefuttekt">Vefúttekt</a></li>
-      <li><a href="/um-okkur">Um okkur</a></li>
-    </ul>
-    <button class="menu-btn" id="menuBtn" aria-label="Opna valmynd">Valmynd</button>
+<!-- ═══ HAUS ═══ -->
+<header class="haus" id="haus">
+  <a href="/" class="haus-merki" aria-label="REYTAL, forsíða">
+    <svg viewBox="-.5 -.5 24.2 19.9" class="merki-lina" aria-hidden="true">
+      <path pathLength="1" style="--i:0" d="M7.03,7.62c0,.38.09.69.24.92h-2.09c-.13-.24-.2-.55-.2-.94l-.04-.96c-.02-.47-.12-.8-.32-.98-.2-.18-.51-.27-.94-.27h-1.66v3.14H0V0h4.04c1,0,1.77.22,2.3.67s.8,1.05.8,1.8c0,.98-.46,1.66-1.38,2.03.44.14.75.36.92.66.17.3.27.72.29,1.26l.06,1.2ZM2.03,3.87h1.79c.39,0,.7-.1.91-.29.22-.2.32-.48.32-.85,0-.74-.42-1.12-1.27-1.12h-1.75v2.25Z"/>
+      <path pathLength="1" style="--i:1" d="M14.25,1.81h-4.1v1.55h3.38v1.7h-3.38v1.67h4.09v1.81h-6.11V0h6.13v1.81Z"/>
+      <path pathLength="1" style="--i:2" d="M20.96,0h2.23l-3.17,5.22v3.32h-2.03v-3.32L14.8,0h2.29l1.97,3.36,1.91-3.36Z"/>
+      <path pathLength="1" style="--i:3" d="M3.91,12.16H0v-1.81h5.94v8.54h-2.03v-6.73Z"/>
+      <path pathLength="1" style="--i:4" d="M9.37,10.35l.5,1.49h3.55l.49-1.49h2.07l-3.14,8.54h-2.41l-3.21-8.54h2.15ZM12.86,13.53h-2.41l.49,1.46c.15.43.39,1.15.72,2.16.42-1.3.66-2.02.71-2.16l.49-1.46Z"/>
+      <path pathLength="1" style="--i:5" d="M14.83,18.89v-1.81h3.17s0-6.73,0-6.73h2.03v6.73s3.17,0,3.17,0v1.81h-8.36Z"/>
+    </svg>
+  </a>
+  <nav class="haus-valmynd" aria-label="Aðalvalmynd">
+    <a href="/thjonusta">Þjónusta</a>
+    <a href="/verkefni" aria-current="page">Verkefni</a>
+    <a href="/vefuttekt">Vefúttekt</a>
+    <a href="/um-okkur">Um okkur</a>
   </nav>
+  <a class="pilla pilla-ljos haus-samband" href="mailto:hallo@reytal.is"><span>Hafa samband</span></a>
+  <button class="valmyndarhnappur" id="valmyndarhnappur" aria-expanded="false" aria-controls="valmynd" aria-label="Opna valmynd">
+    <i></i><i></i><i></i>
+  </button>
 </header>
 
-<section class="page-hero">
-  <div class="wrap">
-    <h1><span>Nokkur</span><span class="flip-word">Verkefni</span></h1>
-    <p class="lede">Nokkur valin verkefni frá síðustu árum.</p>
-    <div class="logo-win-host" aria-hidden="true">
-      <div class="logo-win u-tilt" id="logoWin">
-        <div class="inner u-plate">
-          <div class="u-bar"><i></i><i></i><i></i><span class="url"></span></div>
-          <div class="lw-body">
-            <div class="lw-brand" id="logoWinBrand"></div>
-            <div class="lw-lines"><s></s><s></s></div>
-            <div class="lw-cols"><b></b><b></b><b></b></div>
-          </div>
-        </div>
-        <div class="lw-chip u-plate"><i></i><span id="logoWinDots"><b class="on"></b><b></b><b></b></span></div>
-      </div>
+<div class="valmynd" id="valmynd" hidden>
+  <div class="valmynd-spjald">
+    <a href="/" style="--n:0">Heim</a>
+    <a href="/thjonusta" style="--n:1">Þjónusta</a>
+    <a href="/thjonusta/vefthroun/" class="smaa" style="--n:2">Vefþróun <b>→</b></a>
+    <a href="/thjonusta/honnun/" class="smaa" style="--n:3">Hönnun og vörumerki <b>→</b></a>
+    <a href="/thjonusta/seo/" class="smaa" style="--n:4">Leitarvélabestun <b>→</b></a>
+    <a href="/thjonusta/hysing/" class="smaa" style="--n:5">Hýsing og rekstur <b>→</b></a>
+    <a href="/thjonusta/gervigreind/" class="smaa" style="--n:6">Gervigreind og sjálfvirkni <b>→</b></a>
+    <a href="/verkefni" style="--n:7">Verkefni</a>
+    <a href="/vefuttekt" style="--n:8">Vefúttekt</a>
+    <a href="/um-okkur" style="--n:9">Um okkur</a>
+    <a href="mailto:hallo@reytal.is" style="--n:10">Hafa samband</a>
+  </div>
+</div>
+
+<main>
+
+<!-- ═══ HETJAN: NOKKUR / VERKEFNI ═══ -->
+<section class="sidu-hetja" id="hetja-sida">
+  <div class="hetja-innra">
+    <div class="sidu-hetja-grind">
+      <h1 class="risi">
+        <span class="lina" style="--n:0"><span class="ytri"><span class="inn">Nokkur</span></span></span>
+        <span class="lina" style="--n:1"><span class="ytri"><span class="inn"><span class="flipp" id="flipp">Verkefni</span></span></span></span>
+      </h1>
+      <p class="sidu-inngangur kemur" style="--d:1.1s">Nokkur valin verkefni frá síðustu árum.</p>
     </div>
+    <a class="skrunor kemur" href="#verkefnin" style="--d:1.4s" aria-label="Skruna niður">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="skrunor-lina" d="M12 5v13"/><path class="skrunor-oddur" d="M7 13l5 5 5-5"/></svg>
+    </a>
   </div>
 </section>
-</div><!-- /.top -->
 
-<section class="vg">
-  <div class="wrap">
+<!-- ═══ VERKEFNIN: fljótandi spjöld, efnið kemur úr template#vgGogn (afrit af reytal.is/verkefni) ═══ -->
+<section class="verk-sida" id="verkefnin">
+  <div class="umgjord vg">
     <div class="vg-dalkar" id="vgDalkar" aria-label="Valin verkefni"><div class="vg-dalkur"></div><div class="vg-dalkur"></div><div class="vg-dalkur"></div></div>
     <div class="vg-fleiri" id="vgFleiri">
+      <header class="kafla-haus">
+        <h2 class="kafla-titill klippt"><span class="lina"><span class="inn lett">Fleiri</span></span><span class="lina"><span class="inn feitt">verkefni</span></span></h2>
+      </header>
       <div class="work-index vg-litil"></div>
     </div>
   </div>
 </section>
-
 <template id="vgGogn"><section class="work">
   <div class="blob2 blob2--a"></div>
   <div class="blob2 blob2--b"></div>
@@ -868,295 +525,96 @@
 </section>
 
 </template>
-<section class="cta">
-  <div class="wrap">
-    <div class="cta-box">
-      <h2>Eigum við að bæta þínu verkefni á listann?</h2>
-      <a href="mailto:hallo@reytal.is?subject=Fyrirspurn%20af%20vef" class="btn-primary"><span class="btn-label" data-label="Hafa samband">Hafa samband</span></a>
-    </div>
+
+<section class="samband samband-rond" id="samband">
+  <div class="umgjord samband-rod">
+    <h2 class="samband-spurn klippt"><span class="lina"><span class="inn">Eigum við að bæta þínu verkefni á listann?</span></span></h2>
+    <div class="synd" style="--n:1"><a class="pilla pilla-ljos pilla-stor" href="mailto:hallo@reytal.is?subject=Fyrirspurn%20af%20vef"><span>Hafa samband</span></a></div>
   </div>
 </section>
 
-<!-- FÓTUR -->
-<footer class="footer">
-  <div class="wrap">
-    <div class="f2-rod">
-      <div>RVK DGT ehf.<br><span class="f2-lag">© 2026</span></div>
-      <address>Guðrúnartún 8<br>105 Reykjavík<br><span class="f2-lag">og Tallinn</span></address>
-      <div><a href="mailto:hallo@reytal.is">hallo@reytal.is</a><br><a href="tel:+3545109000">510 9000</a></div>
-      <a class="f2-takki" href="mailto:hallo@reytal.is?subject=Fyrirspurn%20af%20vef" data-samband="">Hafa samband</a>
+</main>
+
+<footer class="fotur">
+  <div class="umgjord fotur-grind">
+    <div>
+      <p class="fotur-nafn">RVK DGT ehf.</p>
+      <p>Guðrúnartún 8, 105 Reykjavík<br>og Tallinn</p>
     </div>
+    <div>
+      <a href="mailto:hallo@reytal.is">hallo@reytal.is</a><br>
+      <a href="tel:+3545109000">510 9000</a>
+    </div>
+    <nav aria-label="Fótur">
+      <a href="/thjonusta">Þjónusta</a>
+      <a href="/verkefni" aria-current="page">Verkefni</a>
+      <a href="/vefuttekt">Vefúttekt</a>
+      <a href="/um-okkur">Um okkur</a>
+    </nav>
+    <p class="fotur-ar">© 2026</p>
   </div>
-  <a class="f2-merki" href="/" aria-label="REYTAL, aftur efst">
-    <svg class="f2-lina" viewBox="0 0 48.4 8.54" aria-hidden="true">
-      <g class="f2-rey">
-        <path d="M7.03,7.62c0,.38.09.69.24.92h-2.09c-.13-.24-.2-.55-.2-.94l-.04-.96c-.02-.47-.12-.8-.32-.98-.2-.18-.51-.27-.94-.27h-1.66v3.14H0V0h4.04c1,0,1.77.22,2.3.67s.8,1.05.8,1.8c0,.98-.46,1.66-1.38,2.03.44.14.75.36.92.66.17.3.27.72.29,1.26l.06,1.2ZM2.03,3.87h1.79c.39,0,.7-.1.91-.29.22-.2.32-.48.32-.85,0-.74-.42-1.12-1.27-1.12h-1.75v2.25Z"/>
-        <path d="M14.25,1.81h-4.1v1.55h3.38v1.7h-3.38v1.67h4.09v1.81h-6.11V0h6.13v1.81Z"/>
-        <path d="M20.96,0h2.23l-3.17,5.22v3.32h-2.03v-3.32L14.8,0h2.29l1.97,3.36,1.91-3.36Z"/>
-        <path d="M16.65,7.31c.15.14.22.31.22.52s-.07.37-.22.51c-.15.14-.33.21-.53.21s-.39-.07-.54-.21c-.15-.14-.22-.31-.22-.51s.07-.38.22-.52c.15-.14.33-.21.54-.21s.39.07.53.21ZM16.53,8.23c.11-.11.16-.24.16-.4s-.05-.3-.16-.41c-.11-.11-.25-.16-.41-.16s-.3.05-.41.16c-.11.11-.17.24-.17.41s.06.3.17.4c.11.11.25.16.41.16s.3-.05.41-.16ZM16.44,8.1s.01.07.03.09h-.21s-.02-.06-.02-.09v-.08s-.01-.06-.03-.07c-.01-.01-.04-.02-.07-.02h-.12v.26h-.2v-.74h.35c.09,0,.15.02.2.06s.07.09.07.16c0,.08-.03.13-.1.17.06.03.09.08.09.16v.1ZM16.02,7.78h.13c.06,0,.09-.03.09-.08s-.03-.08-.09-.08h-.13v.16Z"/>
-      </g>
-      <g transform="translate(25.2 -10.35)"><g>
-        <path d="M14.83,18.89v-1.81h3.17s0-6.73,0-6.73h2.03v6.73s3.17,0,3.17,0v1.81h-8.36Z"/>
-        <path d="M9.37,10.35l.5,1.49h3.55l.49-1.49h2.07l-3.14,8.54h-2.41l-3.21-8.54h2.15ZM12.86,13.53h-2.41l.49,1.46c.15.43.39,1.15.72,2.16.42-1.3.66-2.02.71-2.16l.49-1.46Z"/>
-        <path d="M3.91,12.16H0v-1.81h5.94v8.54h-2.03v-6.73Z"/>
-      </g></g>
+  <div class="fotmerki" aria-hidden="true">
+    <svg class="fot-bylgja" viewBox="0 0 1440 420" preserveAspectRatio="none"><path d="M0 260C300 170 760 120 1080 60 1240 30 1360 10 1440 0V420H0Z"/></svg>
+    <svg class="fot-stafir" viewBox="-.6 -3.2 48.4 12.9">
+      <defs><path id="fs0" d="M7.03,7.62c0,.38.09.69.24.92h-2.09c-.13-.24-.2-.55-.2-.94l-.04-.96c-.02-.47-.12-.8-.32-.98-.2-.18-.51-.27-.94-.27h-1.66v3.14H0V0h4.04c1,0,1.77.22,2.3.67s.8,1.05.8,1.8c0,.98-.46,1.66-1.38,2.03.44.14.75.36.92.66.17.3.27.72.29,1.26l.06,1.2ZM2.03,3.87h1.79c.39,0,.7-.1.91-.29.22-.2.32-.48.32-.85,0-.74-.42-1.12-1.27-1.12h-1.75v2.25Z"/><path id="fs1" d="M14.25,1.81h-4.1v1.55h3.38v1.7h-3.38v1.67h4.09v1.81h-6.11V0h6.13v1.81Z"/><path id="fs2" d="M20.96,0h2.23l-3.17,5.22v3.32h-2.03v-3.32L14.8,0h2.29l1.97,3.36,1.91-3.36Z"/><path id="fs3" d="M3.91,12.16H0v-1.81h5.94v8.54h-2.03v-6.73Z"/><path id="fs4" d="M9.37,10.35l.5,1.49h3.55l.49-1.49h2.07l-3.14,8.54h-2.41l-3.21-8.54h2.15ZM12.86,13.53h-2.41l.49,1.46c.15.43.39,1.15.72,2.16.42-1.3.66-2.02.71-2.16l.49-1.46Z"/><path id="fs5" d="M14.83,18.89v-1.81h3.17s0-6.73,0-6.73h2.03v6.73s3.17,0,3.17,0v1.81h-8.36Z"/><linearGradient id="fgljai" gradientUnits="userSpaceOnUse" x1="0" y1="-2" x2="30" y2="14"><stop offset="0" stop-color="#f3f0ea" stop-opacity=".92"/><stop offset=".38" stop-color="#f3f0ea" stop-opacity=".92"/><stop offset=".385" stop-color="#e3ecee" stop-opacity=".72"/><stop offset="1" stop-color="#dbe7ea" stop-opacity=".62"/></linearGradient></defs>
+      <g class="fs" style="--i:0"><use class="l3" href="#fs0"/><use class="l2" href="#fs0"/><use class="l1" href="#fs0"/></g><g class="fs" style="--i:1"><use class="l3" href="#fs1"/><use class="l2" href="#fs1"/><use class="l1" href="#fs1"/></g><g class="fs" style="--i:2"><use class="l3" href="#fs2"/><use class="l2" href="#fs2"/><use class="l1" href="#fs2"/></g><g class="fs" style="--i:3" transform="translate(24.1 -10.35)"><use class="l3" href="#fs3"/><use class="l2" href="#fs3"/><use class="l1" href="#fs3"/></g><g class="fs" style="--i:4" transform="translate(24.1 -10.35)"><use class="l3" href="#fs4"/><use class="l2" href="#fs4"/><use class="l1" href="#fs4"/></g><g class="fs" style="--i:5" transform="translate(24.1 -10.35)"><use class="l3" href="#fs5"/><use class="l2" href="#fs5"/><use class="l1" href="#fs5"/></g>
     </svg>
-    <svg class="f2-stafli" viewBox="0 0 23.19 18.89" aria-hidden="true">
-      <path d="M7.03,7.62c0,.38.09.69.24.92h-2.09c-.13-.24-.2-.55-.2-.94l-.04-.96c-.02-.47-.12-.8-.32-.98-.2-.18-.51-.27-.94-.27h-1.66v3.14H0V0h4.04c1,0,1.77.22,2.3.67s.8,1.05.8,1.8c0,.98-.46,1.66-1.38,2.03.44.14.75.36.92.66.17.3.27.72.29,1.26l.06,1.2ZM2.03,3.87h1.79c.39,0,.7-.1.91-.29.22-.2.32-.48.32-.85,0-.74-.42-1.12-1.27-1.12h-1.75v2.25Z"/><path d="M14.25,1.81h-4.1v1.55h3.38v1.7h-3.38v1.67h4.09v1.81h-6.11V0h6.13v1.81Z"/><path d="M20.96,0h2.23l-3.17,5.22v3.32h-2.03v-3.32L14.8,0h2.29l1.97,3.36,1.91-3.36Z"/><path d="M16.65,7.31c.15.14.22.31.22.52s-.07.37-.22.51c-.15.14-.33.21-.53.21s-.39-.07-.54-.21c-.15-.14-.22-.31-.22-.51s.07-.38.22-.52c.15-.14.33-.21.54-.21s.39.07.53.21ZM16.53,8.23c.11-.11.16-.24.16-.4s-.05-.3-.16-.41c-.11-.11-.25-.16-.41-.16s-.3.05-.41.16c-.11.11-.17.24-.17.41s.06.3.17.4c.11.11.25.16.41.16s.3-.05.41-.16ZM16.44,8.1s.01.07.03.09h-.21s-.02-.06-.02-.09v-.08s-.01-.06-.03-.07c-.01-.01-.04-.02-.07-.02h-.12v.26h-.2v-.74h.35c.09,0,.15.02.2.06s.07.09.07.16c0,.08-.03.13-.1.17.06.03.09.08.09.16v.1ZM16.02,7.78h.13c.06,0,.09-.03.09-.08s-.03-.08-.09-.08h-.13v.16Z"/>
-      <g><path d="M14.83,18.89v-1.81h3.17s0-6.73,0-6.73h2.03v6.73s3.17,0,3.17,0v1.81h-8.36Z"/><path d="M9.37,10.35l.5,1.49h3.55l.49-1.49h2.07l-3.14,8.54h-2.41l-3.21-8.54h2.15ZM12.86,13.53h-2.41l.49,1.46c.15.43.39,1.15.72,2.16.42-1.3.66-2.02.71-2.16l.49-1.46Z"/><path d="M3.91,12.16H0v-1.81h5.94v8.54h-2.03v-6.73Z"/></g>
-    </svg>
-  </a>
+  </div>
 </footer>
-<script>
-// REYTAL lyftist upp frá botninum: er alveg niðri þegar fóturinn birtist og
-// situr fullt þegar komið er neðst á síðuna
-(function(){
-  var m = document.querySelector('.f2-merki');
-  if (!m || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var bidur = false;
-  function lyfta(){
-    bidur = false;
-    var r = m.getBoundingClientRect(), vh = window.innerHeight;
-    // 0 þegar efri brún merkisins kemur inn neðst, 1 þegar neðri brúnin er komin að botni gluggans
-    var p = Math.min(1, Math.max(0, (vh - r.top) / Math.max(1, r.height)));
-    p = 1 - Math.pow(1 - p, 2);
-    [].forEach.call(m.querySelectorAll('svg'), function(x){ x.style.transform = 'translate3d(0,' + ((1 - p) * 100).toFixed(2) + '%,0)'; });
-  }
-  addEventListener('scroll', function(){ if (!bidur) { bidur = true; requestAnimationFrame(lyfta); } }, { passive: true });
-  addEventListener('resize', lyfta); addEventListener('load', lyfta); lyfta();
-})();
-</script>
-
-</div><!-- /.site -->
-
-<script>
-// VERKEFNIN: fljótandi spjöld. Efnið kemur úr gömlu línunum (template).
-(function(){
-  var gogn = document.getElementById("vgGogn"), dalkar = document.getElementById("vgDalkar");
-  if (!gogn || !dalkar) return;
-  var LOGO = {"Orkureiturinn":"logo-safir.svg","Regla":"logo-regla.svg","Kirkjan":"logo-thjodkirkjan.svg","LBHÍ":"logo-lbhi.svg","Verkís":"logo-verkis.svg",
-    "Klasi":"logo-klasi.svg","Stólpi Gámar":"logo-stolpi.svg","Kjarkur endurhæfing":"logo-kjarkur.svg","Nox Medical":"logo-nox.svg",
-    "Takk":"logo-takk.svg","Sigur Rós":"logo-sigurros.svg","Óskaskrín":"logo-oskaskrin.svg","March Forward 2025":"logo-unwomen.svg",
-    "Skjáhætta":"logo-skjahaetta.svg","Veföld":"logo-vefold.svg","FLE":"logo-fle.png","Million Dollar Facial":"logo-mdf.png","Mótum framtíðina saman":"logo-ki.svg","Viking Heliskiing":"logo-vikingheli.svg","Aurora Seafood":"logo-aurora-hreyfdur.svg?v=2","Hotel Lotus":"logo-lotus.svg","Líttupp":"logo-littupp.png","Arnarlax":"logo-arnarlax.svg","Colas":"logo-colas.svg"};
-  // lógó sem halda eigin litum (merki í hring o.þ.h.) og undirtexti þar sem lógóið segir ekki nafn verkefnisins
-  var LITAD = {};
-  // lógó sem haldast við hover og lyftast upp ofan á myndefninu (eins og í haus viðskiptavinarins)
-  var LYFTA = {"Aurora Seafood":1};
-  // hreyfð lógó (Lottie af vefjum viðskiptavinanna). ord = lógóið án þess hluta sem hreyfist,
-  // hreyfing = hvar hreyfimyndin situr ofan á því (í % af breidd lógósins)
-  var LOTTIE = {
-    "Kirkjan": { skra: "lottie/kross.json", ord: "logo-thjodkirkjan-ord.svg", hlutfall: "283/56", hreyfing: "left:0;width:14.84%" },
-    "Líttupp": { skra: "lottie/littupp.json", hlutfall: "758/660", breidd: "42%" }
-  };
-  var UNDIR = {"Skjáhætta":"Skjáhætta","Orkureiturinn":"Orkureiturinn","Óskaskrín":"Óskaskrín","March Forward 2025":"March Forward 2025","Mótum framtíðina saman":"Mótum framtíðina saman"};
-  // myndir af vefjum viðskiptavinanna sjálfra (aðalmyndin þeirra, ekki skjáskot) og myndböndin okkar
-  var MYND = {"Orkureiturinn":"orkureiturinn-kort.mp4","Verkís":"verkis-web.mp4","Líttupp":"littupp-web.mp4","Skjáhætta":"skjahaetta-web.mp4",
-    "March Forward 2025":"march-forward-web.mp4","Kirkjan":"verk-kirkjan.jpg","Klasi":"verk-klasi.jpg","LBHÍ":"verk-lbhi.jpg",
-    "Óskaskrín":"verk-oskaskrin.jpg","Sigur Rós":"verk-sigurros.jpg","Takk":"verk-takk.jpg","Kjarkur endurhæfing":"verk-kjarkur.jpg",
-    "Regla":"verk-regla-pos.jpg","Stólpi Gámar":"verk-stolpi.jpg","Arnarlax":"arnarlax-web.mp4?v=2","Colas":"verk-colas.jpg","Veföld":"#rist","FLE":"fle-web.mp4","Million Dollar Facial":"mdf-web.mp4","Mótum framtíðina saman":"verk-ki.jpg","Viking Heliskiing":"viking-heli-web.mp4","Aurora Seafood":"aurora-web.mp4","Hotel Lotus":"verk-lotus.jpg"};
-  // [nafn, hlutfall, tegund]: m = mynd/myndband, s = svart lógóspjald, k = kremað, b = navy (blátt)
-  // [nafn, hlutfall, tegund]: m = myndband sem fyllir spjaldið, s/k/b = svart/kremað/navy lógóspjald.
-  // Lógóspjöld með skjáskoti sýna vefinn í litlum vafraglugga við hover.
-  var VALIN = [
-    ["Orkureiturinn","4/5","s"], ["Kirkjan","1/1","k"], ["Verkís","3/4","b"],
-    ["LBHÍ","4/5","s"], ["Sigur Rós","4/5","s"], ["Líttupp","3/4","b"],
-    ["FLE","5/4","b"], ["Nox Medical","1/1","s"], ["Skjáhætta","4/5","k"],
-    ["Klasi","1/1","k"], ["March Forward 2025","4/5","s"], ["Arnarlax","5/4","b"],
-    ["Regla","5/4","k"], ["Million Dollar Facial","1/1","k"], ["Óskaskrín","4/5","b"],
-    ["Veföld","1/1","b"], ["Mótum framtíðina saman","4/5","k"], ["Viking Heliskiing","5/4","s"],
-    ["Aurora Seafood","4/5","b"], ["Hotel Lotus","5/4","k"], ["Takk","1/1","b"], ["Colas","1/1","k"]
-  ];
-  // örstutt: hvað við gerðum, stytt úr lýsingunum á verkefnasíðunni
-  var STUTT = {
-    "Orkureiturinn":"Söluvefur ársins 2025. Vefþróun og leitarvélabestun.",
-    "Takk":"Vildarsamfélag Bónus, Hagkaups og Eldum rétt. Við forrituðum vefinn.",
-    "Verkís":"Full vefþróun og leitarvélabestun fyrir eina stærstu verkfræðistofu landsins.",
-    "Regla":"Bókhaldskerfi í skýinu, með reiknivél og á tveimur tungumálum.",
-    "Sigur Rós":"Forritun og tæknileg uppsetning.",
-    "Kirkjan":"Miðlægur vefur Þjóðkirkjunnar, frá veftré til forritunar.",
-    "Líttupp":"Vitundarvakning um skjánotkun. Vefþróun og leitarvélabestun.",
-    "Nox Medical":"Tæki og lausnir til svefnmælinga. Hönnun og forritun.",
-    "Skjáhætta":"Fræðsluvefur um skjánotkun undir stýri.",
-    "Klasi":"Fasteignaþróun. Hönnun og forritun.",
-    "March Forward 2025":"Vefur fyrir alþjóðlegt átak UN Women, tilnefndur til PHNX-verðlaunanna. Við sáum um alla forritun.",
-    "Stólpi Gámar":"Gámaþjónusta. Hönnun, þróun og leitarvélabestun.",
-    "LBHÍ":"Vefur Landbúnaðarháskóla Íslands. Við forrituðum vefinn.",
-    "Kjarkur endurhæfing":"Endurhæfing fyrir hreyfihamlaða. Hönnun og forritun.",
-    "Óskaskrín":"Netverslun með gjafaöskjur og gjafakort beint í símann.",
-    "Arnarlax":"Sjálfbært laxeldi á Vestfjörðum. Vefþróun.",
-    "Colas":"Malbikun og vegagerð. Forritun og leitarvélabestun.",
-    "Million Dollar Facial":"Vefverslun með verðlaunaðar húðvörur. Hönnun og forritun.",
-    "FLE":"Félag löggiltra endurskoðenda. Hönnun og forritun.",
-    "Veföld":"Vefhýsing og umsjón fyrir vefi fyrirtækja. Hönnun og forritun.",
-    "Mótum framtíðina saman":"Tillögur Kennarasambands Íslands í menntamálum. Hönnun og forritun.",
-    "Viking Heliskiing":"Hönnun, vefþróun og leitarvélabestun.",
-    "Aurora Seafood":"Villt íslensk sæbjúgu úr Norður-Atlantshafi. Hönnun, forritun og leitarvélabestun.",
-    "Hotel Lotus":"Fjölskyldurekið hótel í Reykjavík. Hönnun, forritun og leitarvélabestun."
-  };
-  var litir = ['#C46A78','#D9A04A','#E07A45','#8FA36A','#6E9FB8','#BEBFA6'], fyrri = '', fyrri2 = '';
-  function einn(utan){ var v = litir.filter(function(l){ return utan.indexOf(l) < 0; }); return v[Math.floor(Math.random() * v.length)]; }
-  var radir = Array.prototype.slice.call(gogn.content.querySelectorAll(".work-row"));
-  // verkefni sem eru ekki (enn) á verkefnalistanum en eiga heima í ristinni
-  var AUKA = [["Arnarlax","https://arnarlax.is",["Vefþróun"]]];
-  AUKA.forEach(function(x){
-    var el = document.createElement("a"); el.className = "work-row"; el.setAttribute("href", x[1]);
-    el.innerHTML = "<h3>" + x[0] + "</h3>" + x[2].map(function(t){ return '<span class="work-tag">' + t + "</span>"; }).join("");
-    radir.push(el);
-  });
-  var nafnRadar = function(r){ return (r.querySelector("h3").childNodes[0].textContent || "").trim(); };
-  var valinNofn = VALIN.map(function(v){ return v[0]; });
-  var dalkur = dalkar.querySelectorAll(".vg-dalkur");
-  VALIN.forEach(function(v, i){
-    var r = radir.filter(function(x){ return nafnRadar(x) === v[0]; })[0];
-    if (!r) return;
-    var nafn = v[0], merki = Array.prototype.map.call(r.querySelectorAll(".work-tag"), function(t){ return t.textContent.trim(); });
-    var midill = MYND[nafn], logo = LOGO[nafn], teg = v[2], LITUR = {s:"svart", k:"krem", b:"blar"};
-    var erSkot = false, lenid = (r.getAttribute("href") || "").replace(/^https?:\/\//, "").replace(/\/$/, "");
-    var a = document.createElement("a");
-    a.className = "vg-kort" + (teg === "m" ? "" : " logo " + LITUR[teg] + (erSkot ? " medskot" : midill === "#rist" ? " medrist" : midill ? " medmynd" : ""));
-    if (LYFTA[nafn]) a.className += " lyfta";
-    a.href = r.getAttribute("href"); a.target = "_blank"; a.rel = "noopener";
-    var x = einn([fyrri, fyrri2]), y = einn([x, fyrri, fyrri2]); fyrri = x; fyrri2 = y;
-    a.style.setProperty("--rak", x); a.style.setProperty("--rak2", y); a.style.setProperty("--hlutfall", v[1]);
-    var midillHtml = !midill ? "" : midill === "#rist"
-      ? '<div class="vg-midill vg-rist" aria-hidden="true">' + Array.apply(null, Array(49)).map(function(){
-          return Math.random() < .26 ? '<i class="p" style="--pd:' + (3 + Math.random() * 3).toFixed(1) + 's;--pt:-' + (Math.random() * 6).toFixed(1) + 's"></i>' : '<i></i>';
-        }).join("") + '</div>'
-      : erSkot
-      ? '<div class="vg-vafri" aria-hidden="true"><div class="vg-vafri-bar"><i></i><i></i><i></i><span>' + lenid + '</span></div><img src="' + midill + '" alt="" loading="lazy"></div>'
-      : /\.mp4(\?|$)/.test(midill) ? '<video class="vg-midill" src="' + midill + '" muted loop playsinline preload="metadata"></video>'
-      : '<img class="vg-midill" src="' + midill + '" alt="" loading="lazy">';
-    var lt = LOTTIE[nafn];
-    var merkid = teg === "m" ? "" : lt
-      ? '<span class="vg-merkjahopur"><span class="vg-logo vg-lottie" style="aspect-ratio:' + lt.hlutfall + (lt.breidd ? ';width:' + lt.breidd : '') + '">' +
-          // kyrra lógóið sést þar til hreyfimyndin er tilbúin; svo tekur orðmerkið við (eða það hverfur)
-          '<img class="vg-lottie-grunnur' + (lt.ord ? '' : ' laust') + '" src="' + logo + '" alt=""' + (lt.ord ? ' data-ord="' + lt.ord + '"' : '') + '>' +
-          '<span class="vg-lottie-svid" data-lottie="' + lt.skra + '" style="' + (lt.hreyfing || 'left:0;width:100%') + '"></span></span>' +
-          (UNDIR[nafn] ? '<span class="vg-undir">' + UNDIR[nafn] + '</span>' : '') + '</span>'
-      : logo
-      ? '<span class="vg-merkjahopur"><img class="vg-logo' + (LITAD[nafn] ? ' litad' : '') + '" src="' + logo + '" alt="">' + (UNDIR[nafn] ? '<span class="vg-undir">' + UNDIR[nafn] + '</span>' : '') + '</span>'
-      : '<span class="vg-ord">' + nafn + '</span>';
-    a.innerHTML = '<div class="vg-flotur">' + midillHtml + merkid +
-      '<span class="vg-or" aria-hidden="true">↗</span>' +
-      '<div class="vg-info"><h3>' + nafn + '</h3>' + (STUTT[nafn] ? '<div class="vg-lysing"><span>' + STUTT[nafn] + '</span></div>' : '') +
-      '<div class="vg-pillur">' + merki.map(function(m){ return '<span class="vg-pilla">' + m + '</span>'; }).join("") + '</div></div></div>';
-    var rist = a.querySelector(".vg-rist");
-    if (rist) {
-      // kassarnir næst músinni lýsast upp og sá undir henni logar, eins og á vefold.is
-      var kassar = Array.prototype.slice.call(rist.children), heitur = null;
-      a.addEventListener("pointermove", function(e){
-        if (e.pointerType !== "mouse") return;
-        var naestur = null;
-        kassar.forEach(function(k){
-          var r = k.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
-          var d = Math.sqrt(dx * dx + dy * dy) / r.width;
-          k.style.setProperty("--g", Math.max(0, 1 - d / 2.2).toFixed(2));
-          if (d < .55) naestur = k;
-        });
-        if (naestur !== heitur) { if (heitur) heitur.classList.remove("h"); heitur = naestur; if (heitur) heitur.classList.add("h"); }
-      });
-      a.addEventListener("pointerleave", function(){
-        kassar.forEach(function(k){ k.style.removeProperty("--g"); });
-        if (heitur) { heitur.classList.remove("h"); heitur = null; }
-      });
-    }
-    a.addEventListener("pointerenter", function(){ var vd = a.querySelector("video"); if (vd) vd.play().catch(function(){}); });
-    a.addEventListener("pointerleave", function(){ var vd = a.querySelector(".logo video"); if (a.classList.contains("logo") && vd) vd.pause(); });
-    dalkur[i % 3].appendChild(a);
-  });
-  // myndbönd á myndaspjöldum spilast hljóðlaust þegar þau sjást (fyrsti rammi er oft svartur)
-  if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion:reduce)").matches) {
-    var io = new IntersectionObserver(function(f){ f.forEach(function(e){ if (e.isIntersecting) e.target.play().catch(function(){}); else e.target.pause(); }); }, { threshold: .2 });
-    dalkar.querySelectorAll(".vg-kort:not(.logo) video").forEach(function(v){ io.observe(v); });
-  }
-  // dálkarnir renna á mismunandi hraða við skrun, eins og teymið
-  if (!matchMedia("(prefers-reduced-motion:reduce)").matches) {
-    var bidur = false;
-    var teikna = function(){ bidur = false; var b = dalkar.getBoundingClientRect(), h = innerHeight;
-      var p = ((h / 2) - (b.top + b.height / 2)) / ((h + b.height) / 2); dalkar.style.setProperty("--p", Math.max(-1, Math.min(1, p)).toFixed(3)); };
-    addEventListener("scroll", function(){ if (!bidur){ bidur = true; requestAnimationFrame(teikna); } }, {passive:true});
-    addEventListener("resize", teikna); teikna();
-  }
-  // hreyfðu lógóin: lottie.min.js er sótt fyrst þegar slíkt spjald nálgast skjáinn,
-  // og hver hreyfimynd spilar aðeins á meðan hún sést (kyrr í lokastöðu ef hreyfing er minnkuð)
-  (function(){
-    var svid = [].slice.call(document.querySelectorAll(".vg-lottie-svid"));
-    if (!svid.length || !("IntersectionObserver" in window)) return;
-    var rolegt = matchMedia("(prefers-reduced-motion: reduce)").matches, saekir = null;
-    function saekjaLottie(){
-      return saekir || (saekir = new Promise(function(ok, villa){
-        if (window.lottie) return ok(window.lottie);
-        var sk = document.createElement("script"); sk.src = "lottie.min.js?v=1";
-        sk.onload = function(){ ok(window.lottie); }; sk.onerror = villa; document.head.appendChild(sk);
-      }));
-    }
-    var io = new IntersectionObserver(function(faersl){
-      faersl.forEach(function(f){
-        var el = f.target;
-        if (!el._anim && f.isIntersecting) {
-          el._anim = true;
-          saekjaLottie().then(function(L){
-            var an = L.loadAnimation({ container: el, renderer: "svg", loop: true, autoplay: false, path: el.getAttribute("data-lottie"),
-              rendererSettings: { preserveAspectRatio: "xMidYMid meet" } });
-            el._anim = an;
-            an.addEventListener("DOMLoaded", function(){
-              var g = el.parentNode.querySelector(".vg-lottie-grunnur");
-              if (g) { if (g.getAttribute("data-ord")) g.src = g.getAttribute("data-ord"); else g.style.visibility = "hidden"; }
-              if (rolegt) an.goToAndStop(an.totalFrames - 1, true); else if (el._synilegt) an.play();
-            });
-          }).catch(function(){});
-        }
-        el._synilegt = f.isIntersecting;
-        if (el._anim && el._anim.play && !rolegt) { if (f.isIntersecting) el._anim.play(); else el._anim.pause(); }
-      });
-    }, { rootMargin: "200px 0px" });
-    svid.forEach(function(el){ io.observe(el); });
-  })();
-
-  // hin verkefnin: sömu línur og á verkefnasíðunni (afrit úr template), minni útgáfa
-  var fl = document.getElementById("vgFleiri"), adrir = radir.filter(function(r){ return valinNofn.indexOf(nafnRadar(r)) < 0 && r.parentNode; });
-  var listi = fl.querySelector(".vg-litil");
-  adrir.forEach(function(r){ listi.appendChild(document.importNode(r, true)); });
-})();
-</script>
-<script src="main.js?v=9"></script>
-
-<script src="reytal-ui.js?v=2"></script>
-<script>
-// ── LOGO-VAFRAGLUGGI: nýtt logo efst og síðan byggist upp aftur ──
-(function(){
-  var brand = document.getElementById('logoWinBrand');
-  var win = document.getElementById('logoWin');
-  var dots = document.getElementById('logoWinDots');
-  if (!brand || !win) return;
-  var LOGOS = ['arnarlax','verkis','olis','sjova','olgerdin','safir','klasi','nox','pipar',
-               'samgongustofa','stolpi','kjarkur','thjodkirkjan','lbhi','regla','vefold','ki','vikingheli','aurora.png','lotus','fle.png','mdf.png'];
-  // röðin stokkast við hverja hleðslu, svo nýtt logo birtist fyrst í hvert sinn
-  for (var i = LOGOS.length - 1; i > 0; i--){
-    var j = Math.floor(Math.random() * (i + 1)), t = LOGOS[i]; LOGOS[i] = LOGOS[j]; LOGOS[j] = t;
-  }
-  brand.innerHTML = LOGOS.map(function(n, i){
-    // nafn með endingu (t.d. aurora.png) er notað óbreytt, annars .svg
-    return '<img src="logo-' + n + (n.indexOf('.') > 0 ? '' : '.svg') + '" alt=""' + (i ? '' : ' class="on"') + '>';
-  }).join('');
-  var imgs = [].slice.call(brand.querySelectorAll('img')), k = 0;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  win.classList.add('build');
-  setInterval(function(){
-    if (document.hidden) return;
-    imgs[k].classList.remove('on');
-    k = (k + 1) % imgs.length;
-    imgs[k].classList.add('on');
-    [].forEach.call(dots.children, function(b, i){ b.classList.toggle('on', i === k % 3); });
-    win.classList.remove('build'); void win.offsetWidth; win.classList.add('build');
-  }, 2800);
-})();
-</script>
 
 
-<script src="samband.js?v=9" defer></script>
-<!-- Spyrðu REYTAL: Dropi, spjallið (~/Developer/reytal-spjall) -->
-<script src="https://reytal-spjall-n8uzv.sevalla.app/widget.js" defer></script>
-<script type="module" src="/8bit/9/trigger.js"></script>
+<script src="/verkefni.js?v=1212x"></script>
+<!-- ═══ SPYRÐU REYTAL: stikan birtist þegar skrunað er niður fyrir toppinn og opnar spjallið ═══ -->
+<button class="spurnarstika spurnarstika-fost" id="spurnarstika" type="button" tabindex="-1" data-spurt aria-haspopup="dialog">
+  <canvas class="spurnarstika-ljos" aria-hidden="true"></canvas>
+  <span class="spurnarstika-texti">Spyrðu REYTAL…</span>
+  <span class="spurnarstika-merki">Spjall</span>
+</button>
+
+<div class="spurt" id="spurt" role="dialog" aria-modal="true" aria-labelledby="spurt-titill" hidden>
+  <div class="spurt-bak" data-loka></div>
+  <div class="spurt-spjald">
+    <span class="spurt-merki">Spyrðu REYTAL</span>
+    <button class="spurt-loka" type="button" aria-label="Loka" data-loka><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="spurt-svaedi" id="spurt-svaedi">
+      <div class="spurt-kynning" id="spurt-kynning">
+        <div class="spurt-kynning-texti">
+          <h2 class="spurt-titill" id="spurt-titill"><span class="feitt">Hæ, hvernig getum</span><span class="lett">við aðstoðað?</span></h2>
+          <p class="spurt-lysing" data-ord-ris>Spurðu um þjónustuna, verkefnin, teymið eða vefinn þinn.</p>
+          <div class="spurt-tillogur" id="spurt-tillogur"></div>
+        </div>
+        <div class="spurt-figura" id="spurt-figura" aria-hidden="true">
+          <svg viewBox="0 0 200 200">
+            <defs>
+              <radialGradient id="sfl" cx="34%" cy="28%" r="78%"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#F3F0EA"/><stop offset="1" stop-color="#BDB6A6"/></radialGradient>
+              <radialGradient id="sfr" cx="78%" cy="82%" r="40%"><stop offset="0" stop-color="#BEBFA6" stop-opacity=".55"/><stop offset="1" stop-color="#BEBFA6" stop-opacity="0"/></radialGradient>
+              <filter id="sfb" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+              <filter id="sfs" filterUnits="userSpaceOnUse" x="0" y="130" width="200" height="110"><feGaussianBlur stdDeviation="7"/></filter>
+            </defs>
+            <ellipse class="sf-skuggi" cx="100" cy="186" rx="52" ry="8" fill="#031820" opacity=".6" filter="url(#sfs)"/>
+            <g class="sf-likami">
+              <path d="M100 38c22-2 41 8 52 24 13 6 22 22 18 40 6 20-4 40-22 48-12 16-34 22-52 16-20 6-42-2-52-18-16-8-22-28-14-44-4-20 8-38 26-46 10-14 26-20 44-20z" fill="url(#sfl)"/><path d="M100 38c22-2 41 8 52 24 13 6 22 22 18 40 6 20-4 40-22 48-12 16-34 22-52 16-20 6-42-2-52-18-16-8-22-28-14-44-4-20 8-38 26-46 10-14 26-20 44-20z" fill="url(#sfr)"/>
+              <ellipse cx="68" cy="66" rx="20" ry="11" transform="rotate(-32 68 66)" fill="#fff" opacity=".5" filter="url(#sfb)"/>
+              <ellipse cx="62" cy="62" rx="6" ry="3.500" transform="rotate(-32 62 62)" fill="#fff" opacity=".85"/>
+              <g class="sf-horf"><g class="sf-augu"><ellipse cx="84" cy="104" rx="8" ry="13" fill="#0B0C0D"/><ellipse cx="118" cy="104" rx="8" ry="13" fill="#0B0C0D"/><ellipse cx="86" cy="98" rx="2.400" ry="3.400" fill="#fff" opacity=".85"/><ellipse cx="120" cy="98" rx="2.400" ry="3.400" fill="#fff" opacity=".85"/></g></g>
+            </g>
+            <g class="sf-hae" fill="none" stroke="#E07A45" stroke-width="6" stroke-linecap="round"><path d="M150 40l10-14"/><path d="M162 50l14-8"/><path d="M140 32l2-16"/></g>
+          </svg>
+        </div>
+      </div>
+      <div class="spurt-log" id="spurt-log" aria-live="polite"></div>
+    </div>
+    <form class="spurt-stika" id="spurt-form">
+      <canvas class="spurt-stika-ljos" aria-hidden="true"></canvas>
+      <label class="sr" for="spurt-reitur">Skrifaðu spurningu</label>
+      <textarea id="spurt-reitur" rows="1" placeholder="Skrifaðu spurningu…" maxlength="1000"></textarea>
+      <button class="spurt-senda" type="submit" aria-label="Senda" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+    </form>
+    <p class="spurt-fyrirvari">Svörin geta verið röng. Ekki setja inn persónuupplýsingar.</p>
+  </div>
+</div>
+
+<script src="/hreyfing.js?v=1212x" defer></script>
+<script src="/hafa-samband.js?v=1212x" defer></script>
 </body>
 </html>

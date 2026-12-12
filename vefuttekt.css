@@ -1,0 +1,161 @@
+/* ═══ VEFÚTTEKT (v2) ═══
+   Formið talar við Wisdom nákvæmlega eins og á reytal.is/vefuttekt (sjá vefuttekt.js).
+   Sýnishornskortið er flutt af lifandi síðunni; annað er skrifað fyrir dökka grunninn. */
+:root{--black:#0B0C0D;--cream:#F3F0EA;}
+
+/* ─── hetjan: fyrirsögn og form vinstra megin, sýnishorn af úttekt hægra megin ─── */
+.vu-hetja{position:relative;overflow-x:clip;min-height:100vh;min-height:100svh;display:grid;align-items:center;padding:clamp(110px,16vh,170px) 0 clamp(50px,8vh,90px);}
+.va-hero{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(30px,5vw,90px);align-items:center;}
+.va-hero-main{container-type:inline-size;min-width:0;}
+.vu-hetja .risi{font-size:clamp(44px,min(20.5cqw,19vh),200px);margin-top:0;}
+.va-form{position:relative;display:flex;align-items:center;gap:8px;max-width:640px;margin-top:clamp(26px,3vw,40px);padding:8px 8px 8px 0;border-radius:999px;
+  background:rgba(243,240,234,.07);box-shadow:inset 0 0 0 1px rgba(243,240,234,.32);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  transition:box-shadow .45s var(--ut),background .45s var(--ut);}
+.va-form:focus-within{background:rgba(243,240,234,.11);box-shadow:inset 0 0 0 1.5px var(--himinn),0 0 0 7px rgba(156,199,212,.13);}
+.va-field{flex:1 1 auto;min-width:0;display:block;}
+.va-field input{width:100%;height:58px;padding:0 10px 0 28px;border:0;outline:0;background:none;font:inherit;font-size:clamp(17px,1.4vw,20px);color:var(--krem);}
+.va-field input::placeholder{color:rgba(243,240,234,.5);}
+/* Sjálfvirk útfylling vafrans málar reitinn ljósbláan með svörtum texta. Bakgrunnslitnum er
+   seinkað út í hið óendanlega og textinn haldinn kremaður, svo reiturinn lítur eins út og handskrifað. */
+.va-field input{border-radius:999px;}
+.va-field input:-webkit-autofill,.va-field input:-webkit-autofill:hover,.va-field input:-webkit-autofill:focus,.va-field input:-webkit-autofill:active{
+  -webkit-text-fill-color:var(--krem);caret-color:var(--krem);
+  -webkit-box-shadow:0 0 0 1000px transparent inset;box-shadow:0 0 0 1000px transparent inset;
+  transition:background-color 600000s 0s,color 600000s 0s;}
+.va-field input:autofill{-webkit-text-fill-color:var(--krem);caret-color:var(--krem);transition:background-color 600000s 0s,color 600000s 0s;}
+.va-field input:disabled{opacity:.6;}
+.va-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;}
+.vu-takki{flex:none;height:58px;padding-inline:clamp(20px,2.2vw,30px);border:0;cursor:pointer;font-size:12.5px;}
+.vu-takki:disabled{opacity:.6;cursor:default;}
+.va-error{margin-top:16px;max-width:560px;font-size:15.5px;line-height:1.5;color:#FFC2B0;}
+.va-status{margin-top:clamp(20px,2.4vw,30px);max-width:560px;}
+.va-steps{list-style:none;display:grid;gap:11px;}
+.va-steps li{display:flex;align-items:center;gap:12px;font-size:15.5px;color:rgba(243,240,234,.5);transition:color .4s var(--ut);}
+.va-steps .dot{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;font-size:11px;font-weight:700;color:transparent;
+  box-shadow:inset 0 0 0 1.5px rgba(243,240,234,.32);transition:background .4s var(--ut),box-shadow .4s var(--ut),color .3s;}
+.va-steps li[data-state="active"]{color:var(--krem);}
+.va-steps li[data-state="active"] .dot{box-shadow:inset 0 0 0 1.5px var(--himinn);animation:va-pulse 1.4s ease-in-out infinite;}
+.va-steps li[data-state="done"]{color:var(--krem);}
+.va-steps li[data-state="done"] .dot{background:var(--himinn);box-shadow:none;color:var(--navy);}
+@keyframes va-pulse{0%,100%{box-shadow:inset 0 0 0 1.5px var(--himinn),0 0 0 0 rgba(156,199,212,.45);}50%{box-shadow:inset 0 0 0 1.5px var(--himinn),0 0 0 7px rgba(156,199,212,0);}}
+.va-msg{margin-top:16px;font-family:'DM Mono',monospace;font-size:12px;letter-spacing:.06em;line-height:1.6;color:var(--himinn);}
+@media (prefers-reduced-motion:reduce){.va-steps li[data-state="active"] .dot{animation:none;}
+}
+
+@media (max-width:980px){
+  .va-hero{grid-template-columns:minmax(0,1fr);}
+}
+@media (max-width:520px){
+  .va-field input{padding-left:20px;height:52px;}
+  .vu-takki{height:52px;padding-inline:18px;font-size:11.5px;}
+}
+
+/* ─── gagnasafnið: stór tala sem telur upp, og skrefin þrjú ─── */
+.vu-traust{padding:clamp(70px,10vw,160px) 0;}
+.vu-traust-grind{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,7vw,130px);align-items:start;}
+.vu-tala{font-size:clamp(84px,12.5vw,210px);font-weight:200;line-height:.86;letter-spacing:-.01em;font-variant-numeric:tabular-nums;margin-left:-.04em;}
+.vu-tala-hluti p{margin-top:clamp(20px,2.4vw,34px);font-size:clamp(18px,1.6vw,23px);line-height:1.45;font-weight:300;max-width:34ch;color:rgba(243,240,234,.9);}
+.vu-traust-nedst{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px;margin-top:clamp(24px,2.8vw,38px);}
+.vu-vottun{display:inline-flex;align-items:center;gap:9px;font-family:'DM Mono',monospace;font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--himinn);}
+.vu-vottun svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.vu-skref{list-style:none;display:grid;gap:clamp(34px,4.4vw,64px);padding-top:clamp(4px,1vw,14px);}
+.vu-skref li{display:grid;grid-template-columns:clamp(56px,6vw,96px) minmax(0,1fr);gap:clamp(10px,1.6vw,24px);align-items:start;}
+.vu-skref .skref-tala{padding:0;margin:0;font-size:clamp(60px,6vw,98px);color:var(--himinn);}
+.vu-skref h3{font-size:clamp(23px,2.2vw,34px);font-weight:500;letter-spacing:-.02em;line-height:1.1;}
+.vu-skref p{margin-top:10px;font-size:clamp(16.5px,1.3vw,19px);line-height:1.55;font-weight:300;color:rgba(243,240,234,.84);max-width:42ch;}
+@media (max-width:980px){.vu-traust-grind{grid-template-columns:1fr;}
+}
+
+/* ─── af hverju: þrjú spjöld ─── */
+.vu-hvers{padding-bottom:clamp(60px,8vw,130px);}
+.vu-hvers .thj-skref h3{font-weight:400;}
+.vu-hvers .thj-merki{margin-top:auto;padding-top:26px;}
+
+/* ─── íslenski vefurinn: spjald með lifandi tölum og vöfflu af 100 reitum ─── */
+.vu-iv{padding-bottom:clamp(70px,9vw,150px);}
+.ivk{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(30px,5vw,90px);align-items:center;overflow:hidden;isolation:isolate;
+  padding:clamp(30px,5vw,84px);border-radius:calc(var(--hringur) + 8px);text-decoration:none;color:var(--krem);
+  background:linear-gradient(150deg,#14607a 0%,var(--navy) 55%,#08394a 100%);}
+.ivk::before{content:'';position:absolute;z-index:-1;left:0;top:0;width:560px;height:560px;margin:-280px 0 0 -280px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(156,199,212,.22),transparent 65%);transform:translate(var(--mx,80%),var(--my,30%));transition:transform .5s var(--ut);}
+.ivk h2{font-size:clamp(32px,4vw,66px);font-weight:300;line-height:1.02;letter-spacing:-.035em;max-width:14ch;}
+.ivk p{margin-top:clamp(18px,2vw,28px);font-size:clamp(17.5px,1.5vw,22px);line-height:1.5;font-weight:300;max-width:44ch;color:rgba(243,240,234,.9);}
+.ivk p b{font-weight:600;color:var(--himinn);font-variant-numeric:tabular-nums;}
+.ivk .pilla{margin-top:clamp(24px,2.8vw,38px);}
+.ivk-vaffla{display:grid;grid-template-columns:repeat(10,1fr);gap:clamp(3px,.5vw,6px);width:100%;max-width:360px;margin-left:auto;}
+/* taflan kemur inn í heilu lagi (ein hreyfing); hundrað reitir sem hreyfðust hver fyrir sig létu skrunið hökta */
+.ivk-vaffla{opacity:0;transform:translateY(26px);transition:opacity .7s var(--ut),transform .9s var(--ut);}
+.ivk.inn .ivk-vaffla{opacity:1;transform:none;}
+.ivk-vaffla i{aspect-ratio:1;border-radius:24%;background:rgba(243,240,234,.14);}
+.ivk-vaffla i[data-k="wp"]{background:var(--himinn);}
+.ivk-vaffla i[data-k="sersmidad"]{background:var(--krem);}
+.ivk-vaffla i[data-k="litil"]{background:var(--sage);}
+@media (hover:hover){.ivk:hover .pilla::before{transform:none;}
+}
+@media (max-width:860px){.ivk{grid-template-columns:1fr;}.ivk-vaffla{margin-left:0;max-width:300px;}
+}
+@media (prefers-reduced-motion:reduce){.ivk-vaffla{opacity:1;transform:none;transition:none;}
+}
+
+/* ─── spurt og svarað: þrír dálkar ─── */
+.vu-spurt{padding-bottom:clamp(40px,6vw,100px);}
+.vu-spurt-grind{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(34px,4vw,70px);}
+.vu-spurt .thattur > *{opacity:1;}
+.vu-spurt .thattur h3{font-size:clamp(24px,2.2vw,34px);}
+.vu-spurt .thattur p{font-size:clamp(16.5px,1.25vw,18.5px);}
+@media (max-width:980px){.vu-spurt-grind{grid-template-columns:1fr;}
+}
+
+/* ═══ SÝNISHORN AF ÚTTEKT (v2, 12.12.2026) ═══
+   Einfalt dökkt spjald: stór einkunn í þunnu letri, dómurinn og flokkarnir fjórir sem tölur.
+   Engir kvarðar og engir listar. Skriftan (vefuttekt.js) telur töluna í span í öllu sem er
+   .ring[data-p], setur .is-loading á #mockCard á meðan vélin vinnur og --tx/--ty frá músinni. */
+.va-mock{position:relative;z-index:1;min-width:0;opacity:0;transform:translate(40px,26px) scale(.95);}
+.va-mock.is-in{opacity:1;transform:none;}
+.uk{display:grid;grid-template-columns:minmax(0,1fr);--tx:0;--ty:0;padding:clamp(24px,2.8vw,44px);border-radius:28px;color:var(--krem);
+  background:rgba(243,240,234,.07);
+  transform:translate3d(calc(var(--tx) * -10px),calc(var(--ty) * -8px),0);transition:transform .9s var(--ut);}
+.uk-haus{grid-area:1/1;display:flex;align-items:baseline;justify-content:space-between;gap:16px;min-width:0;
+  font-family:'DM Mono',monospace;font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;}
+.uk-len{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-transform:none;letter-spacing:.05em;font-size:12.5px;}
+.uk-merki{flex:none;color:var(--himinn);}
+.uk-syn,.uk-skann{grid-area:2/1;min-width:0;padding-top:clamp(30px,4vw,64px);}
+
+.uk-stor > span{display:block;font-size:clamp(120px,14vw,230px);font-weight:200;line-height:.76;letter-spacing:-.02em;margin-left:-.05em;}
+.uk-einkunn{margin-top:clamp(18px,2vw,30px);font-size:clamp(24px,2.4vw,38px);font-weight:400;letter-spacing:-.025em;line-height:1.1;}
+.uk-flokkar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:clamp(34px,4.4vw,70px);}
+.uk-flokkur{display:grid;gap:8px;}
+.uk-flokkur > span{font-size:clamp(26px,2.5vw,40px);font-weight:300;line-height:1;letter-spacing:-.01em;font-variant-numeric:tabular-nums;}
+.uk-flokkur b{font-family:'DM Mono',monospace;font-weight:400;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:rgba(243,240,234,.7);}
+
+/* í vinnslu: titill, það sem vélin segir og tíminn. Engin prósenta því hana vitum við ekki */
+.uk-skann{opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s linear .45s;}
+.uk-syn{transition:opacity .35s ease;}
+.uk.is-loading .uk-syn{opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s linear .35s;}
+.uk.is-loading .uk-skann{opacity:1;visibility:visible;transition:opacity .5s ease .15s,visibility 0s;}
+.uk-skann h4{font-size:clamp(30px,3.2vw,52px);font-weight:300;letter-spacing:-.03em;line-height:1.05;}
+.uk-skann p{margin-top:14px;font-size:clamp(16px,1.25vw,19px);line-height:1.5;font-weight:300;max-width:32ch;color:rgba(243,240,234,.86);}
+.uk-timi{margin-top:16px;font-family:'DM Mono',monospace;font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--himinn);}
+.uk-bid{height:2px;margin-top:clamp(26px,3vw,44px);border-radius:1px;
+  background:linear-gradient(90deg,rgba(243,240,234,.14) 35%,var(--himinn) 50%,rgba(243,240,234,.14) 65%) 0 0/300% 100%;animation:uk-renna 1.8s linear infinite;}
+@keyframes uk-renna{from{background-position:100% 0;}to{background-position:0 0;}}
+
+@media (prefers-reduced-motion:no-preference){
+  .va-mock{transition:opacity .7s cubic-bezier(.25,.7,.25,1),transform .9s cubic-bezier(.22,.85,.28,1);}
+}
+@media (max-width:980px){
+  .va-mock{max-width:520px;margin-top:clamp(24px,5vh,44px);}
+  .uk{transform:none;}
+  .uk-stor > span{font-size:clamp(104px,30vw,170px);}
+}
+@media (max-width:400px){
+  .uk{padding:22px 18px;border-radius:22px;}
+  .uk-flokkar{gap:8px;}
+  .uk-flokkur > span{font-size:24px;}
+  .uk-flokkur b{font-size:9.5px;letter-spacing:.07em;}
+}
+@media (prefers-reduced-motion:reduce){
+  .va-mock{opacity:1;transform:none;}
+  .uk{transform:none;}
+  .uk-bid{animation:none;}
+}

@@ -1,14 +1,9 @@
 <!DOCTYPE html>
 <html lang="is">
 <head>
-<script>/* REYTAL 8-bit: ræsing */try{if(localStorage.getItem("r8-hamur")==="8bit"&&!/[?&]r8=af/.test(location.search)&&!(matchMedia("(pointer:coarse)").matches&&Math.min(screen.width,screen.height)<600))document.documentElement.classList.add("r8-raesing")}catch(e){}</script>
-<style>html.r8-raesing body{visibility:hidden}html.r8-raesing{background:#000}</style>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Um REYTAL - Teymið á bak við lausnirnar</title>
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="description" content="Kynntu þér REYTAL og fólkið sem hannar, þróar og rekur stafrænar lausnir fyrir fyrirtæki sem vilja gera betur á netinu.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://reytal.is/um-okkur">
@@ -21,11 +16,14 @@
 <meta property="og:image:alt" content="REYTAL">
 <meta property="og:site_name" content="REYTAL">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#F3F0EA">
 <link rel="canonical" href="https://reytal.is/um-okkur">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#062C38">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,200..800&family=DM+Mono:wght@400;500&display=swap">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-KZYV12RDN2"></script>
 <script>
@@ -34,497 +32,264 @@
   gtag('js', new Date());
   gtag('config', 'G-KZYV12RDN2');
 </script>
-
-<link rel="stylesheet" href="style.css?v=14">
-<style>
-  
-  
-
-  /* NAV: fastur efst, morphast mjúklega í miðjusetta pillu þegar skrollað er */
-  
-
-  /* PAGE-HERO: haus og inngangur deila fleti svo hringurinn gangi óslitið undir */
-  .top{position:relative;}
-  h1,h2{text-transform:uppercase;}
-  .page-hero{position:relative;padding:clamp(72px,11vh,128px) 0 clamp(56px,8vh,96px);}
-  
-
-  
-
-  h1{
-    font-family:'DM Sans',sans-serif;font-weight:700;
-    font-size:clamp(40px,6.5vw,104px);line-height:0.9;letter-spacing:-0.008em;
-    position:relative;z-index:1;
-    display:flex;flex-direction:column;align-items:flex-start;gap:0.05em;
-    margin-top:clamp(36px,6vw,88px);
-  }
-  h1 .accent{color:var(--navy);}
-  /* smá aukabil og hærri línuhæð í mobile - annars geta há/lág stafi eins og
-     Þ og Í í efri og neðri línu skarast og virkað eins og þeir skerist af */
-  @media (max-width:620px){
-    h1{line-height:0.98;gap:0.08em;}
-  }
-
-  .page-hero p.lede{
-    font-size:19px;line-height:1.6;color:#2a2a2a;max-width:560px;
-    margin-top:clamp(28px,4vh,40px);position:relative;z-index:1;
-  }
-
-  
-
-  /* ── TEYMIÐ: skýrir myndakassar, nafn, netfang, titill (aranja.com/studio) ── */
-  .team{position:relative;z-index:1;padding:clamp(88px,12vh,140px) 0 clamp(72px,10vh,120px);}
-  .section-head{max-width:620px;margin-bottom:clamp(48px,7vh,72px);}
-  .section-head h2{
-    font-family:'DM Sans',sans-serif;font-weight:700;
-    font-size:clamp(26px,3vw,38px);line-height:1.1;letter-spacing:-0.01em;
-    margin-top:14px;
-  }
-
-  /* þrjár í röð: við tvær í röð voru kortin breiðari en 768px myndirnar
-     þola án þess að verða upprennt/blörrí, þrjár heldur sér skarpt */
-  .team-grid{
-    display:grid;grid-template-columns:repeat(3,1fr);
-    gap:clamp(32px,4vw,44px);
-    --p:0;
-    padding-bottom:clamp(90px,11vw,170px);
-  }
-  .person{position:relative;}
-  /* Dálkarnir standa í þremur hæðum svo röðin brotni upp, og þegar skrollað
-     er renna þeir á mismunandi hraða: miðdálkurinn hraðast, sá vinstri hægast.
-     --p fer frá -1 (teymið neðst á skjá) upp í 1 (efst), stillt í skriftunni. */
-  .team-grid > .person{
-    transform:translate3d(0,calc(var(--ofs,0px) + var(--p) * var(--rek,0px)),0);
-    will-change:transform;
-  }
-  .team-grid > .person:nth-child(3n+1){--ofs:0px;               --rek:-14px;}
-  .team-grid > .person:nth-child(3n+2){--ofs:clamp(70px,10vw,150px);--rek:-70px;}
-  .team-grid > .person:nth-child(3n+3){--ofs:clamp(30px,4.5vw,70px); --rek:-36px;}
-  .avatar{
-    position:relative;
-    width:100%;aspect-ratio:4/5;border-radius:6px;
-    overflow:hidden;background:var(--sage);
-  }
-  .avatar .avatar-photo{
-    width:100%;height:100%;object-fit:cover;object-position:center top;display:block;
-    transition:transform .8s cubic-bezier(.25,.6,.25,1);
-  }
-  /* hover: myndin andar örlítið inn og upplýsingarnar lyftast */
-  .person:hover .avatar-photo{transform:scale(1.045);}
-  /* mjúk skyggja neðst svo textinn lesist á öllum myndum */
-  .avatar::after{
-    content:'';position:absolute;left:0;right:0;bottom:0;height:52%;
-    background:linear-gradient(to top, rgba(0,0,0,0.66), rgba(0,0,0,0.22) 55%, transparent);
-    pointer-events:none;
-  }
-  /* Rammi sem snýst, eins og hjá Apparatus: allur hringurinn er sýnilegur á
-     brún myndarinnar, litaður með halla sem fer hvítur, litur, annar litur og
-     aftur hvítur, og hallinn snýst hægt um myndina svo litirnir renna hringinn.
-     Hvert spjald fær tvo liti af handahófi (--rak og --rak2) úr tónum síðunnar.
-     Hornið er sérskilgreind CSS-breyta (@property) svo hægt sé að hreyfa það. */
-  @property --hornid{syntax:'<angle>';inherits:false;initial-value:0deg;}
-  .avatar::before{
-    content:'';position:absolute;inset:0;z-index:3;border-radius:inherit;padding:1.5px;
-    background:conic-gradient(from var(--hornid),
-      rgba(255,255,255,.95) 0deg,
-      var(--rak,#E07A45) 70deg, var(--rak,#E07A45) 150deg,
-      var(--rak2,#6E9FB8) 230deg, var(--rak2,#6E9FB8) 300deg,
-      rgba(255,255,255,.95) 360deg);
-    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
-    -webkit-mask-composite:xor;mask-composite:exclude;
-    opacity:0;transition:opacity .55s ease;pointer-events:none;
-    animation:rammiSnyst 9s linear infinite;animation-play-state:paused;
-  }
-  .person:hover .avatar::before{opacity:.95;animation-play-state:running;}
-  @keyframes rammiSnyst{to{--hornid:360deg;}}
-  @media (prefers-reduced-motion:reduce){ .avatar::before{animation:none;} }
-  .person-info{
-    position:absolute;left:18px;right:18px;bottom:16px;z-index:2;
-    display:flex;flex-direction:column;gap:3px;
-    text-align:left;
-    transition:transform .5s cubic-bezier(.25,.6,.25,1);
-  }
-  .person:hover .person-info{transform:translateY(-5px);}
-  .person-info h3{
-    font-family:'DM Sans',sans-serif;font-weight:500;font-size:20px;letter-spacing:-0.01em;
-    color:#fff;
-  }
-  .person-info .role{
-    font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.08em;text-transform:uppercase;
-    color:#fff;
-    border:1px solid rgba(255,255,255,0.45);border-radius:999px;
-    padding:6px 13px;
-    width:fit-content;
-    margin-top:4px;
-  }
-
-  /* ── CTA ────────────────────────────────────────────────────── */
-  .cta{position:relative;z-index:1;padding:0 0 clamp(96px,13vh,150px);}
-  .cta-box{
-    border-top:1px solid rgba(11,12,13,0.12);
-    padding-top:clamp(48px,7vh,72px);
-    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px;
-  }
-  .cta-box h2{
-    font-family:'DM Sans',sans-serif;font-weight:700;
-    font-size:clamp(24px,2.8vw,34px);letter-spacing:-0.01em;max-width:480px;
-  }
-  
-
-  @media (max-width:760px){
-    .cta-box{flex-direction:column;align-items:flex-start;}
-    .team-grid{grid-template-columns:1fr;padding-bottom:0;}
-    .team-grid > .person{transform:none !important;}
-  }
-  @media (prefers-reduced-motion:reduce){
-    .team-grid{--p:0 !important;}
-  }
-
-  /* ── SPLASH: síðuskipta-skjár (sami og B á forsíðunni) ────────── */
-  
-  
-
-  /* ── FYRIRSAGNA-REVEAL: orðin rísa upp úr ósýnilegri línu, hvert á
-     fætur öðru, með örlitlum halla sem réttir úr sér á leiðinni ── */
-  
-</style>
-<style>
-  /* JÓL (1. des. til 6. jan.): snjóskafl á merkinu; html.jol er sett í <head> eftir dagsetningu */
-  .snjoskafl{display:none;}
-  html.jol .snjoskafl{display:block;}
-  .snjoskafl path{vector-effect:non-scaling-stroke;}
-</style>
-<script>
-// jólaskraut 1. desember til 6. janúar (?jol=1 sýnir það utan tímabils, til prófunar)
-(function(){ var n = new Date(), m = n.getMonth(), d = n.getDate();
-  if (m === 11 || (m === 0 && d <= 6) || /[?&]jol=1/.test(location.search)) document.documentElement.classList.add('jol'); })();
-</script>
+<link rel="stylesheet" href="/stilar.css?v=1212x">
 </head>
-<body class="tone-rose">
+<body>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="markStack" viewBox="0 0 23.19 18.89">
-    <g id="sT">
-      <path d="M14.83,18.89v-1.81h3.17s0-6.73,0-6.73h2.03v6.73s3.17,0,3.17,0v1.81h-8.36Z"/>
-      <path d="M9.37,10.35l.5,1.49h3.55l.49-1.49h2.07l-3.14,8.54h-2.41l-3.21-8.54h2.15ZM12.86,13.53h-2.41l.49,1.46c.15.43.39,1.15.72,2.16.42-1.3.66-2.02.71-2.16l.49-1.46Z"/>
-      <path d="M3.91,12.16H0v-1.81h5.94v8.54h-2.03v-6.73Z"/>
-    </g>
-    <g id="sR">
-      <path d="M7.03,7.62c0,.38.09.69.24.92h-2.09c-.13-.24-.2-.55-.2-.94l-.04-.96c-.02-.47-.12-.8-.32-.98-.2-.18-.51-.27-.94-.27h-1.66v3.14H0V0h4.04c1,0,1.77.22,2.3.67s.8,1.05.8,1.8c0,.98-.46,1.66-1.38,2.03.44.14.75.36.92.66.17.3.27.72.29,1.26l.06,1.2ZM2.03,3.87h1.79c.39,0,.7-.1.91-.29.22-.2.32-.48.32-.85,0-.74-.42-1.12-1.27-1.12h-1.75v2.25Z"/>
-      <path d="M14.25,1.81h-4.1v1.55h3.38v1.7h-3.38v1.67h4.09v1.81h-6.11V0h6.13v1.81Z"/>
-      <path d="M20.96,0h2.23l-3.17,5.22v3.32h-2.03v-3.32L14.8,0h2.29l1.97,3.36,1.91-3.36Z"/>
-      <path d="M16.65,7.31c.15.14.22.31.22.52s-.07.37-.22.51c-.15.14-.33.21-.53.21s-.39-.07-.54-.21c-.15-.14-.22-.31-.22-.51s.07-.38.22-.52c.15-.14.33-.21.54-.21s.39.07.53.21ZM16.53,8.23c.11-.11.16-.24.16-.4s-.05-.3-.16-.41c-.11-.11-.25-.16-.41-.16s-.3.05-.41.16c-.11.11-.17.24-.17.41s.06.3.17.4c.11.11.25.16.41.16s.3-.05.41-.16ZM16.44,8.1s.01.07.03.09h-.21s-.02-.06-.02-.09v-.08s-.01-.06-.03-.07c-.01-.01-.04-.02-.07-.02h-.12v.26h-.2v-.74h.35c.09,0,.15.02.2.06s.07.09.07.16c0,.08-.03.13-.1.17.06.03.09.08.09.16v.1ZM16.02,7.78h.13c.06,0,.09-.03.09-.08s-.03-.08-.09-.08h-.13v.16Z"/>
-    </g>
-  </symbol>
-  <symbol id="markWide" viewBox="0 0 46.38 8.54">
-    <g>
-      <path d="M7.03,7.62c0,.38.09.69.24.92h-2.09c-.13-.24-.2-.55-.2-.94l-.04-.96c-.02-.47-.12-.8-.32-.98-.2-.18-.51-.27-.94-.27h-1.66v3.14H0V0h4.04c1,0,1.77.22,2.3.67s.8,1.05.8,1.8c0,.98-.46,1.66-1.38,2.03.44.14.75.36.92.66.17.3.27.72.29,1.26l.06,1.2ZM2.03,3.87h1.79c.39,0,.7-.1.91-.29.22-.2.32-.48.32-.85,0-.74-.42-1.12-1.27-1.12h-1.75v2.25Z"/>
-      <path d="M14.25,1.81h-4.1v1.55h3.38v1.7h-3.38v1.67h4.09v1.81h-6.11V0h6.13v1.81Z"/>
-      <path d="M20.96,0h2.23l-3.17,5.22v3.32h-2.03v-3.32L14.8,0h2.29l1.97,3.36,1.91-3.36Z"/>
-      <path d="M16.65,7.31c.15.14.22.31.22.52s-.07.37-.22.51c-.15.14-.33.21-.53.21s-.39-.07-.54-.21c-.15-.14-.22-.31-.22-.51s.07-.38.22-.52c.15-.14.33-.21.54-.21s.39.07.53.21ZM16.53,8.23c.11-.11.16-.24.16-.4s-.05-.3-.16-.41c-.11-.11-.25-.16-.41-.16s-.3.05-.41.16c-.11.11-.17.24-.17.41s.06.3.17.4c.11.11.25.16.41.16s.3-.05.41-.16ZM16.44,8.1s.01.07.03.09h-.21s-.02-.06-.02-.09v-.08s-.01-.06-.03-.07c-.01-.01-.04-.02-.07-.02h-.12v.26h-.2v-.74h.35c.09,0,.15.02.2.06s.07.09.07.16c0,.08-.03.13-.1.17.06.03.09.08.09.16v.1ZM16.02,7.78h.13c.06,0,.09-.03.09-.08s-.03-.08-.09-.08h-.13v.16Z"/>
-    </g>
-    <g transform="translate(23.19,-10.35)">
-      <path d="M14.83,18.89v-1.81h3.17s0-6.73,0-6.73h2.03v6.73s3.17,0,3.17,0v1.81h-8.36Z"/>
-      <path d="M9.37,10.35l.5,1.49h3.55l.49-1.49h2.07l-3.14,8.54h-2.41l-3.21-8.54h2.15ZM12.86,13.53h-2.41l.49,1.46c.15.43.39,1.15.72,2.16.42-1.3.66-2.02.71-2.16l.49-1.46Z"/>
-      <path d="M3.91,12.16H0v-1.81h5.94v8.54h-2.03v-6.73Z"/>
-    </g>
-  </symbol>
-</svg>
-
-<!-- SPLASH: síðuskipta-skjár -->
-<div class="splash" id="splashB" aria-hidden="true">
-  <svg class="splash-mark" viewBox="0 0 23.19 18.89"><use href="#markStack"/></svg>
-  <div class="splash-bar"><span></span></div>
+<!-- Bakgrunnur: hægfara litaský og korn, fast á bak við allt -->
+<div class="bakgrunnur" aria-hidden="true">
+  <i class="sky sky1"></i><i class="sky sky2"></i><i class="sky sky3"></i>
+  <i class="ljosblettur"></i>
+  <svg class="sidu-form" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g class="sf" style="--i:0;--hr:.35"><path class="sf-blettur" d="M-120 -80H820C760 110 580 210 400 300 220 390 70 500-120 560Z"/></g>
+    <g class="sf" style="--i:1;--hr:.7"><path class="sf-bordi" pathLength="1" d="M-160 1040C160 700 380 330 720 210S1290 250 1600-120"/></g>
+    <g class="sf" style="--i:2;--hr:1.1"><circle class="sf-hringur" cx="1170" cy="-10" r="170"/></g>
+  </svg>
+  <svg class="korn"><filter id="kornsia"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0"/></filter><rect width="100%" height="100%" filter="url(#kornsia)"/></svg>
 </div>
 
-
-<!-- FARSÍMAVALMYND -->
-<div class="mobile-menu" id="mobileMenu">
-  <button class="menu-close" id="menuClose" aria-label="Loka valmynd">Loka</button>
-  <a href="/">Heim</a>
-  <a href="/thjonusta">Þjónusta</a>
-  <a href="/verkefni">Verkefni</a>
-  <a href="/vefuttekt">Vefúttekt</a>
-  <a href="/um-okkur" class="active">Um okkur</a>
-</div>
-<div class="site">
-<div class="top">
-  <div class="orb"><div class="blob"></div></div>
-<header>
-  <nav class="wrap">
-    <a href="/" class="logo-mark" aria-label="REYTAL">
-      <svg viewBox="0 0 23.19 18.89" style="overflow:visible">
-        <g class="snjoskafl" fill="#fff" stroke="#BDB8AE" stroke-width="1" vector-effect="non-scaling-stroke" stroke-linejoin="round">
-          <path d="M-.45.3C-.3-1.5 1.5-2.2 3.1-1.75 4.8-2.4 6.9-1.85 7.3.1c.1.6-.3.9-.8.8-.4.6-1.2.6-1.5.05-1 .25-1.9.15-2.6.3-.5.55-1.4.45-1.6-.15C.3 1.1-.5.9-.45.3Z"/>
-          <path d="M7.8.3C8-1.5 9.8-2.05 11.2-1.6c1.6-.6 3.3-.1 3.45 1.6.05.6-.35.95-.85.85-.4.6-1.2.55-1.4 0-.9.25-1.9.2-2.6.35-.4.6-1.3.5-1.45-.05C7.95 1.1 7.75.8 7.8.3Z"/>
-          <path d="M14.5.35c.15-1.35 1.7-1.95 3-1.25.55.35.45 1.1-.05 1.25-.3.5-1 .45-1.2.05-.6.1-1.1.2-1.45.25-.25.05-.35-.1-.3-.3Z"/>
-          <path d="M20.65.35c.2-1.4 1.75-1.85 2.9-1.05.45.4.3 1.1-.2 1.2-.6.1-1 .5-1.4.1-.5.05-1 .1-1.25 0-.1-.05-.1-.15-.05-.25Z"/>
-        </g>
-        <path d="M14.83,18.89v-1.81h3.17s0-6.73,0-6.73h2.03v6.73s3.17,0,3.17,0v1.81h-8.36Z"/>
-        <path d="M9.37,10.35l.5,1.49h3.55l.49-1.49h2.07l-3.14,8.54h-2.41l-3.21-8.54h2.15ZM12.86,13.53h-2.41l.49,1.46c.15.43.39,1.15.72,2.16.42-1.3.66-2.02.71-2.16l.49-1.46Z"/>
-        <path d="M3.91,12.16H0v-1.81h5.94v8.54h-2.03v-6.73Z"/>
-        <path d="M7.03,7.62c0,.38.09.69.24.92h-2.09c-.13-.24-.2-.55-.2-.94l-.04-.96c-.02-.47-.12-.8-.32-.98-.2-.18-.51-.27-.94-.27h-1.66v3.14H0V0h4.04c1,0,1.77.22,2.3.67s.8,1.05.8,1.8c0,.98-.46,1.66-1.38,2.03.44.14.75.36.92.66.17.3.27.72.29,1.26l.06,1.2ZM2.03,3.87h1.79c.39,0,.7-.1.91-.29.22-.2.32-.48.32-.85,0-.74-.42-1.12-1.27-1.12h-1.75v2.25Z"/>
-        <path d="M14.25,1.81h-4.1v1.55h3.38v1.7h-3.38v1.67h4.09v1.81h-6.11V0h6.13v1.81Z"/>
-        <path d="M20.96,0h2.23l-3.17,5.22v3.32h-2.03v-3.32L14.8,0h2.29l1.97,3.36,1.91-3.36Z"/>
-        <path d="M16.65,7.31c.15.14.22.31.22.52s-.07.37-.22.51c-.15.14-.33.21-.53.21s-.39-.07-.54-.21c-.15-.14-.22-.31-.22-.51s.07-.38.22-.52c.15-.14.33-.21.54-.21s.39.07.53.21ZM16.53,8.23c.11-.11.16-.24.16-.4s-.05-.3-.16-.41c-.11-.11-.25-.16-.41-.16s-.3.05-.41.16c-.11.11-.17.24-.17.41s.06.3.17.4c.11.11.25.16.41.16s.3-.05.41-.16ZM16.44,8.1s.01.07.03.09h-.21s-.02-.06-.02-.09v-.08s-.01-.06-.03-.07c-.01-.01-.04-.02-.07-.02h-.12v.26h-.2v-.74h.35c.09,0,.15.02.2.06s.07.09.07.16c0,.08-.03.13-.1.17.06.03.09.08.09.16v.1ZM16.02,7.78h.13c.06,0,.09-.03.09-.08s-.03-.08-.09-.08h-.13v.16Z"/>
-      </svg>
-    </a>
-    <ul>
-      <li><a href="/">Heim</a></li>
-      <li><a href="/thjonusta">Þjónusta</a></li>
-      <li><a href="/verkefni">Verkefni</a></li>
-      <li><a href="/vefuttekt">Vefúttekt</a></li>
-      <li><a href="/um-okkur" class="active">Um okkur</a></li>
-    </ul>
-    <button class="menu-btn" id="menuBtn" aria-label="Opna valmynd">Valmynd</button>
-  </nav>
-</header>
-
-<section class="page-hero">
-  <div class="wrap">
-    <h1><span>Um</span><span class="flip-word">Okkur</span></h1>
-    <p class="lede">Fólkið sem hannar og byggir stafræna innviði fyrir fyrirtæki sem vilja vaxa.</p>
-    <div class="meta-row">
-      <div class="tag">Reykjavík</div>
-      <div class="tag">Tallinn</div>
-    </div>
-  </div>
-</section>
-</div><!-- /.top -->
-
-<section class="team">
-  <div class="blob2 blob2--a"></div>
-  <div class="blob2 blob2--b"></div>
-  <div class="wrap">
-    <div class="section-head">
-      <div class="eyebrow">Teymið</div>
-      <h2>Sérfræðingar á sínu sviði</h2>
-    </div>
-
-    <div class="team-grid">
-      <!-- Sama fólk og á teymisglærunni í kynningunni. Þeir sem eiga ekki
-           portrett ennþá fá staðgengil af Unsplash (leyfi án nafnbirtingar):
-           kafari, riddari, geimfari, api í geimbúningi, koparhjálmur, hjálmgríma. -->
-      <article class="person">
-        <div class="avatar">
-          <img class="avatar-photo" src="teymi-gudlaugur.jpg" alt="Gunnlaugur">
-          <div class="person-info">
-            <h3>Gunnlaugur</h3>
-            <div class="role">Framkvæmdastjóri</div>
-          </div>
-        </div>
-      </article>
-
-      <article class="person">
-        <div class="avatar">
-          <img class="avatar-photo" src="teymi-jon-haukur.jpg" alt="Jón Haukur">
-          <div class="person-info">
-            <h3>Jón Haukur</h3>
-            <div class="role">Verkefnastjóri</div>
-          </div>
-        </div>
-      </article>
-
-      <article class="person">
-        <div class="avatar">
-          <img class="avatar-photo" src="teymi-isak.jpg" alt="Ísak">
-          <div class="person-info">
-            <h3>Ísak</h3>
-            <div class="role">Hönnuður</div>
-          </div>
-        </div>
-      </article>
-
-      <article class="person">
-        <div class="avatar">
-          <img class="avatar-photo" src="teymi-petur.jpg" alt="Pétur">
-          <div class="person-info">
-            <h3>Pétur</h3>
-            <div class="role">Hönnuður</div>
-          </div>
-        </div>
-      </article>
-
-      <article class="person">
-        <div class="avatar">
-          <img class="avatar-photo" src="teymi-mikk.jpg" alt="Mikk">
-          <div class="person-info">
-            <h3>Mikk</h3>
-            <div class="role">Forritari</div>
-          </div>
-        </div>
-      </article>
-
-      <article class="person">
-        <div class="avatar">
-          <img class="avatar-photo" src="teymi-daniel.jpg" alt="Daníel">
-          <div class="person-info">
-            <h3>Daníel</h3>
-            <div class="role">Forritari</div>
-          </div>
-        </div>
-      </article>
-
-      <article class="person">
-        <div class="avatar">
-          <img class="avatar-photo" src="teymi-einar.jpg" alt="Einar">
-          <div class="person-info">
-            <h3>Einar</h3>
-            <div class="role">Forritari</div>
-          </div>
-        </div>
-      </article>
-
-      <article class="person">
-        <div class="avatar">
-          <img class="avatar-photo" src="teymi-dmitri.jpg" alt="Dmitri">
-          <div class="person-info">
-            <h3>Dmitri</h3>
-            <div class="role">Forritari</div>
-          </div>
-        </div>
-      </article>
-
-      <article class="person">
-        <div class="avatar">
-          <img class="avatar-photo" src="teymi-ivan.jpg?v=3" alt="Ivan">
-          <div class="person-info">
-            <h3>Ivan</h3>
-            <div class="role">Forritari</div>
-          </div>
-        </div>
-      </article>
-
-      <article class="person">
-        <div class="avatar">
-          <img class="avatar-photo" src="teymi-aleksei.jpg" alt="Aleksei">
-          <div class="person-info">
-            <h3>Aleksei</h3>
-            <div class="role">Forritari</div>
-          </div>
-        </div>
-      </article>
-
-      <article class="person">
-        <div class="avatar">
-          <img class="avatar-photo" src="teymi-hannes.jpg" alt="Hannes">
-          <div class="person-info">
-            <h3>Hannes</h3>
-            <div class="role">Forritari</div>
-          </div>
-        </div>
-      </article>
-
-      <article class="person">
-        <div class="avatar">
-          <img class="avatar-photo" src="teymi-david.jpg" alt="Davíð">
-          <div class="person-info">
-            <h3>Davíð</h3>
-            <div class="role">Kerfisstjóri</div>
-          </div>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="cta">
-  <div class="wrap">
-    <div class="cta-box">
-      <h2>Viltu vinna með okkur?</h2>
-      <a href="mailto:hallo@reytal.is?subject=Fyrirspurn%20af%20vef" class="btn-primary"><span class="btn-label" data-label="Hafa samband">Hafa samband</span></a>
-    </div>
-  </div>
-</section>
-
-<!-- FÓTUR -->
-<footer class="footer">
-  <div class="wrap">
-    <div class="f2-rod">
-      <div>RVK DGT ehf.<br><span class="f2-lag">© 2026</span></div>
-      <address>Guðrúnartún 8<br>105 Reykjavík<br><span class="f2-lag">og Tallinn</span></address>
-      <div><a href="mailto:hallo@reytal.is">hallo@reytal.is</a><br><a href="tel:+3545109000">510 9000</a></div>
-      <a class="f2-takki" href="mailto:hallo@reytal.is?subject=Fyrirspurn%20af%20vef" data-samband="">Hafa samband</a>
-    </div>
-  </div>
-  <a class="f2-merki" href="/" aria-label="REYTAL, aftur efst">
-    <svg class="f2-lina" viewBox="0 0 48.4 8.54" aria-hidden="true">
-      <g class="f2-rey">
-        <path d="M7.03,7.62c0,.38.09.69.24.92h-2.09c-.13-.24-.2-.55-.2-.94l-.04-.96c-.02-.47-.12-.8-.32-.98-.2-.18-.51-.27-.94-.27h-1.66v3.14H0V0h4.04c1,0,1.77.22,2.3.67s.8,1.05.8,1.8c0,.98-.46,1.66-1.38,2.03.44.14.75.36.92.66.17.3.27.72.29,1.26l.06,1.2ZM2.03,3.87h1.79c.39,0,.7-.1.91-.29.22-.2.32-.48.32-.85,0-.74-.42-1.12-1.27-1.12h-1.75v2.25Z"/>
-        <path d="M14.25,1.81h-4.1v1.55h3.38v1.7h-3.38v1.67h4.09v1.81h-6.11V0h6.13v1.81Z"/>
-        <path d="M20.96,0h2.23l-3.17,5.22v3.32h-2.03v-3.32L14.8,0h2.29l1.97,3.36,1.91-3.36Z"/>
-        <path d="M16.65,7.31c.15.14.22.31.22.52s-.07.37-.22.51c-.15.14-.33.21-.53.21s-.39-.07-.54-.21c-.15-.14-.22-.31-.22-.51s.07-.38.22-.52c.15-.14.33-.21.54-.21s.39.07.53.21ZM16.53,8.23c.11-.11.16-.24.16-.4s-.05-.3-.16-.41c-.11-.11-.25-.16-.41-.16s-.3.05-.41.16c-.11.11-.17.24-.17.41s.06.3.17.4c.11.11.25.16.41.16s.3-.05.41-.16ZM16.44,8.1s.01.07.03.09h-.21s-.02-.06-.02-.09v-.08s-.01-.06-.03-.07c-.01-.01-.04-.02-.07-.02h-.12v.26h-.2v-.74h.35c.09,0,.15.02.2.06s.07.09.07.16c0,.08-.03.13-.1.17.06.03.09.08.09.16v.1ZM16.02,7.78h.13c.06,0,.09-.03.09-.08s-.03-.08-.09-.08h-.13v.16Z"/>
-      </g>
-      <g transform="translate(25.2 -10.35)"><g>
-        <path d="M14.83,18.89v-1.81h3.17s0-6.73,0-6.73h2.03v6.73s3.17,0,3.17,0v1.81h-8.36Z"/>
-        <path d="M9.37,10.35l.5,1.49h3.55l.49-1.49h2.07l-3.14,8.54h-2.41l-3.21-8.54h2.15ZM12.86,13.53h-2.41l.49,1.46c.15.43.39,1.15.72,2.16.42-1.3.66-2.02.71-2.16l.49-1.46Z"/>
-        <path d="M3.91,12.16H0v-1.81h5.94v8.54h-2.03v-6.73Z"/>
-      </g></g>
-    </svg>
-    <svg class="f2-stafli" viewBox="0 0 23.19 18.89" aria-hidden="true">
-      <path d="M7.03,7.62c0,.38.09.69.24.92h-2.09c-.13-.24-.2-.55-.2-.94l-.04-.96c-.02-.47-.12-.8-.32-.98-.2-.18-.51-.27-.94-.27h-1.66v3.14H0V0h4.04c1,0,1.77.22,2.3.67s.8,1.05.8,1.8c0,.98-.46,1.66-1.38,2.03.44.14.75.36.92.66.17.3.27.72.29,1.26l.06,1.2ZM2.03,3.87h1.79c.39,0,.7-.1.91-.29.22-.2.32-.48.32-.85,0-.74-.42-1.12-1.27-1.12h-1.75v2.25Z"/><path d="M14.25,1.81h-4.1v1.55h3.38v1.7h-3.38v1.67h4.09v1.81h-6.11V0h6.13v1.81Z"/><path d="M20.96,0h2.23l-3.17,5.22v3.32h-2.03v-3.32L14.8,0h2.29l1.97,3.36,1.91-3.36Z"/><path d="M16.65,7.31c.15.14.22.31.22.52s-.07.37-.22.51c-.15.14-.33.21-.53.21s-.39-.07-.54-.21c-.15-.14-.22-.31-.22-.51s.07-.38.22-.52c.15-.14.33-.21.54-.21s.39.07.53.21ZM16.53,8.23c.11-.11.16-.24.16-.4s-.05-.3-.16-.41c-.11-.11-.25-.16-.41-.16s-.3.05-.41.16c-.11.11-.17.24-.17.41s.06.3.17.4c.11.11.25.16.41.16s.3-.05.41-.16ZM16.44,8.1s.01.07.03.09h-.21s-.02-.06-.02-.09v-.08s-.01-.06-.03-.07c-.01-.01-.04-.02-.07-.02h-.12v.26h-.2v-.74h.35c.09,0,.15.02.2.06s.07.09.07.16c0,.08-.03.13-.1.17.06.03.09.08.09.16v.1ZM16.02,7.78h.13c.06,0,.09-.03.09-.08s-.03-.08-.09-.08h-.13v.16Z"/>
-      <g><path d="M14.83,18.89v-1.81h3.17s0-6.73,0-6.73h2.03v6.73s3.17,0,3.17,0v1.81h-8.36Z"/><path d="M9.37,10.35l.5,1.49h3.55l.49-1.49h2.07l-3.14,8.54h-2.41l-3.21-8.54h2.15ZM12.86,13.53h-2.41l.49,1.46c.15.43.39,1.15.72,2.16.42-1.3.66-2.02.71-2.16l.49-1.46Z"/><path d="M3.91,12.16H0v-1.81h5.94v8.54h-2.03v-6.73Z"/></g>
+<!-- ═══ HAUS ═══ -->
+<header class="haus" id="haus">
+  <a href="/" class="haus-merki" aria-label="REYTAL, forsíða">
+    <svg viewBox="-.5 -.5 24.2 19.9" class="merki-lina" aria-hidden="true">
+      <path pathLength="1" style="--i:0" d="M7.03,7.62c0,.38.09.69.24.92h-2.09c-.13-.24-.2-.55-.2-.94l-.04-.96c-.02-.47-.12-.8-.32-.98-.2-.18-.51-.27-.94-.27h-1.66v3.14H0V0h4.04c1,0,1.77.22,2.3.67s.8,1.05.8,1.8c0,.98-.46,1.66-1.38,2.03.44.14.75.36.92.66.17.3.27.72.29,1.26l.06,1.2ZM2.03,3.87h1.79c.39,0,.7-.1.91-.29.22-.2.32-.48.32-.85,0-.74-.42-1.12-1.27-1.12h-1.75v2.25Z"/>
+      <path pathLength="1" style="--i:1" d="M14.25,1.81h-4.1v1.55h3.38v1.7h-3.38v1.67h4.09v1.81h-6.11V0h6.13v1.81Z"/>
+      <path pathLength="1" style="--i:2" d="M20.96,0h2.23l-3.17,5.22v3.32h-2.03v-3.32L14.8,0h2.29l1.97,3.36,1.91-3.36Z"/>
+      <path pathLength="1" style="--i:3" d="M3.91,12.16H0v-1.81h5.94v8.54h-2.03v-6.73Z"/>
+      <path pathLength="1" style="--i:4" d="M9.37,10.35l.5,1.49h3.55l.49-1.49h2.07l-3.14,8.54h-2.41l-3.21-8.54h2.15ZM12.86,13.53h-2.41l.49,1.46c.15.43.39,1.15.72,2.16.42-1.3.66-2.02.71-2.16l.49-1.46Z"/>
+      <path pathLength="1" style="--i:5" d="M14.83,18.89v-1.81h3.17s0-6.73,0-6.73h2.03v6.73s3.17,0,3.17,0v1.81h-8.36Z"/>
     </svg>
   </a>
+  <nav class="haus-valmynd" aria-label="Aðalvalmynd">
+    <a href="/thjonusta">Þjónusta</a>
+    <a href="/verkefni">Verkefni</a>
+    <a href="/vefuttekt">Vefúttekt</a>
+    <a href="/um-okkur" aria-current="page">Um okkur</a>
+  </nav>
+  <a class="pilla pilla-ljos haus-samband" href="mailto:hallo@reytal.is"><span>Hafa samband</span></a>
+  <button class="valmyndarhnappur" id="valmyndarhnappur" aria-expanded="false" aria-controls="valmynd" aria-label="Opna valmynd">
+    <i></i><i></i><i></i>
+  </button>
+</header>
+
+<div class="valmynd" id="valmynd" hidden>
+  <div class="valmynd-spjald">
+    <a href="/" style="--n:0">Heim</a>
+    <a href="/thjonusta" style="--n:1">Þjónusta</a>
+    <a href="/thjonusta/vefthroun/" class="smaa" style="--n:2">Vefþróun <b>→</b></a>
+    <a href="/thjonusta/honnun/" class="smaa" style="--n:3">Hönnun og vörumerki <b>→</b></a>
+    <a href="/thjonusta/seo/" class="smaa" style="--n:4">Leitarvélabestun <b>→</b></a>
+    <a href="/thjonusta/hysing/" class="smaa" style="--n:5">Hýsing og rekstur <b>→</b></a>
+    <a href="/thjonusta/gervigreind/" class="smaa" style="--n:6">Gervigreind og sjálfvirkni <b>→</b></a>
+    <a href="/verkefni" style="--n:7">Verkefni</a>
+    <a href="/vefuttekt" style="--n:8">Vefúttekt</a>
+    <a href="/um-okkur" style="--n:9">Um okkur</a>
+    <a href="mailto:hallo@reytal.is" style="--n:10">Hafa samband</a>
+  </div>
+</div>
+
+<main>
+
+<!-- ═══ HETJAN: UM / OKKUR, "Okkur" á hvolfi eins og TAL í merkinu ═══ -->
+<section class="sidu-hetja" id="hetja-sida">
+  <div class="hetja-innra">
+    <div class="sidu-hetja-grind">
+      <h1 class="risi">
+        <span class="lina" style="--n:0"><span class="ytri"><span class="inn">Um</span></span></span>
+        <span class="lina" style="--n:1"><span class="ytri"><span class="inn"><span class="flipp" id="flipp">Okkur</span></span></span></span>
+      </h1>
+      <p class="sidu-inngangur kemur" style="--d:1.1s">Fólkið sem hannar og byggir stafræna innviði fyrir fyrirtæki sem vilja vaxa.</p>
+      <div class="stadir kemur" style="--d:1.25s"><span><i></i>Reykjavík</span><span><i></i>Tallinn</span></div>
+    </div>
+    <a class="skrunor kemur" href="#teymid" style="--d:1.4s" aria-label="Skruna niður">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="skrunor-lina" d="M12 5v13"/><path class="skrunor-oddur" d="M7 13l5 5 5-5"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- ═══ TEYMIÐ ═══ -->
+<section class="teymid" id="teymid">
+  <div class="umgjord">
+    <header class="kafla-haus">
+      <h2 class="kafla-titill klippt"><span class="lina"><span class="inn lett">Sérfræðingar</span></span><span class="lina"><span class="inn feitt">á sínu sviði</span></span></h2>
+    </header>
+    <div class="teymis-grind">
+      <article class="manneskja" style="--n:0">
+        <div class="manneskja-kort">
+          <span class="manneskja-ljomi" aria-hidden="true"></span>
+          <div class="manneskja-mynd"><img src="/teymi-gudlaugur.jpg" alt="Gunnlaugur" loading="lazy"><span class="manneskja-glampi" aria-hidden="true"></span></div>
+          <div class="manneskja-texti"><h3>Gunnlaugur</h3><p>Framkvæmdastjóri</p></div>
+        </div>
+      </article>
+      <article class="manneskja" style="--n:1">
+        <div class="manneskja-kort">
+          <span class="manneskja-ljomi" aria-hidden="true"></span>
+          <div class="manneskja-mynd"><img src="/teymi-jon-haukur.jpg" alt="Jón Haukur" loading="lazy"><span class="manneskja-glampi" aria-hidden="true"></span></div>
+          <div class="manneskja-texti"><h3>Jón Haukur</h3><p>Verkefnastjóri</p></div>
+        </div>
+      </article>
+      <article class="manneskja" style="--n:2">
+        <div class="manneskja-kort">
+          <span class="manneskja-ljomi" aria-hidden="true"></span>
+          <div class="manneskja-mynd"><img src="/teymi-isak.jpg" alt="Ísak" loading="lazy"><span class="manneskja-glampi" aria-hidden="true"></span></div>
+          <div class="manneskja-texti"><h3>Ísak</h3><p>Hönnuður</p></div>
+        </div>
+      </article>
+      <article class="manneskja" style="--n:3">
+        <div class="manneskja-kort">
+          <span class="manneskja-ljomi" aria-hidden="true"></span>
+          <div class="manneskja-mynd"><img src="/teymi-petur.jpg" alt="Pétur" loading="lazy"><span class="manneskja-glampi" aria-hidden="true"></span></div>
+          <div class="manneskja-texti"><h3>Pétur</h3><p>Hönnuður</p></div>
+        </div>
+      </article>
+      <article class="manneskja" style="--n:0">
+        <div class="manneskja-kort">
+          <span class="manneskja-ljomi" aria-hidden="true"></span>
+          <div class="manneskja-mynd"><img src="/teymi-mikk.jpg" alt="Mikk" loading="lazy"><span class="manneskja-glampi" aria-hidden="true"></span></div>
+          <div class="manneskja-texti"><h3>Mikk</h3><p>Forritari</p></div>
+        </div>
+      </article>
+      <article class="manneskja" style="--n:1">
+        <div class="manneskja-kort">
+          <span class="manneskja-ljomi" aria-hidden="true"></span>
+          <div class="manneskja-mynd"><img src="/teymi-daniel.jpg" alt="Daníel" loading="lazy"><span class="manneskja-glampi" aria-hidden="true"></span></div>
+          <div class="manneskja-texti"><h3>Daníel</h3><p>Forritari</p></div>
+        </div>
+      </article>
+      <article class="manneskja" style="--n:2">
+        <div class="manneskja-kort">
+          <span class="manneskja-ljomi" aria-hidden="true"></span>
+          <div class="manneskja-mynd"><img src="/teymi-einar.jpg" alt="Einar" loading="lazy"><span class="manneskja-glampi" aria-hidden="true"></span></div>
+          <div class="manneskja-texti"><h3>Einar</h3><p>Forritari</p></div>
+        </div>
+      </article>
+      <article class="manneskja" style="--n:3">
+        <div class="manneskja-kort">
+          <span class="manneskja-ljomi" aria-hidden="true"></span>
+          <div class="manneskja-mynd"><img src="/teymi-dmitri.jpg" alt="Dmitri" loading="lazy"><span class="manneskja-glampi" aria-hidden="true"></span></div>
+          <div class="manneskja-texti"><h3>Dmitri</h3><p>Forritari</p></div>
+        </div>
+      </article>
+      <article class="manneskja" style="--n:0">
+        <div class="manneskja-kort">
+          <span class="manneskja-ljomi" aria-hidden="true"></span>
+          <div class="manneskja-mynd"><img src="https://reytal.is/teymi-ivan.jpg?v=3" alt="Ivan" loading="lazy"><span class="manneskja-glampi" aria-hidden="true"></span></div>
+          <div class="manneskja-texti"><h3>Ivan</h3><p>Forritari</p></div>
+        </div>
+      </article>
+      <article class="manneskja" style="--n:1">
+        <div class="manneskja-kort">
+          <span class="manneskja-ljomi" aria-hidden="true"></span>
+          <div class="manneskja-mynd"><img src="/teymi-aleksei.jpg" alt="Aleksei" loading="lazy"><span class="manneskja-glampi" aria-hidden="true"></span></div>
+          <div class="manneskja-texti"><h3>Aleksei</h3><p>Forritari</p></div>
+        </div>
+      </article>
+      <article class="manneskja" style="--n:2">
+        <div class="manneskja-kort">
+          <span class="manneskja-ljomi" aria-hidden="true"></span>
+          <div class="manneskja-mynd"><img src="/teymi-hannes.jpg" alt="Hannes" loading="lazy"><span class="manneskja-glampi" aria-hidden="true"></span></div>
+          <div class="manneskja-texti"><h3>Hannes</h3><p>Forritari</p></div>
+        </div>
+      </article>
+      <article class="manneskja" style="--n:3">
+        <div class="manneskja-kort">
+          <span class="manneskja-ljomi" aria-hidden="true"></span>
+          <div class="manneskja-mynd"><img src="/teymi-david.jpg" alt="Davíð" loading="lazy"><span class="manneskja-glampi" aria-hidden="true"></span></div>
+          <div class="manneskja-texti"><h3>Davíð</h3><p>Kerfisstjóri</p></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="samband samband-rond" id="samband">
+  <div class="umgjord samband-rod">
+    <h2 class="samband-spurn klippt"><span class="lina"><span class="inn">Viltu vinna með okkur?</span></span></h2>
+    <div class="synd" style="--n:1"><a class="pilla pilla-ljos pilla-stor" href="mailto:hallo@reytal.is?subject=Fyrirspurn%20af%20vef"><span>Hafa samband</span></a></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="fotur">
+  <div class="umgjord fotur-grind">
+    <div>
+      <p class="fotur-nafn">RVK DGT ehf.</p>
+      <p>Guðrúnartún 8, 105 Reykjavík<br>og Tallinn</p>
+    </div>
+    <div>
+      <a href="mailto:hallo@reytal.is">hallo@reytal.is</a><br>
+      <a href="tel:+3545109000">510 9000</a>
+    </div>
+    <nav aria-label="Fótur">
+      <a href="/thjonusta">Þjónusta</a>
+      <a href="/verkefni">Verkefni</a>
+      <a href="/vefuttekt">Vefúttekt</a>
+      <a href="/um-okkur" aria-current="page">Um okkur</a>
+    </nav>
+    <p class="fotur-ar">© 2026</p>
+  </div>
+  <div class="fotmerki" aria-hidden="true">
+    <svg class="fot-bylgja" viewBox="0 0 1440 420" preserveAspectRatio="none"><path d="M0 260C300 170 760 120 1080 60 1240 30 1360 10 1440 0V420H0Z"/></svg>
+    <svg class="fot-stafir" viewBox="-.6 -3.2 48.4 12.9">
+      <defs><path id="fs0" d="M7.03,7.62c0,.38.09.69.24.92h-2.09c-.13-.24-.2-.55-.2-.94l-.04-.96c-.02-.47-.12-.8-.32-.98-.2-.18-.51-.27-.94-.27h-1.66v3.14H0V0h4.04c1,0,1.77.22,2.3.67s.8,1.05.8,1.8c0,.98-.46,1.66-1.38,2.03.44.14.75.36.92.66.17.3.27.72.29,1.26l.06,1.2ZM2.03,3.87h1.79c.39,0,.7-.1.91-.29.22-.2.32-.48.32-.85,0-.74-.42-1.12-1.27-1.12h-1.75v2.25Z"/><path id="fs1" d="M14.25,1.81h-4.1v1.55h3.38v1.7h-3.38v1.67h4.09v1.81h-6.11V0h6.13v1.81Z"/><path id="fs2" d="M20.96,0h2.23l-3.17,5.22v3.32h-2.03v-3.32L14.8,0h2.29l1.97,3.36,1.91-3.36Z"/><path id="fs3" d="M3.91,12.16H0v-1.81h5.94v8.54h-2.03v-6.73Z"/><path id="fs4" d="M9.37,10.35l.5,1.49h3.55l.49-1.49h2.07l-3.14,8.54h-2.41l-3.21-8.54h2.15ZM12.86,13.53h-2.41l.49,1.46c.15.43.39,1.15.72,2.16.42-1.3.66-2.02.71-2.16l.49-1.46Z"/><path id="fs5" d="M14.83,18.89v-1.81h3.17s0-6.73,0-6.73h2.03v6.73s3.17,0,3.17,0v1.81h-8.36Z"/><linearGradient id="fgljai" gradientUnits="userSpaceOnUse" x1="0" y1="-2" x2="30" y2="14"><stop offset="0" stop-color="#f3f0ea" stop-opacity=".92"/><stop offset=".38" stop-color="#f3f0ea" stop-opacity=".92"/><stop offset=".385" stop-color="#e3ecee" stop-opacity=".72"/><stop offset="1" stop-color="#dbe7ea" stop-opacity=".62"/></linearGradient></defs>
+      <g class="fs" style="--i:0"><use class="l3" href="#fs0"/><use class="l2" href="#fs0"/><use class="l1" href="#fs0"/></g><g class="fs" style="--i:1"><use class="l3" href="#fs1"/><use class="l2" href="#fs1"/><use class="l1" href="#fs1"/></g><g class="fs" style="--i:2"><use class="l3" href="#fs2"/><use class="l2" href="#fs2"/><use class="l1" href="#fs2"/></g><g class="fs" style="--i:3" transform="translate(24.1 -10.35)"><use class="l3" href="#fs3"/><use class="l2" href="#fs3"/><use class="l1" href="#fs3"/></g><g class="fs" style="--i:4" transform="translate(24.1 -10.35)"><use class="l3" href="#fs4"/><use class="l2" href="#fs4"/><use class="l1" href="#fs4"/></g><g class="fs" style="--i:5" transform="translate(24.1 -10.35)"><use class="l3" href="#fs5"/><use class="l2" href="#fs5"/><use class="l1" href="#fs5"/></g>
+    </svg>
+  </div>
 </footer>
-<script>
-// REYTAL lyftist upp frá botninum: er alveg niðri þegar fóturinn birtist og
-// situr fullt þegar komið er neðst á síðuna
-(function(){
-  var m = document.querySelector('.f2-merki');
-  if (!m || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var bidur = false;
-  function lyfta(){
-    bidur = false;
-    var r = m.getBoundingClientRect(), vh = window.innerHeight;
-    // 0 þegar efri brún merkisins kemur inn neðst, 1 þegar neðri brúnin er komin að botni gluggans
-    var p = Math.min(1, Math.max(0, (vh - r.top) / Math.max(1, r.height)));
-    p = 1 - Math.pow(1 - p, 2);
-    [].forEach.call(m.querySelectorAll('svg'), function(x){ x.style.transform = 'translate3d(0,' + ((1 - p) * 100).toFixed(2) + '%,0)'; });
-  }
-  addEventListener('scroll', function(){ if (!bidur) { bidur = true; requestAnimationFrame(lyfta); } }, { passive: true });
-  addEventListener('resize', lyfta); addEventListener('load', lyfta); lyfta();
-})();
-</script>
-
-</div><!-- /.site -->
-
-<script src="main.js?v=9"></script>
 
 
-<script src="samband.js?v=9" defer></script>
-<script>
-  // Rammalitir: hvert spjald fær tvo liti úr pallettunni við hverja hleðslu,
-  // og aðalliturinn er aldrei sá sami og hjá spjaldinu á undan
-  (function(){
-    var litir = ['#C46A78', '#D9A04A', '#E07A45', '#8FA36A', '#6E9FB8', '#BEBFA6'];
-    var fyrri = '', fyrri2 = '';
-    function einn(utan){ var v = litir.filter(function(l){ return utan.indexOf(l) < 0; }); return v[Math.floor(Math.random() * v.length)]; }
-    document.querySelectorAll('.team-grid .person').forEach(function(p){
-      var a = einn([fyrri, fyrri2]), b = einn([a, fyrri, fyrri2]);
-      p.style.setProperty('--rak', a);
-      p.style.setProperty('--rak2', b);
-      fyrri = a; fyrri2 = b;
-    });
-  })();
-  // Teymið: dálkarnir renna á mismunandi hraða á meðan skrollað er framhjá
-  (function(){
-    var g = document.querySelector('.team-grid');
-    if (!g || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
-    var bidur = false;
-    function teikna(){
-      bidur = false;
-      var r = g.getBoundingClientRect(), h = innerHeight;
-      var p = ((h / 2) - (r.top + r.height / 2)) / ((h + r.height) / 2);   // -1..1
-      g.style.setProperty('--p', Math.max(-1, Math.min(1, p)).toFixed(3));
-    }
-    addEventListener('scroll', function(){ if (!bidur){ bidur = true; requestAnimationFrame(teikna); } }, {passive:true});
-    addEventListener('resize', teikna);
-    teikna();
-  })();
-</script>
-<!-- Spyrðu REYTAL: Dropi, spjallið (~/Developer/reytal-spjall) -->
-<script src="https://reytal-spjall-n8uzv.sevalla.app/widget.js" defer></script>
-<script type="module" src="/8bit/9/trigger.js"></script>
+<!-- ═══ SPYRÐU REYTAL: stikan birtist þegar skrunað er niður fyrir toppinn og opnar spjallið ═══ -->
+<button class="spurnarstika spurnarstika-fost" id="spurnarstika" type="button" tabindex="-1" data-spurt aria-haspopup="dialog">
+  <canvas class="spurnarstika-ljos" aria-hidden="true"></canvas>
+  <span class="spurnarstika-texti">Spyrðu REYTAL…</span>
+  <span class="spurnarstika-merki">Spjall</span>
+</button>
+
+<div class="spurt" id="spurt" role="dialog" aria-modal="true" aria-labelledby="spurt-titill" hidden>
+  <div class="spurt-bak" data-loka></div>
+  <div class="spurt-spjald">
+    <span class="spurt-merki">Spyrðu REYTAL</span>
+    <button class="spurt-loka" type="button" aria-label="Loka" data-loka><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="spurt-svaedi" id="spurt-svaedi">
+      <div class="spurt-kynning" id="spurt-kynning">
+        <div class="spurt-kynning-texti">
+          <h2 class="spurt-titill" id="spurt-titill"><span class="feitt">Hæ, hvernig getum</span><span class="lett">við aðstoðað?</span></h2>
+          <p class="spurt-lysing" data-ord-ris>Spurðu um þjónustuna, verkefnin, teymið eða vefinn þinn.</p>
+          <div class="spurt-tillogur" id="spurt-tillogur"></div>
+        </div>
+        <div class="spurt-figura" id="spurt-figura" aria-hidden="true">
+          <svg viewBox="0 0 200 200">
+            <defs>
+              <radialGradient id="sfl" cx="34%" cy="28%" r="78%"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#F3F0EA"/><stop offset="1" stop-color="#BDB6A6"/></radialGradient>
+              <radialGradient id="sfr" cx="78%" cy="82%" r="40%"><stop offset="0" stop-color="#BEBFA6" stop-opacity=".55"/><stop offset="1" stop-color="#BEBFA6" stop-opacity="0"/></radialGradient>
+              <filter id="sfb" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+              <filter id="sfs" filterUnits="userSpaceOnUse" x="0" y="130" width="200" height="110"><feGaussianBlur stdDeviation="7"/></filter>
+            </defs>
+            <ellipse class="sf-skuggi" cx="100" cy="186" rx="52" ry="8" fill="#031820" opacity=".6" filter="url(#sfs)"/>
+            <g class="sf-likami">
+              <path d="M100 38c22-2 41 8 52 24 13 6 22 22 18 40 6 20-4 40-22 48-12 16-34 22-52 16-20 6-42-2-52-18-16-8-22-28-14-44-4-20 8-38 26-46 10-14 26-20 44-20z" fill="url(#sfl)"/><path d="M100 38c22-2 41 8 52 24 13 6 22 22 18 40 6 20-4 40-22 48-12 16-34 22-52 16-20 6-42-2-52-18-16-8-22-28-14-44-4-20 8-38 26-46 10-14 26-20 44-20z" fill="url(#sfr)"/>
+              <ellipse cx="68" cy="66" rx="20" ry="11" transform="rotate(-32 68 66)" fill="#fff" opacity=".5" filter="url(#sfb)"/>
+              <ellipse cx="62" cy="62" rx="6" ry="3.500" transform="rotate(-32 62 62)" fill="#fff" opacity=".85"/>
+              <g class="sf-horf"><g class="sf-augu"><ellipse cx="84" cy="104" rx="8" ry="13" fill="#0B0C0D"/><ellipse cx="118" cy="104" rx="8" ry="13" fill="#0B0C0D"/><ellipse cx="86" cy="98" rx="2.400" ry="3.400" fill="#fff" opacity=".85"/><ellipse cx="120" cy="98" rx="2.400" ry="3.400" fill="#fff" opacity=".85"/></g></g>
+            </g>
+            <g class="sf-hae" fill="none" stroke="#E07A45" stroke-width="6" stroke-linecap="round"><path d="M150 40l10-14"/><path d="M162 50l14-8"/><path d="M140 32l2-16"/></g>
+          </svg>
+        </div>
+      </div>
+      <div class="spurt-log" id="spurt-log" aria-live="polite"></div>
+    </div>
+    <form class="spurt-stika" id="spurt-form">
+      <canvas class="spurt-stika-ljos" aria-hidden="true"></canvas>
+      <label class="sr" for="spurt-reitur">Skrifaðu spurningu</label>
+      <textarea id="spurt-reitur" rows="1" placeholder="Skrifaðu spurningu…" maxlength="1000"></textarea>
+      <button class="spurt-senda" type="submit" aria-label="Senda" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+    </form>
+    <p class="spurt-fyrirvari">Svörin geta verið röng. Ekki setja inn persónuupplýsingar.</p>
+  </div>
+</div>
+
+<script src="/hreyfing.js?v=1212x" defer></script>
+<script src="/hafa-samband.js?v=1212x" defer></script>
 </body>
 </html>

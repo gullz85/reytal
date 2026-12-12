@@ -1,0 +1,70 @@
+/* ═══ MERKI OG LITIR ═══ merkið í öllum sniðum, litirnir, letrið og notkunarreglur */
+.mk{padding-block:clamp(70px,9vw,150px) 0;}
+.mk:last-of-type{padding-bottom:clamp(70px,9vw,150px);}
+.mk .kafla-haus{margin-bottom:clamp(28px,3.6vw,56px);}
+.mk-inngangur{margin-top:clamp(20px,2.4vw,34px);max-width:58ch;font-size:clamp(17px,1.4vw,21px);line-height:1.55;font-weight:300;color:rgba(243,240,234,.86);}
+
+/* merkið: sex útgáfur, sýnishorn og niðurhal */
+.mk-grind{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(34px,4vw,64px) clamp(14px,1.6vw,24px);}
+.mk-syn{display:grid;place-items:center;aspect-ratio:4/3;border-radius:var(--hringur);overflow:hidden;
+  background:linear-gradient(160deg,#fbf9f5 0%,var(--krem) 50%,#e4dfd4 100%);}
+.mk-syn.dokkt{background:linear-gradient(150deg,#14607a 0%,var(--navy) 55%,#08394a 100%);box-shadow:inset 0 0 0 1px rgba(243,240,234,.14);}
+.mk-syn img{display:block;width:34%;height:auto;transition:transform .9s var(--ut);}
+.mk-syn.larett img{width:58%;}
+.mk-kort:hover .mk-syn img{transform:scale(1.06);}
+.mk-kort h3{margin-top:22px;font-size:clamp(20px,1.6vw,25px);font-weight:500;letter-spacing:-.015em;}
+.mk-kort p{margin-top:8px;font-size:16px;line-height:1.5;color:rgba(243,240,234,.78);max-width:36ch;}
+.mk-saekja{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;}
+.mk-saekja a{padding:9px 15px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(243,240,234,.32);text-decoration:none;
+  font-family:'DM Mono',monospace;font-size:11.5px;font-weight:500;letter-spacing:.09em;text-transform:uppercase;color:var(--krem);
+  transition:background var(--t3) var(--ut),color var(--t3) var(--ut),box-shadow var(--t3) var(--ut);}
+.mk-saekja a:hover{background:var(--krem);color:var(--navy);box-shadow:none;}
+.mk-allt{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;margin-top:clamp(44px,5vw,80px);}
+.mk-allt small{font-family:'DM Mono',monospace;font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:rgba(243,240,234,.7);}
+
+/* litir: fimm fletir, smellur afritar HEX */
+.mk-litir{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(10px,1.2vw,18px);}
+.mk-litur{display:block;width:100%;text-align:left;color:var(--krem);}
+.mk-flotur{position:relative;display:flex;flex-direction:column;justify-content:flex-end;aspect-ratio:3/4;padding:clamp(16px,1.6vw,24px);
+  border-radius:var(--hringur);background:var(--litur);color:var(--a-lit,var(--krem));box-shadow:inset 0 0 0 1px rgba(243,240,234,.16);
+  transition:transform var(--t4) var(--skot);}
+.mk-litur:hover .mk-flotur{transform:translateY(-8px);}
+.mk-flotur b{font-size:clamp(20px,1.7vw,27px);font-weight:500;letter-spacing:-.015em;}
+.mk-flotur .hex{margin-top:4px;font-family:'DM Mono',monospace;font-size:13px;letter-spacing:.06em;}
+.mk-flotur .afrit{position:absolute;left:clamp(16px,1.6vw,24px);top:clamp(16px,1.6vw,24px);padding:6px 12px;border-radius:999px;
+  background:var(--a-lit,var(--krem));color:var(--litur);font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.09em;text-transform:uppercase;
+  opacity:0;transform:translateY(6px) scale(.92);transition:opacity .3s var(--ut),transform .4s var(--skot);}
+.mk-litur.afritad .afrit{opacity:1;transform:none;}
+.mk-gildi{display:grid;gap:4px;margin-top:16px;font-family:'DM Mono',monospace;font-size:12px;letter-spacing:.05em;color:rgba(243,240,234,.78);}
+.mk-gildi em{margin-top:6px;font-family:'DM Sans',sans-serif;font-style:normal;font-size:15px;letter-spacing:0;line-height:1.4;color:rgba(243,240,234,.9);}
+
+/* letur */
+.mk-letur{display:grid;gap:clamp(10px,1.2vw,18px);}
+.mk-leturkort{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);align-items:center;gap:24px clamp(24px,4vw,70px);
+  padding:clamp(26px,3vw,48px);border-radius:var(--hringur);background:rgba(243,240,234,.06);box-shadow:inset 0 0 0 1px rgba(243,240,234,.1);}
+.mk-leturkort h3{font-size:clamp(22px,1.9vw,30px);font-weight:500;letter-spacing:-.02em;}
+.mk-leturkort p{margin-top:10px;font-size:16px;line-height:1.5;color:rgba(243,240,234,.8);max-width:40ch;}
+.mk-daemi{font-size:clamp(30px,4.2vw,68px);line-height:1.04;letter-spacing:-.03em;font-weight:300;text-wrap:balance;}
+.mk-daemi.mono{font-family:'DM Mono',monospace;font-size:clamp(17px,2vw,30px);letter-spacing:.1em;text-transform:uppercase;font-weight:400;}
+.mk-daemi.archivo{font-family:'Archivo',sans-serif;font-weight:900;font-size:clamp(46px,6.4vw,104px);letter-spacing:-.01em;}
+
+/* notkun */
+.mk-reglur{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(28px,3vw,48px) clamp(20px,2.4vw,40px);}
+.mk-regla b{display:block;font-size:clamp(20px,1.7vw,26px);font-weight:500;letter-spacing:-.015em;}
+.mk-regla p{margin-top:10px;font-size:16px;line-height:1.55;color:rgba(243,240,234,.8);}
+
+@media (max-width:1100px){
+  .mk-litir{grid-template-columns:repeat(3,minmax(0,1fr));}
+  .mk-reglur{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media (max-width:860px){
+  .mk-grind{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .mk-leturkort{grid-template-columns:1fr;}
+}
+@media (max-width:560px){
+  .mk-grind{grid-template-columns:1fr;}
+  .mk-litir{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .mk-flotur{aspect-ratio:1;}
+  .mk-reglur{grid-template-columns:1fr;}
+}
+@media (hover:none){.mk-litur:hover .mk-flotur{transform:none;}}

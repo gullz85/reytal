@@ -1,12 +1,9 @@
 <!DOCTYPE html>
 <html lang="is">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Merki og litir REYTAL</title>
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="description" content="Merki REYTAL í öllum sniðum, litir og letur til niðurhals.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://reytal.is/merki">
@@ -19,12 +16,15 @@
 <meta property="og:image:alt" content="REYTAL">
 <meta property="og:site_name" content="REYTAL">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#F3F0EA">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://reytal.is/merki">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#062C38">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@900&family=DM+Sans:opsz,wght@9..40,200..800&family=DM+Mono:wght@400;500&display=swap">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-KZYV12RDN2"></script>
 <script>
@@ -33,476 +33,327 @@
   gtag('js', new Date());
   gtag('config', 'G-KZYV12RDN2');
 </script>
-
-<link rel="stylesheet" href="style.css?v=13">
-<style>
-  /* PAGE-HERO: haus og inngangur deila fleti svo hringurinn gangi óslitið undir */
-  .top{position:relative;}
-  h1,h2{text-transform:uppercase;}
-  .page-hero{position:relative;padding:clamp(72px,11vh,128px) 0 clamp(56px,8vh,96px);}
-  
-
-  
-
-  h1{
-    font-family:'DM Sans',sans-serif;font-weight:700;
-    font-size:clamp(40px,6.5vw,104px);line-height:0.9;letter-spacing:-0.008em;
-    position:relative;z-index:1;
-    display:flex;flex-direction:column;align-items:flex-start;gap:0.05em;
-    margin-top:clamp(36px,6vw,88px);
-  }
-  h1 .accent{color:var(--navy);}
-  /* smá aukabil og hærri línuhæð í mobile - annars geta há/lág stafi eins og
-     Þ og Í í efri og neðri línu skarast og virkað eins og þeir skerist af */
-  @media (max-width:620px){
-    h1{line-height:0.98;gap:0.08em;}
-  }
-
-  .page-hero p.lede{
-    font-size:19px;line-height:1.6;color:#2a2a2a;max-width:560px;
-    margin-top:clamp(28px,4vh,40px);position:relative;z-index:1;
-  }
-
-  
-
-  .section-head{max-width:620px;margin-bottom:clamp(48px,7vh,72px);}
-  .section-head h2{
-    font-family:'DM Sans',sans-serif;font-weight:700;
-    font-size:clamp(26px,3vw,38px);line-height:1.1;letter-spacing:-0.01em;
-    margin-top:14px;
-  }
-
-  /* ── MERKI: niðurhalssíða fyrir merki, liti og letur. Ekki í valmynd. ── */
-  .brand{padding:clamp(56px,8vw,110px) 0;}
-  .brand + .brand{padding-top:0;}
-  .brand .section-head{margin-bottom:clamp(28px,4vw,48px);}
-  .brand .intro{max-width:60ch;font-size:17px;line-height:1.65;color:#2a2a2a;margin-top:14px;}
-
-  /* merkjaspjöld: forskoðun á ljósum og dökkum fleti, svo hnappar á hvert snið */
-  .logo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:clamp(18px,2.4vw,32px);}
-  .logo-card{border:1px solid rgba(11,12,13,.12);border-radius:20px;overflow:hidden;background:#fff;display:flex;flex-direction:column;}
-  .logo-card .preview{display:grid;place-items:center;aspect-ratio:16/10;padding:clamp(24px,5vw,56px);}
-  .logo-card .preview.ljost{background:var(--cream);}
-  .logo-card .preview.dokkt{background:var(--navy);}
-  .logo-card .preview svg{width:100%;max-height:100%;height:auto;}
-  .logo-card .preview.stafla svg{max-width:46%;}
-  .logo-card .preview.larett svg{max-width:78%;}
-  .logo-card .meta{padding:18px 22px 22px;display:flex;flex-direction:column;gap:12px;}
-  .logo-card .meta h3{font-size:17px;font-weight:600;letter-spacing:-.01em;}
-  .logo-card .meta p{font-size:14px;line-height:1.5;color:#555;}
-  .dl{display:flex;flex-wrap:wrap;gap:8px;}
-  .dl a{
-    font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;
-    border:1px solid rgba(11,12,13,.22);border-radius:999px;padding:8px 14px;color:var(--black);text-decoration:none;
-    transition:background .25s ease,border-color .25s ease,color .25s ease;
-  }
-  .dl a:hover{background:var(--black);border-color:var(--black);color:var(--cream);}
-
-  /* litaspjöld: smellur afritar hex-gildið */
-  .swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:clamp(14px,2vw,24px);}
-  /* Spjöldin eru hnappar: þau fá sömu hæð með flex og engan ramma, bara
-     mjúkan skugga, svo liturinn nái alveg út í brún á öllum jafnt. */
-  .swatch{display:flex;flex-direction:column;height:100%;border-radius:18px;overflow:hidden;border:0;
-    background:#fff;cursor:pointer;text-align:left;padding:0;font:inherit;color:inherit;
-    box-shadow:0 0 0 1px rgba(11,12,13,.08),0 12px 30px rgba(11,12,13,.06);}
-  .swatch .chip{flex:none;height:clamp(110px,14vw,160px);}
-  .swatch .vals{flex:1;}
-  .swatch .vals{padding:16px 18px 18px;display:grid;gap:4px;}
-  .swatch .vals b{font-size:16px;font-weight:600;}
-  .swatch .vals span{font-family:'DM Mono',monospace;font-size:12px;letter-spacing:.04em;color:#555;}
-  .swatch .vals .hex{color:var(--black);font-size:13px;}
-  .swatch:hover .hex{color:var(--navy);}
-  .swatch.afritad .hex::after{content:'  afritað';color:var(--slate);}
-
-  /* letur */
-  .fonts{display:grid;gap:clamp(18px,2.4vw,32px);}
-  .font-card{border-top:1px solid rgba(11,12,13,.14);padding-top:22px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px;align-items:start;}
-  @media (max-width:760px){ .font-card{grid-template-columns:1fr;} }
-  .font-card h3{font-size:17px;font-weight:600;}
-  .font-card .use{font-size:14px;line-height:1.55;color:#555;margin-top:6px;}
-  .font-card .sample{font-size:clamp(28px,4vw,52px);line-height:1.05;letter-spacing:-.02em;}
-  .font-card .sample.sans{font-family:'DM Sans',sans-serif;font-weight:700;text-transform:uppercase;}
-  .font-card .sample.mono{font-family:'DM Mono',monospace;font-size:clamp(18px,2.2vw,26px);letter-spacing:.06em;text-transform:uppercase;font-weight:500;}
-  .font-card .sample.archivo{font-family:'Archivo',sans-serif;font-weight:900;}
-  .font-card .dl{margin-top:14px;}
-
-  /* reglur */
-  .rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:clamp(16px,2vw,28px);}
-  .rule{border-top:1px solid rgba(11,12,13,.14);padding-top:16px;}
-  .rule b{display:block;font-size:16px;font-weight:600;margin-bottom:6px;}
-  .rule p{font-size:14.5px;line-height:1.6;color:#444;}
-
-  .zip-cta{margin-top:clamp(28px,4vw,44px);display:flex;flex-wrap:wrap;align-items:center;gap:16px;}
-  .zip-cta small{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--slate);}
-</style>
+<link rel="stylesheet" href="/stilar.css?v=1212x">
+<link rel="stylesheet" href="/merki.css?v=1212x">
 </head>
-<body class="tone-sage">
+<body>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="markStack" viewBox="0 0 23.19 18.89">
-    <g id="sT">
-      <path d="M14.83,18.89v-1.81h3.17s0-6.73,0-6.73h2.03v6.73s3.17,0,3.17,0v1.81h-8.36Z"/>
-      <path d="M9.37,10.35l.5,1.49h3.55l.49-1.49h2.07l-3.14,8.54h-2.41l-3.21-8.54h2.15ZM12.86,13.53h-2.41l.49,1.46c.15.43.39,1.15.72,2.16.42-1.3.66-2.02.71-2.16l.49-1.46Z"/>
-      <path d="M3.91,12.16H0v-1.81h5.94v8.54h-2.03v-6.73Z"/>
-    </g>
-    <g id="sR">
-      <path d="M7.03,7.62c0,.38.09.69.24.92h-2.09c-.13-.24-.2-.55-.2-.94l-.04-.96c-.02-.47-.12-.8-.32-.98-.2-.18-.51-.27-.94-.27h-1.66v3.14H0V0h4.04c1,0,1.77.22,2.3.67s.8,1.05.8,1.8c0,.98-.46,1.66-1.38,2.03.44.14.75.36.92.66.17.3.27.72.29,1.26l.06,1.2ZM2.03,3.87h1.79c.39,0,.7-.1.91-.29.22-.2.32-.48.32-.85,0-.74-.42-1.12-1.27-1.12h-1.75v2.25Z"/>
-      <path d="M14.25,1.81h-4.1v1.55h3.38v1.7h-3.38v1.67h4.09v1.81h-6.11V0h6.13v1.81Z"/>
-      <path d="M20.96,0h2.23l-3.17,5.22v3.32h-2.03v-3.32L14.8,0h2.29l1.97,3.36,1.91-3.36Z"/>
-      <path d="M16.65,7.31c.15.14.22.31.22.52s-.07.37-.22.51c-.15.14-.33.21-.53.21s-.39-.07-.54-.21c-.15-.14-.22-.31-.22-.51s.07-.38.22-.52c.15-.14.33-.21.54-.21s.39.07.53.21ZM16.53,8.23c.11-.11.16-.24.16-.4s-.05-.3-.16-.41c-.11-.11-.25-.16-.41-.16s-.3.05-.41.16c-.11.11-.17.24-.17.41s.06.3.17.4c.11.11.25.16.41.16s.3-.05.41-.16ZM16.44,8.1s.01.07.03.09h-.21s-.02-.06-.02-.09v-.08s-.01-.06-.03-.07c-.01-.01-.04-.02-.07-.02h-.12v.26h-.2v-.74h.35c.09,0,.15.02.2.06s.07.09.07.16c0,.08-.03.13-.1.17.06.03.09.08.09.16v.1ZM16.02,7.78h.13c.06,0,.09-.03.09-.08s-.03-.08-.09-.08h-.13v.16Z"/>
-    </g>
-  </symbol>
-  <symbol id="markWide" viewBox="0 0 46.38 8.54">
-    <g>
-      <path d="M7.03,7.62c0,.38.09.69.24.92h-2.09c-.13-.24-.2-.55-.2-.94l-.04-.96c-.02-.47-.12-.8-.32-.98-.2-.18-.51-.27-.94-.27h-1.66v3.14H0V0h4.04c1,0,1.77.22,2.3.67s.8,1.05.8,1.8c0,.98-.46,1.66-1.38,2.03.44.14.75.36.92.66.17.3.27.72.29,1.26l.06,1.2ZM2.03,3.87h1.79c.39,0,.7-.1.91-.29.22-.2.32-.48.32-.85,0-.74-.42-1.12-1.27-1.12h-1.75v2.25Z"/>
-      <path d="M14.25,1.81h-4.1v1.55h3.38v1.7h-3.38v1.67h4.09v1.81h-6.11V0h6.13v1.81Z"/>
-      <path d="M20.96,0h2.23l-3.17,5.22v3.32h-2.03v-3.32L14.8,0h2.29l1.97,3.36,1.91-3.36Z"/>
-      <path d="M16.65,7.31c.15.14.22.31.22.52s-.07.37-.22.51c-.15.14-.33.21-.53.21s-.39-.07-.54-.21c-.15-.14-.22-.31-.22-.51s.07-.38.22-.52c.15-.14.33-.21.54-.21s.39.07.53.21ZM16.53,8.23c.11-.11.16-.24.16-.4s-.05-.3-.16-.41c-.11-.11-.25-.16-.41-.16s-.3.05-.41.16c-.11.11-.17.24-.17.41s.06.3.17.4c.11.11.25.16.41.16s.3-.05.41-.16ZM16.44,8.1s.01.07.03.09h-.21s-.02-.06-.02-.09v-.08s-.01-.06-.03-.07c-.01-.01-.04-.02-.07-.02h-.12v.26h-.2v-.74h.35c.09,0,.15.02.2.06s.07.09.07.16c0,.08-.03.13-.1.17.06.03.09.08.09.16v.1ZM16.02,7.78h.13c.06,0,.09-.03.09-.08s-.03-.08-.09-.08h-.13v.16Z"/>
-    </g>
-    <g transform="translate(23.19,-10.35)">
-      <path d="M14.83,18.89v-1.81h3.17s0-6.73,0-6.73h2.03v6.73s3.17,0,3.17,0v1.81h-8.36Z"/>
-      <path d="M9.37,10.35l.5,1.49h3.55l.49-1.49h2.07l-3.14,8.54h-2.41l-3.21-8.54h2.15ZM12.86,13.53h-2.41l.49,1.46c.15.43.39,1.15.72,2.16.42-1.3.66-2.02.71-2.16l.49-1.46Z"/>
-      <path d="M3.91,12.16H0v-1.81h5.94v8.54h-2.03v-6.73Z"/>
-    </g>
-  </symbol>
-</svg>
-
-<!-- SPLASH: síðuskipta-skjár -->
-<div class="splash" id="splashB" aria-hidden="true">
-  <svg class="splash-mark" viewBox="0 0 23.19 18.89"><use href="#markStack"/></svg>
-  <div class="splash-bar"><span></span></div>
+<!-- Bakgrunnur: hægfara litaský og korn, fast á bak við allt -->
+<div class="bakgrunnur" aria-hidden="true">
+  <i class="sky sky1"></i><i class="sky sky2"></i><i class="sky sky3"></i>
+  <i class="ljosblettur"></i>
+  <svg class="sidu-form" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g class="sf" style="--i:0;--hr:.35"><path class="sf-blettur" d="M-120 -80H820C760 110 580 210 400 300 220 390 70 500-120 560Z"/></g>
+    <g class="sf" style="--i:1;--hr:.7"><path class="sf-bordi" pathLength="1" d="M-160 1040C160 700 380 330 720 210S1290 250 1600-120"/></g>
+    <g class="sf" style="--i:2;--hr:1.1"><circle class="sf-hringur" cx="1170" cy="-10" r="170"/></g>
+  </svg>
+  <svg class="korn"><filter id="kornsia"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0"/></filter><rect width="100%" height="100%" filter="url(#kornsia)"/></svg>
 </div>
 
-
-<!-- FARSÍMAVALMYND -->
-<div class="mobile-menu" id="mobileMenu">
-  <button class="menu-close" id="menuClose" aria-label="Loka valmynd">Loka</button>
-  <a href="/">Heim</a>
-  <a href="/thjonusta">Þjónusta</a>
-  <a href="/verkefni">Verkefni</a>
-  <a href="/vefuttekt">Vefúttekt</a>
-  <a href="/um-okkur">Um okkur</a>
-</div>
-<div class="site">
-<div class="top">
-  <div class="orb"><div class="blob"></div></div>
-<header>
-  <nav class="wrap">
-    <a href="/" class="logo-mark" aria-label="REYTAL">
-      <svg viewBox="0 0 23.19 18.89">
-        <path d="M14.83,18.89v-1.81h3.17s0-6.73,0-6.73h2.03v6.73s3.17,0,3.17,0v1.81h-8.36Z"/>
-        <path d="M9.37,10.35l.5,1.49h3.55l.49-1.49h2.07l-3.14,8.54h-2.41l-3.21-8.54h2.15ZM12.86,13.53h-2.41l.49,1.46c.15.43.39,1.15.72,2.16.42-1.3.66-2.02.71-2.16l.49-1.46Z"/>
-        <path d="M3.91,12.16H0v-1.81h5.94v8.54h-2.03v-6.73Z"/>
-        <path d="M7.03,7.62c0,.38.09.69.24.92h-2.09c-.13-.24-.2-.55-.2-.94l-.04-.96c-.02-.47-.12-.8-.32-.98-.2-.18-.51-.27-.94-.27h-1.66v3.14H0V0h4.04c1,0,1.77.22,2.3.67s.8,1.05.8,1.8c0,.98-.46,1.66-1.38,2.03.44.14.75.36.92.66.17.3.27.72.29,1.26l.06,1.2ZM2.03,3.87h1.79c.39,0,.7-.1.91-.29.22-.2.32-.48.32-.85,0-.74-.42-1.12-1.27-1.12h-1.75v2.25Z"/>
-        <path d="M14.25,1.81h-4.1v1.55h3.38v1.7h-3.38v1.67h4.09v1.81h-6.11V0h6.13v1.81Z"/>
-        <path d="M20.96,0h2.23l-3.17,5.22v3.32h-2.03v-3.32L14.8,0h2.29l1.97,3.36,1.91-3.36Z"/>
-        <path d="M16.65,7.31c.15.14.22.31.22.52s-.07.37-.22.51c-.15.14-.33.21-.53.21s-.39-.07-.54-.21c-.15-.14-.22-.31-.22-.51s.07-.38.22-.52c.15-.14.33-.21.54-.21s.39.07.53.21ZM16.53,8.23c.11-.11.16-.24.16-.4s-.05-.3-.16-.41c-.11-.11-.25-.16-.41-.16s-.3.05-.41.16c-.11.11-.17.24-.17.41s.06.3.17.4c.11.11.25.16.41.16s.3-.05.41-.16ZM16.44,8.1s.01.07.03.09h-.21s-.02-.06-.02-.09v-.08s-.01-.06-.03-.07c-.01-.01-.04-.02-.07-.02h-.12v.26h-.2v-.74h.35c.09,0,.15.02.2.06s.07.09.07.16c0,.08-.03.13-.1.17.06.03.09.08.09.16v.1ZM16.02,7.78h.13c.06,0,.09-.03.09-.08s-.03-.08-.09-.08h-.13v.16Z"/>
-      </svg>
-    </a>
-    <ul>
-      <li><a href="/">Heim</a></li>
-      <li><a href="/thjonusta">Þjónusta</a></li>
-      <li><a href="/verkefni">Verkefni</a></li>
-      <li><a href="/vefuttekt">Vefúttekt</a></li>
-      <li><a href="/um-okkur">Um okkur</a></li>
-    </ul>
-    <button class="menu-btn" id="menuBtn" aria-label="Opna valmynd">Valmynd</button>
+<!-- ═══ HAUS ═══ -->
+<header class="haus" id="haus">
+  <a href="/" class="haus-merki" aria-label="REYTAL, forsíða">
+    <svg viewBox="-.5 -.5 24.2 19.9" class="merki-lina" aria-hidden="true">
+      <path pathLength="1" style="--i:0" d="M7.03,7.62c0,.38.09.69.24.92h-2.09c-.13-.24-.2-.55-.2-.94l-.04-.96c-.02-.47-.12-.8-.32-.98-.2-.18-.51-.27-.94-.27h-1.66v3.14H0V0h4.04c1,0,1.77.22,2.3.67s.8,1.05.8,1.8c0,.98-.46,1.66-1.38,2.03.44.14.75.36.92.66.17.3.27.72.29,1.26l.06,1.2ZM2.03,3.87h1.79c.39,0,.7-.1.91-.29.22-.2.32-.48.32-.85,0-.74-.42-1.12-1.27-1.12h-1.75v2.25Z"/>
+      <path pathLength="1" style="--i:1" d="M14.25,1.81h-4.1v1.55h3.38v1.7h-3.38v1.67h4.09v1.81h-6.11V0h6.13v1.81Z"/>
+      <path pathLength="1" style="--i:2" d="M20.96,0h2.23l-3.17,5.22v3.32h-2.03v-3.32L14.8,0h2.29l1.97,3.36,1.91-3.36Z"/>
+      <path pathLength="1" style="--i:3" d="M3.91,12.16H0v-1.81h5.94v8.54h-2.03v-6.73Z"/>
+      <path pathLength="1" style="--i:4" d="M9.37,10.35l.5,1.49h3.55l.49-1.49h2.07l-3.14,8.54h-2.41l-3.21-8.54h2.15ZM12.86,13.53h-2.41l.49,1.46c.15.43.39,1.15.72,2.16.42-1.3.66-2.02.71-2.16l.49-1.46Z"/>
+      <path pathLength="1" style="--i:5" d="M14.83,18.89v-1.81h3.17s0-6.73,0-6.73h2.03v6.73s3.17,0,3.17,0v1.81h-8.36Z"/>
+    </svg>
+  </a>
+  <nav class="haus-valmynd" aria-label="Aðalvalmynd">
+    <a href="/thjonusta">Þjónusta</a>
+    <a href="/verkefni">Verkefni</a>
+    <a href="/vefuttekt">Vefúttekt</a>
+    <a href="/um-okkur">Um okkur</a>
   </nav>
+  <a class="pilla pilla-ljos haus-samband" href="mailto:hallo@reytal.is"><span>Hafa samband</span></a>
+  <button class="valmyndarhnappur" id="valmyndarhnappur" aria-expanded="false" aria-controls="valmynd" aria-label="Opna valmynd">
+    <i></i><i></i><i></i>
+  </button>
 </header>
 
-<section class="page-hero">
-  <div class="wrap">
-    <h1><span>Merki</span><span class="accent">og litir</span></h1>
-    <p class="lede">Merki REYTAL í öllum sniðum, litirnir og letrið. Sæktu það sem þú þarft og notaðu eins og það kemur.</p>
-    <div class="meta-row">
-      <div class="tag">SVG</div>
-      <div class="tag">PDF</div>
-      <div class="tag">PNG</div>
+<div class="valmynd" id="valmynd" hidden>
+  <div class="valmynd-spjald">
+    <a href="/" style="--n:0">Heim</a>
+    <a href="/thjonusta" style="--n:1">Þjónusta</a>
+    <a href="/thjonusta/vefthroun/" class="smaa" style="--n:2">Vefþróun <b>→</b></a>
+    <a href="/thjonusta/honnun/" class="smaa" style="--n:3">Hönnun og vörumerki <b>→</b></a>
+    <a href="/thjonusta/seo/" class="smaa" style="--n:4">Leitarvélabestun <b>→</b></a>
+    <a href="/thjonusta/hysing/" class="smaa" style="--n:5">Hýsing og rekstur <b>→</b></a>
+    <a href="/thjonusta/gervigreind/" class="smaa" style="--n:6">Gervigreind og sjálfvirkni <b>→</b></a>
+    <a href="/verkefni" style="--n:7">Verkefni</a>
+    <a href="/vefuttekt" style="--n:8">Vefúttekt</a>
+    <a href="/um-okkur" style="--n:9">Um okkur</a>
+    <a href="mailto:hallo@reytal.is" style="--n:10">Hafa samband</a>
+  </div>
+</div>
+
+<main>
+
+<!-- ═══ HETJAN: MERKI / OG LITIR ═══ -->
+<section class="sidu-hetja" id="hetja-sida">
+  <div class="hetja-innra">
+    <div class="sidu-hetja-grind">
+      <h1 class="risi">
+        <span class="lina" style="--n:0"><span class="ytri"><span class="inn">Merki</span></span></span>
+        <span class="lina" style="--n:1"><span class="ytri"><span class="inn"><span class="flipp" id="flipp">og litir</span></span></span></span>
+      </h1>
+      <p class="sidu-inngangur sidu-inngangur-breidur kemur" style="--d:1.1s">Merki REYTAL í öllum sniðum, litirnir og letrið. Sæktu það sem þú þarft og notaðu eins og það kemur.</p>
+      <div class="stadir kemur" style="--d:1.25s"><span><i></i>SVG</span><span><i></i>PDF</span><span><i></i>PNG</span></div>
     </div>
+    <a class="skrunor kemur" href="#merkid" style="--d:1.4s" aria-label="Skruna niður">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="skrunor-lina" d="M12 5v13"/><path class="skrunor-oddur" d="M7 13l5 5 5-5"/></svg>
+    </a>
   </div>
 </section>
-</div><!-- /.top -->
 
-<section class="brand">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="eyebrow">Merkið</div>
-      <h2>Tvær útgáfur, þrír litir</h2>
-      <p class="intro">Staflaða merkið er aðalútgáfan: REY stendur upprétt og TAL snýr við. Lárétta útgáfan er fyrir pláss sem er breitt og lágt. SVG og PDF eru vigrar og skalast endalaust, PNG eru með gagnsæjum bakgrunni.</p>
+<!-- ═══ MERKIÐ ═══ -->
+<section class="mk" id="merkid">
+  <div class="umgjord">
+    <header class="kafla-haus">
+      <h2 class="kafla-titill klippt"><span class="lina"><span class="inn lett">Tvær útgáfur,</span></span><span class="lina"><span class="inn feitt">þrír litir</span></span></h2>
+      <p class="mk-inngangur synd">Staflaða merkið er aðalútgáfan: REY stendur upprétt og TAL snýr við. Lárétta útgáfan er fyrir pláss sem er breitt og lágt. SVG og PDF eru vigrar og skalast endalaust, PNG eru með gagnsæjum bakgrunni.</p>
+    </header>
+    <div class="mk-grind">
+      <article class="mk-kort synd" style="--n:0">
+        <div class="mk-syn stafla ljost"><img src="/merki-skrar/reytal-stafla-svart.svg" alt="" loading="lazy"></div>
+        <h3>Staflað merki, svart</h3>
+        <p>Aðalútgáfan. Notist á ljósum fleti, rjóma eða hvítu.</p>
+        <div class="mk-saekja">
+          <a href="/merki-skrar/reytal-stafla-svart.svg" download>SVG</a>
+          <a href="/merki-skrar/reytal-stafla-svart.pdf" download>PDF</a>
+          <a href="/merki-skrar/reytal-stafla-svart-2400px.png" download>PNG 2400</a>
+          <a href="/merki-skrar/reytal-stafla-svart-800px.png" download>PNG 800</a>
+        </div>
+      </article>
+      <article class="mk-kort synd" style="--n:1">
+        <div class="mk-syn stafla dokkt"><img src="/merki-skrar/reytal-stafla-hvitt.svg" alt="" loading="lazy"></div>
+        <h3>Staflað merki, hvítt</h3>
+        <p>Á dökkum fleti, navy eða svörtum, og ofan á myndum.</p>
+        <div class="mk-saekja">
+          <a href="/merki-skrar/reytal-stafla-hvitt.svg" download>SVG</a>
+          <a href="/merki-skrar/reytal-stafla-hvitt.pdf" download>PDF</a>
+          <a href="/merki-skrar/reytal-stafla-hvitt-2400px.png" download>PNG 2400</a>
+          <a href="/merki-skrar/reytal-stafla-hvitt-800px.png" download>PNG 800</a>
+        </div>
+      </article>
+      <article class="mk-kort synd" style="--n:2">
+        <div class="mk-syn stafla ljost"><img src="/merki-skrar/reytal-stafla-navy.svg" alt="" loading="lazy"></div>
+        <h3>Staflað merki, navy</h3>
+        <p>Þegar liturinn má bera meira, til dæmis í prenti.</p>
+        <div class="mk-saekja">
+          <a href="/merki-skrar/reytal-stafla-navy.svg" download>SVG</a>
+          <a href="/merki-skrar/reytal-stafla-navy.pdf" download>PDF</a>
+          <a href="/merki-skrar/reytal-stafla-navy-2400px.png" download>PNG 2400</a>
+          <a href="/merki-skrar/reytal-stafla-navy-800px.png" download>PNG 800</a>
+        </div>
+      </article>
+      <article class="mk-kort synd" style="--n:0">
+        <div class="mk-syn larett ljost"><img src="/merki-skrar/reytal-larett-svart.svg" alt="" loading="lazy"></div>
+        <h3>Lárétt merki, svart</h3>
+        <p>Þegar plássið er breitt og lágt: hausar, undirskriftir, borðar.</p>
+        <div class="mk-saekja">
+          <a href="/merki-skrar/reytal-larett-svart.svg" download>SVG</a>
+          <a href="/merki-skrar/reytal-larett-svart.pdf" download>PDF</a>
+          <a href="/merki-skrar/reytal-larett-svart-2400px.png" download>PNG 2400</a>
+          <a href="/merki-skrar/reytal-larett-svart-800px.png" download>PNG 800</a>
+        </div>
+      </article>
+      <article class="mk-kort synd" style="--n:1">
+        <div class="mk-syn larett dokkt"><img src="/merki-skrar/reytal-larett-hvitt.svg" alt="" loading="lazy"></div>
+        <h3>Lárétt merki, hvítt</h3>
+        <p>Sama, á dökkum fleti.</p>
+        <div class="mk-saekja">
+          <a href="/merki-skrar/reytal-larett-hvitt.svg" download>SVG</a>
+          <a href="/merki-skrar/reytal-larett-hvitt.pdf" download>PDF</a>
+          <a href="/merki-skrar/reytal-larett-hvitt-2400px.png" download>PNG 2400</a>
+          <a href="/merki-skrar/reytal-larett-hvitt-800px.png" download>PNG 800</a>
+        </div>
+      </article>
+      <article class="mk-kort synd" style="--n:2">
+        <div class="mk-syn larett ljost"><img src="/merki-skrar/reytal-larett-navy.svg" alt="" loading="lazy"></div>
+        <h3>Lárétt merki, navy</h3>
+        <p>Lárétta útgáfan í navy.</p>
+        <div class="mk-saekja">
+          <a href="/merki-skrar/reytal-larett-navy.svg" download>SVG</a>
+          <a href="/merki-skrar/reytal-larett-navy.pdf" download>PDF</a>
+          <a href="/merki-skrar/reytal-larett-navy-2400px.png" download>PNG 2400</a>
+          <a href="/merki-skrar/reytal-larett-navy-800px.png" download>PNG 800</a>
+        </div>
+      </article>
     </div>
-    <div class="logo-grid">
-      <div class="logo-card">
-        <div class="preview ljost stafla"><svg viewBox="0 0 23.19 18.89" fill="#0B0C0D" aria-hidden="true">  <title>REYTAL</title>
-
-    <g>
-      <path d="M14.83,18.89v-1.81h3.17s0-6.73,0-6.73h2.03v6.73s3.17,0,3.17,0v1.81h-8.36Z"/>
-      <path d="M9.37,10.35l.5,1.49h3.55l.49-1.49h2.07l-3.14,8.54h-2.41l-3.21-8.54h2.15ZM12.86,13.53h-2.41l.49,1.46c.15.43.39,1.15.72,2.16.42-1.3.66-2.02.71-2.16l.49-1.46Z"/>
-      <path d="M3.91,12.16H0v-1.81h5.94v8.54h-2.03v-6.73Z"/>
-    </g>
-    <g>
-      <path d="M7.03,7.62c0,.38.09.69.24.92h-2.09c-.13-.24-.2-.55-.2-.94l-.04-.96c-.02-.47-.12-.8-.32-.98-.2-.18-.51-.27-.94-.27h-1.66v3.14H0V0h4.04c1,0,1.77.22,2.3.67s.8,1.05.8,1.8c0,.98-.46,1.66-1.38,2.03.44.14.75.36.92.66.17.3.27.72.29,1.26l.06,1.2ZM2.03,3.87h1.79c.39,0,.7-.1.91-.29.22-.2.32-.48.32-.85,0-.74-.42-1.12-1.27-1.12h-1.75v2.25Z"/>
-      <path d="M14.25,1.81h-4.1v1.55h3.38v1.7h-3.38v1.67h4.09v1.81h-6.11V0h6.13v1.81Z"/>
-      <path d="M20.96,0h2.23l-3.17,5.22v3.32h-2.03v-3.32L14.8,0h2.29l1.97,3.36,1.91-3.36Z"/>
-      <path d="M16.65,7.31c.15.14.22.31.22.52s-.07.37-.22.51c-.15.14-.33.21-.53.21s-.39-.07-.54-.21c-.15-.14-.22-.31-.22-.51s.07-.38.22-.52c.15-.14.33-.21.54-.21s.39.07.53.21ZM16.53,8.23c.11-.11.16-.24.16-.4s-.05-.3-.16-.41c-.11-.11-.25-.16-.41-.16s-.3.05-.41.16c-.11.11-.17.24-.17.41s.06.3.17.4c.11.11.25.16.41.16s.3-.05.41-.16ZM16.44,8.1s.01.07.03.09h-.21s-.02-.06-.02-.09v-.08s-.01-.06-.03-.07c-.01-.01-.04-.02-.07-.02h-.12v.26h-.2v-.74h.35c.09,0,.15.02.2.06s.07.09.07.16c0,.08-.03.13-.1.17.06.03.09.08.09.16v.1ZM16.02,7.78h.13c.06,0,.09-.03.09-.08s-.03-.08-.09-.08h-.13v.16Z"/>
-    </g>
-  </svg></div>
-        <div class="meta">
-          <h3>Staflað merki, svart</h3>
-          <p>Aðalútgáfan. Notist á ljósum fleti, rjóma eða hvítu.</p>
-          <div class="dl">
-            <a href="merki-skrar/reytal-stafla-svart.svg" download>SVG</a>
-            <a href="merki-skrar/reytal-stafla-svart.pdf" download>PDF</a>
-            <a href="merki-skrar/reytal-stafla-svart-2400px.png" download>PNG 2400</a>
-            <a href="merki-skrar/reytal-stafla-svart-800px.png" download>PNG 800</a>
-          </div>
-        </div>
-      </div>
-      <div class="logo-card">
-        <div class="preview dokkt stafla"><svg viewBox="0 0 23.19 18.89" fill="#FFFFFF" aria-hidden="true">  <title>REYTAL</title>
-
-    <g>
-      <path d="M14.83,18.89v-1.81h3.17s0-6.73,0-6.73h2.03v6.73s3.17,0,3.17,0v1.81h-8.36Z"/>
-      <path d="M9.37,10.35l.5,1.49h3.55l.49-1.49h2.07l-3.14,8.54h-2.41l-3.21-8.54h2.15ZM12.86,13.53h-2.41l.49,1.46c.15.43.39,1.15.72,2.16.42-1.3.66-2.02.71-2.16l.49-1.46Z"/>
-      <path d="M3.91,12.16H0v-1.81h5.94v8.54h-2.03v-6.73Z"/>
-    </g>
-    <g>
-      <path d="M7.03,7.62c0,.38.09.69.24.92h-2.09c-.13-.24-.2-.55-.2-.94l-.04-.96c-.02-.47-.12-.8-.32-.98-.2-.18-.51-.27-.94-.27h-1.66v3.14H0V0h4.04c1,0,1.77.22,2.3.67s.8,1.05.8,1.8c0,.98-.46,1.66-1.38,2.03.44.14.75.36.92.66.17.3.27.72.29,1.26l.06,1.2ZM2.03,3.87h1.79c.39,0,.7-.1.91-.29.22-.2.32-.48.32-.85,0-.74-.42-1.12-1.27-1.12h-1.75v2.25Z"/>
-      <path d="M14.25,1.81h-4.1v1.55h3.38v1.7h-3.38v1.67h4.09v1.81h-6.11V0h6.13v1.81Z"/>
-      <path d="M20.96,0h2.23l-3.17,5.22v3.32h-2.03v-3.32L14.8,0h2.29l1.97,3.36,1.91-3.36Z"/>
-      <path d="M16.65,7.31c.15.14.22.31.22.52s-.07.37-.22.51c-.15.14-.33.21-.53.21s-.39-.07-.54-.21c-.15-.14-.22-.31-.22-.51s.07-.38.22-.52c.15-.14.33-.21.54-.21s.39.07.53.21ZM16.53,8.23c.11-.11.16-.24.16-.4s-.05-.3-.16-.41c-.11-.11-.25-.16-.41-.16s-.3.05-.41.16c-.11.11-.17.24-.17.41s.06.3.17.4c.11.11.25.16.41.16s.3-.05.41-.16ZM16.44,8.1s.01.07.03.09h-.21s-.02-.06-.02-.09v-.08s-.01-.06-.03-.07c-.01-.01-.04-.02-.07-.02h-.12v.26h-.2v-.74h.35c.09,0,.15.02.2.06s.07.09.07.16c0,.08-.03.13-.1.17.06.03.09.08.09.16v.1ZM16.02,7.78h.13c.06,0,.09-.03.09-.08s-.03-.08-.09-.08h-.13v.16Z"/>
-    </g>
-  </svg></div>
-        <div class="meta">
-          <h3>Staflað merki, hvítt</h3>
-          <p>Á dökkum fleti, navy eða svörtum, og ofan á myndum.</p>
-          <div class="dl">
-            <a href="merki-skrar/reytal-stafla-hvitt.svg" download>SVG</a>
-            <a href="merki-skrar/reytal-stafla-hvitt.pdf" download>PDF</a>
-            <a href="merki-skrar/reytal-stafla-hvitt-2400px.png" download>PNG 2400</a>
-            <a href="merki-skrar/reytal-stafla-hvitt-800px.png" download>PNG 800</a>
-          </div>
-        </div>
-      </div>
-      <div class="logo-card">
-        <div class="preview ljost stafla"><svg viewBox="0 0 23.19 18.89" fill="#0D4659" aria-hidden="true">  <title>REYTAL</title>
-
-    <g>
-      <path d="M14.83,18.89v-1.81h3.17s0-6.73,0-6.73h2.03v6.73s3.17,0,3.17,0v1.81h-8.36Z"/>
-      <path d="M9.37,10.35l.5,1.49h3.55l.49-1.49h2.07l-3.14,8.54h-2.41l-3.21-8.54h2.15ZM12.86,13.53h-2.41l.49,1.46c.15.43.39,1.15.72,2.16.42-1.3.66-2.02.71-2.16l.49-1.46Z"/>
-      <path d="M3.91,12.16H0v-1.81h5.94v8.54h-2.03v-6.73Z"/>
-    </g>
-    <g>
-      <path d="M7.03,7.62c0,.38.09.69.24.92h-2.09c-.13-.24-.2-.55-.2-.94l-.04-.96c-.02-.47-.12-.8-.32-.98-.2-.18-.51-.27-.94-.27h-1.66v3.14H0V0h4.04c1,0,1.77.22,2.3.67s.8,1.05.8,1.8c0,.98-.46,1.66-1.38,2.03.44.14.75.36.92.66.17.3.27.72.29,1.26l.06,1.2ZM2.03,3.87h1.79c.39,0,.7-.1.91-.29.22-.2.32-.48.32-.85,0-.74-.42-1.12-1.27-1.12h-1.75v2.25Z"/>
-      <path d="M14.25,1.81h-4.1v1.55h3.38v1.7h-3.38v1.67h4.09v1.81h-6.11V0h6.13v1.81Z"/>
-      <path d="M20.96,0h2.23l-3.17,5.22v3.32h-2.03v-3.32L14.8,0h2.29l1.97,3.36,1.91-3.36Z"/>
-      <path d="M16.65,7.31c.15.14.22.31.22.52s-.07.37-.22.51c-.15.14-.33.21-.53.21s-.39-.07-.54-.21c-.15-.14-.22-.31-.22-.51s.07-.38.22-.52c.15-.14.33-.21.54-.21s.39.07.53.21ZM16.53,8.23c.11-.11.16-.24.16-.4s-.05-.3-.16-.41c-.11-.11-.25-.16-.41-.16s-.3.05-.41.16c-.11.11-.17.24-.17.41s.06.3.17.4c.11.11.25.16.41.16s.3-.05.41-.16ZM16.44,8.1s.01.07.03.09h-.21s-.02-.06-.02-.09v-.08s-.01-.06-.03-.07c-.01-.01-.04-.02-.07-.02h-.12v.26h-.2v-.74h.35c.09,0,.15.02.2.06s.07.09.07.16c0,.08-.03.13-.1.17.06.03.09.08.09.16v.1ZM16.02,7.78h.13c.06,0,.09-.03.09-.08s-.03-.08-.09-.08h-.13v.16Z"/>
-    </g>
-  </svg></div>
-        <div class="meta">
-          <h3>Staflað merki, navy</h3>
-          <p>Þegar liturinn má bera meira, til dæmis í prenti.</p>
-          <div class="dl">
-            <a href="merki-skrar/reytal-stafla-navy.svg" download>SVG</a>
-            <a href="merki-skrar/reytal-stafla-navy.pdf" download>PDF</a>
-            <a href="merki-skrar/reytal-stafla-navy-2400px.png" download>PNG 2400</a>
-            <a href="merki-skrar/reytal-stafla-navy-800px.png" download>PNG 800</a>
-          </div>
-        </div>
-      </div>
-      <div class="logo-card">
-        <div class="preview ljost larett"><svg viewBox="0 0 46.38 8.54" fill="#0B0C0D" aria-hidden="true">  <title>REYTAL</title>
-
-    <g>
-      <path d="M7.03,7.62c0,.38.09.69.24.92h-2.09c-.13-.24-.2-.55-.2-.94l-.04-.96c-.02-.47-.12-.8-.32-.98-.2-.18-.51-.27-.94-.27h-1.66v3.14H0V0h4.04c1,0,1.77.22,2.3.67s.8,1.05.8,1.8c0,.98-.46,1.66-1.38,2.03.44.14.75.36.92.66.17.3.27.72.29,1.26l.06,1.2ZM2.03,3.87h1.79c.39,0,.7-.1.91-.29.22-.2.32-.48.32-.85,0-.74-.42-1.12-1.27-1.12h-1.75v2.25Z"/>
-      <path d="M14.25,1.81h-4.1v1.55h3.38v1.7h-3.38v1.67h4.09v1.81h-6.11V0h6.13v1.81Z"/>
-      <path d="M20.96,0h2.23l-3.17,5.22v3.32h-2.03v-3.32L14.8,0h2.29l1.97,3.36,1.91-3.36Z"/>
-      <path d="M16.65,7.31c.15.14.22.31.22.52s-.07.37-.22.51c-.15.14-.33.21-.53.21s-.39-.07-.54-.21c-.15-.14-.22-.31-.22-.51s.07-.38.22-.52c.15-.14.33-.21.54-.21s.39.07.53.21ZM16.53,8.23c.11-.11.16-.24.16-.4s-.05-.3-.16-.41c-.11-.11-.25-.16-.41-.16s-.3.05-.41.16c-.11.11-.17.24-.17.41s.06.3.17.4c.11.11.25.16.41.16s.3-.05.41-.16ZM16.44,8.1s.01.07.03.09h-.21s-.02-.06-.02-.09v-.08s-.01-.06-.03-.07c-.01-.01-.04-.02-.07-.02h-.12v.26h-.2v-.74h.35c.09,0,.15.02.2.06s.07.09.07.16c0,.08-.03.13-.1.17.06.03.09.08.09.16v.1ZM16.02,7.78h.13c.06,0,.09-.03.09-.08s-.03-.08-.09-.08h-.13v.16Z"/>
-    </g>
-    <g transform="translate(23.19,-10.35)">
-      <path d="M14.83,18.89v-1.81h3.17s0-6.73,0-6.73h2.03v6.73s3.17,0,3.17,0v1.81h-8.36Z"/>
-      <path d="M9.37,10.35l.5,1.49h3.55l.49-1.49h2.07l-3.14,8.54h-2.41l-3.21-8.54h2.15ZM12.86,13.53h-2.41l.49,1.46c.15.43.39,1.15.72,2.16.42-1.3.66-2.02.71-2.16l.49-1.46Z"/>
-      <path d="M3.91,12.16H0v-1.81h5.94v8.54h-2.03v-6.73Z"/>
-    </g>
-  </svg></div>
-        <div class="meta">
-          <h3>Lárétt merki, svart</h3>
-          <p>Þegar plássið er breitt og lágt: hausar, undirskriftir, borðar.</p>
-          <div class="dl">
-            <a href="merki-skrar/reytal-larett-svart.svg" download>SVG</a>
-            <a href="merki-skrar/reytal-larett-svart.pdf" download>PDF</a>
-            <a href="merki-skrar/reytal-larett-svart-2400px.png" download>PNG 2400</a>
-            <a href="merki-skrar/reytal-larett-svart-800px.png" download>PNG 800</a>
-          </div>
-        </div>
-      </div>
-      <div class="logo-card">
-        <div class="preview dokkt larett"><svg viewBox="0 0 46.38 8.54" fill="#FFFFFF" aria-hidden="true">  <title>REYTAL</title>
-
-    <g>
-      <path d="M7.03,7.62c0,.38.09.69.24.92h-2.09c-.13-.24-.2-.55-.2-.94l-.04-.96c-.02-.47-.12-.8-.32-.98-.2-.18-.51-.27-.94-.27h-1.66v3.14H0V0h4.04c1,0,1.77.22,2.3.67s.8,1.05.8,1.8c0,.98-.46,1.66-1.38,2.03.44.14.75.36.92.66.17.3.27.72.29,1.26l.06,1.2ZM2.03,3.87h1.79c.39,0,.7-.1.91-.29.22-.2.32-.48.32-.85,0-.74-.42-1.12-1.27-1.12h-1.75v2.25Z"/>
-      <path d="M14.25,1.81h-4.1v1.55h3.38v1.7h-3.38v1.67h4.09v1.81h-6.11V0h6.13v1.81Z"/>
-      <path d="M20.96,0h2.23l-3.17,5.22v3.32h-2.03v-3.32L14.8,0h2.29l1.97,3.36,1.91-3.36Z"/>
-      <path d="M16.65,7.31c.15.14.22.31.22.52s-.07.37-.22.51c-.15.14-.33.21-.53.21s-.39-.07-.54-.21c-.15-.14-.22-.31-.22-.51s.07-.38.22-.52c.15-.14.33-.21.54-.21s.39.07.53.21ZM16.53,8.23c.11-.11.16-.24.16-.4s-.05-.3-.16-.41c-.11-.11-.25-.16-.41-.16s-.3.05-.41.16c-.11.11-.17.24-.17.41s.06.3.17.4c.11.11.25.16.41.16s.3-.05.41-.16ZM16.44,8.1s.01.07.03.09h-.21s-.02-.06-.02-.09v-.08s-.01-.06-.03-.07c-.01-.01-.04-.02-.07-.02h-.12v.26h-.2v-.74h.35c.09,0,.15.02.2.06s.07.09.07.16c0,.08-.03.13-.1.17.06.03.09.08.09.16v.1ZM16.02,7.78h.13c.06,0,.09-.03.09-.08s-.03-.08-.09-.08h-.13v.16Z"/>
-    </g>
-    <g transform="translate(23.19,-10.35)">
-      <path d="M14.83,18.89v-1.81h3.17s0-6.73,0-6.73h2.03v6.73s3.17,0,3.17,0v1.81h-8.36Z"/>
-      <path d="M9.37,10.35l.5,1.49h3.55l.49-1.49h2.07l-3.14,8.54h-2.41l-3.21-8.54h2.15ZM12.86,13.53h-2.41l.49,1.46c.15.43.39,1.15.72,2.16.42-1.3.66-2.02.71-2.16l.49-1.46Z"/>
-      <path d="M3.91,12.16H0v-1.81h5.94v8.54h-2.03v-6.73Z"/>
-    </g>
-  </svg></div>
-        <div class="meta">
-          <h3>Lárétt merki, hvítt</h3>
-          <p>Sama, á dökkum fleti.</p>
-          <div class="dl">
-            <a href="merki-skrar/reytal-larett-hvitt.svg" download>SVG</a>
-            <a href="merki-skrar/reytal-larett-hvitt.pdf" download>PDF</a>
-            <a href="merki-skrar/reytal-larett-hvitt-2400px.png" download>PNG 2400</a>
-            <a href="merki-skrar/reytal-larett-hvitt-800px.png" download>PNG 800</a>
-          </div>
-        </div>
-      </div>
-      <div class="logo-card">
-        <div class="preview ljost larett"><svg viewBox="0 0 46.38 8.54" fill="#0D4659" aria-hidden="true">  <title>REYTAL</title>
-
-    <g>
-      <path d="M7.03,7.62c0,.38.09.69.24.92h-2.09c-.13-.24-.2-.55-.2-.94l-.04-.96c-.02-.47-.12-.8-.32-.98-.2-.18-.51-.27-.94-.27h-1.66v3.14H0V0h4.04c1,0,1.77.22,2.3.67s.8,1.05.8,1.8c0,.98-.46,1.66-1.38,2.03.44.14.75.36.92.66.17.3.27.72.29,1.26l.06,1.2ZM2.03,3.87h1.79c.39,0,.7-.1.91-.29.22-.2.32-.48.32-.85,0-.74-.42-1.12-1.27-1.12h-1.75v2.25Z"/>
-      <path d="M14.25,1.81h-4.1v1.55h3.38v1.7h-3.38v1.67h4.09v1.81h-6.11V0h6.13v1.81Z"/>
-      <path d="M20.96,0h2.23l-3.17,5.22v3.32h-2.03v-3.32L14.8,0h2.29l1.97,3.36,1.91-3.36Z"/>
-      <path d="M16.65,7.31c.15.14.22.31.22.52s-.07.37-.22.51c-.15.14-.33.21-.53.21s-.39-.07-.54-.21c-.15-.14-.22-.31-.22-.51s.07-.38.22-.52c.15-.14.33-.21.54-.21s.39.07.53.21ZM16.53,8.23c.11-.11.16-.24.16-.4s-.05-.3-.16-.41c-.11-.11-.25-.16-.41-.16s-.3.05-.41.16c-.11.11-.17.24-.17.41s.06.3.17.4c.11.11.25.16.41.16s.3-.05.41-.16ZM16.44,8.1s.01.07.03.09h-.21s-.02-.06-.02-.09v-.08s-.01-.06-.03-.07c-.01-.01-.04-.02-.07-.02h-.12v.26h-.2v-.74h.35c.09,0,.15.02.2.06s.07.09.07.16c0,.08-.03.13-.1.17.06.03.09.08.09.16v.1ZM16.02,7.78h.13c.06,0,.09-.03.09-.08s-.03-.08-.09-.08h-.13v.16Z"/>
-    </g>
-    <g transform="translate(23.19,-10.35)">
-      <path d="M14.83,18.89v-1.81h3.17s0-6.73,0-6.73h2.03v6.73s3.17,0,3.17,0v1.81h-8.36Z"/>
-      <path d="M9.37,10.35l.5,1.49h3.55l.49-1.49h2.07l-3.14,8.54h-2.41l-3.21-8.54h2.15ZM12.86,13.53h-2.41l.49,1.46c.15.43.39,1.15.72,2.16.42-1.3.66-2.02.71-2.16l.49-1.46Z"/>
-      <path d="M3.91,12.16H0v-1.81h5.94v8.54h-2.03v-6.73Z"/>
-    </g>
-  </svg></div>
-        <div class="meta">
-          <h3>Lárétt merki, navy</h3>
-          <p>Lárétta útgáfan í navy.</p>
-          <div class="dl">
-            <a href="merki-skrar/reytal-larett-navy.svg" download>SVG</a>
-            <a href="merki-skrar/reytal-larett-navy.pdf" download>PDF</a>
-            <a href="merki-skrar/reytal-larett-navy-2400px.png" download>PNG 2400</a>
-            <a href="merki-skrar/reytal-larett-navy-800px.png" download>PNG 800</a>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="zip-cta">
-      <a class="btn-primary" href="merki-skrar/reytal-merki.zip" download>Sækja allt í einni skrá ↓</a>
+    <div class="mk-allt synd">
+      <a class="pilla pilla-ljos pilla-stor" href="/merki-skrar/reytal-merki.zip" download><span>Sækja allt í einni skrá</span></a>
       <small>reytal-merki.zip · 24 skrár · 380 KB</small>
     </div>
   </div>
 </section>
 
-<section class="brand">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="eyebrow">Litir</div>
-      <h2>Fimm litir, einn tónn</h2>
-      <p class="intro">Smelltu á lit til að afrita HEX-gildið. CMYK-gildin eru nálgun fyrir prent, láttu prentsmiðjuna stilla eftir HEX ef nákvæmni skiptir máli.</p>
-    </div>
-    <div class="swatches">
-      <button class="swatch" type="button" data-hex="#0B0C0D" title="Smelltu til að afrita #0B0C0D">
-        <div class="chip" style="background:#0B0C0D"></div>
-        <div class="vals"><b>Svart</b><span class="hex">#0B0C0D</span><span>RGB 11, 12, 13</span><span>CMYK 15, 8, 0, 95</span><span style="color:#777;font-family:'DM Sans',sans-serif;letter-spacing:0;font-size:13px">Texti og merki á ljósum fleti</span></div>
+<!-- ═══ LITIR ═══ -->
+<section class="mk" id="litir">
+  <div class="umgjord">
+    <header class="kafla-haus">
+      <h2 class="kafla-titill klippt"><span class="lina"><span class="inn lett">Fimm litir,</span></span><span class="lina"><span class="inn feitt">einn tónn</span></span></h2>
+      <p class="mk-inngangur synd">Smelltu á lit til að afrita HEX-gildið. CMYK-gildin eru nálgun fyrir prent, láttu prentsmiðjuna stilla eftir HEX ef nákvæmni skiptir máli.</p>
+    </header>
+    <div class="mk-litir">
+      <button class="mk-litur synd" type="button" data-hex="#0B0C0D" style="--n:0" title="Smelltu til að afrita #0B0C0D">
+        <span class="mk-flotur" style="--litur:#0B0C0D"><span class="afrit" aria-hidden="true">Afritað</span><b>Svart</b><span class="hex">#0B0C0D</span></span>
+        <span class="mk-gildi"><span>RGB 11, 12, 13</span><span>CMYK 15, 8, 0, 95</span><em>Texti og merki á ljósum fleti</em></span>
       </button>
-      <button class="swatch" type="button" data-hex="#0D4659" title="Smelltu til að afrita #0D4659">
-        <div class="chip" style="background:#0D4659"></div>
-        <div class="vals"><b>Navy</b><span class="hex">#0D4659</span><span>RGB 13, 70, 89</span><span>CMYK 85, 21, 0, 65</span><span style="color:#777;font-family:'DM Sans',sans-serif;letter-spacing:0;font-size:13px">Aðallitur: áherslur, dökkir fletir</span></div>
+      <button class="mk-litur synd" type="button" data-hex="#0D4659" style="--n:1" title="Smelltu til að afrita #0D4659">
+        <span class="mk-flotur" style="--litur:#0D4659"><span class="afrit" aria-hidden="true">Afritað</span><b>Navy</b><span class="hex">#0D4659</span></span>
+        <span class="mk-gildi"><span>RGB 13, 70, 89</span><span>CMYK 85, 21, 0, 65</span><em>Aðallitur: áherslur, dökkir fletir</em></span>
       </button>
-      <button class="swatch" type="button" data-hex="#4C7C93" title="Smelltu til að afrita #4C7C93">
-        <div class="chip" style="background:#4C7C93"></div>
-        <div class="vals"><b>Slate</b><span class="hex">#4C7C93</span><span>RGB 76, 124, 147</span><span>CMYK 48, 16, 0, 42</span><span style="color:#777;font-family:'DM Sans',sans-serif;letter-spacing:0;font-size:13px">Merkingar, smærri texti, línur</span></div>
+      <button class="mk-litur synd" type="button" data-hex="#4C7C93" style="--n:2" title="Smelltu til að afrita #4C7C93">
+        <span class="mk-flotur" style="--litur:#4C7C93"><span class="afrit" aria-hidden="true">Afritað</span><b>Slate</b><span class="hex">#4C7C93</span></span>
+        <span class="mk-gildi"><span>RGB 76, 124, 147</span><span>CMYK 48, 16, 0, 42</span><em>Merkingar, smærri texti, línur</em></span>
       </button>
-      <button class="swatch" type="button" data-hex="#BEBFA6" title="Smelltu til að afrita #BEBFA6">
-        <div class="chip" style="background:#BEBFA6"></div>
-        <div class="vals"><b>Sage</b><span class="hex">#BEBFA6</span><span>RGB 190, 191, 166</span><span>CMYK 1, 0, 13, 25</span><span style="color:#777;font-family:'DM Sans',sans-serif;letter-spacing:0;font-size:13px">Áhersla á dökkum fleti, mjúk merking</span></div>
+      <button class="mk-litur synd" type="button" data-hex="#BEBFA6" style="--n:3" title="Smelltu til að afrita #BEBFA6">
+        <span class="mk-flotur" style="--litur:#BEBFA6;--a-lit:#0B0C0D"><span class="afrit" aria-hidden="true">Afritað</span><b>Sage</b><span class="hex">#BEBFA6</span></span>
+        <span class="mk-gildi"><span>RGB 190, 191, 166</span><span>CMYK 1, 0, 13, 25</span><em>Áhersla á dökkum fleti, mjúk merking</em></span>
       </button>
-      <button class="swatch" type="button" data-hex="#F3F0EA" title="Smelltu til að afrita #F3F0EA">
-        <div class="chip" style="background:#F3F0EA"></div>
-        <div class="vals"><b>Rjómi</b><span class="hex">#F3F0EA</span><span>RGB 243, 240, 234</span><span>CMYK 0, 1, 4, 5</span><span style="color:#777;font-family:'DM Sans',sans-serif;letter-spacing:0;font-size:13px">Bakgrunnur vefsins</span></div>
+      <button class="mk-litur synd" type="button" data-hex="#F3F0EA" style="--n:4" title="Smelltu til að afrita #F3F0EA">
+        <span class="mk-flotur" style="--litur:#F3F0EA;--a-lit:#0B0C0D"><span class="afrit" aria-hidden="true">Afritað</span><b>Rjómi</b><span class="hex">#F3F0EA</span></span>
+        <span class="mk-gildi"><span>RGB 243, 240, 234</span><span>CMYK 0, 1, 4, 5</span><em>Bakgrunnur vefsins</em></span>
       </button>
     </div>
   </div>
 </section>
 
-<section class="brand">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="eyebrow">Letur</div>
-      <h2>Þrjár leturgerðir</h2>
-      <p class="intro">Allar ókeypis frá Google Fonts, bæði fyrir vef og til niðurhals í hönnunarforrit.</p>
-    </div>
-    <div class="fonts">
-      <div class="font-card">
-        <div><h3>DM Sans</h3><p class="use">Fyrirsagnir í hástöfum, þyngd 700, og allur meginmáltexti í 400 til 600.</p>
-          <div class="dl"><a href="https://fonts.google.com/specimen/DM+Sans" target="_blank" rel="noopener">Google Fonts ↗︎</a></div></div>
-        <div class="sample sans">Stafrænar lausnir sem skila árangri</div>
-      </div>
-      <div class="font-card">
-        <div><h3>DM Mono</h3><p class="use">Merkingar, yfirfyrirsagnir og smærri texti í hástöfum með rúmu stafabili.</p>
-          <div class="dl"><a href="https://fonts.google.com/specimen/DM+Mono" target="_blank" rel="noopener">Google Fonts ↗︎</a></div></div>
-        <div class="sample mono">Reykjavík · Tallinn · 2026</div>
-      </div>
-      <div class="font-card">
-        <div><h3>Archivo</h3><p class="use">Stórar tölur og sérstakar áherslur, þyngd 800 og 900. Notist sparlega.</p>
-          <div class="dl"><a href="https://fonts.google.com/specimen/Archivo" target="_blank" rel="noopener">Google Fonts ↗︎</a></div></div>
-        <div class="sample archivo">35.720</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="brand">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="eyebrow">Notkun</div>
-      <h2>Fjórar reglur</h2>
-    </div>
-    <div class="rules">
-      <div class="rule"><b>Pláss í kring</b><p>Hafðu autt svæði í kringum merkið sem nemur að minnsta kosti hæð stafsins R í því.</p></div>
-      <div class="rule"><b>Ekki afbaka</b><p>Merkið er ekki teygt, snúið, skyggt eða litað í öðrum litum en þessum þremur.</p></div>
-      <div class="rule"><b>Einn litur í senn</b><p>Allt merkið í einum lit. REY og TAL eru aldrei í sitt hvorum litnum.</p></div>
-      <div class="rule"><b>Lágmarksstærð</b><p>Staflaða merkið ekki minna en 24 pixlar á hæð á skjá, 8 mm í prenti.</p></div>
+<!-- ═══ LETUR ═══ -->
+<section class="mk" id="letur">
+  <div class="umgjord">
+    <header class="kafla-haus">
+      <h2 class="kafla-titill klippt"><span class="lina"><span class="inn lett">Þrjár</span></span><span class="lina"><span class="inn feitt">leturgerðir</span></span></h2>
+      <p class="mk-inngangur synd">Allar ókeypis frá Google Fonts, bæði fyrir vef og til niðurhals í hönnunarforrit.</p>
+    </header>
+    <div class="mk-letur">
+      <article class="mk-leturkort synd">
+        <div><h3>DM Sans</h3><p>Fyrirsagnir í hástöfum, þyngd 700, og allur meginmáltexti í 400 til 600.</p>
+          <div class="mk-saekja"><a href="https://fonts.google.com/specimen/DM+Sans" target="_blank" rel="noopener">Google Fonts</a></div></div>
+        <div class="mk-daemi">Stafrænar lausnir sem skila árangri</div>
+      </article>
+      <article class="mk-leturkort synd">
+        <div><h3>DM Mono</h3><p>Merkingar og smærri texti í hástöfum með rúmu stafabili.</p>
+          <div class="mk-saekja"><a href="https://fonts.google.com/specimen/DM+Mono" target="_blank" rel="noopener">Google Fonts</a></div></div>
+        <div class="mk-daemi mono">Reykjavík · Tallinn · 2026</div>
+      </article>
+      <article class="mk-leturkort synd">
+        <div><h3>Archivo</h3><p>Stórar tölur og sérstakar áherslur, þyngd 800 og 900. Notist sparlega.</p>
+          <div class="mk-saekja"><a href="https://fonts.google.com/specimen/Archivo" target="_blank" rel="noopener">Google Fonts</a></div></div>
+        <div class="mk-daemi archivo">35.720</div>
+      </article>
     </div>
   </div>
 </section>
 
-<footer class="footer">
-  <div class="wrap">
-    <div class="footer-top">
-      <div class="footer-contact">
-        <a class="footer-mail" href="mailto:hallo@reytal.is">hallo@reytal.is</a>
-        <address class="footer-addr">Guðrúnartún 8, 105 Reykjavík</address>
-      </div>
-      <div class="footer-pills">
-        <span class="tag">Reykjavík</span>
-        <span class="tag">Tallinn</span>
-      </div>
+<!-- ═══ NOTKUN ═══ -->
+<section class="mk" id="notkun">
+  <div class="umgjord">
+    <header class="kafla-haus">
+      <h2 class="kafla-titill klippt"><span class="lina"><span class="inn lett">Fjórar</span></span><span class="lina"><span class="inn feitt">reglur</span></span></h2>
+    </header>
+    <div class="mk-reglur">
+      <div class="mk-regla synd" style="--n:0"><b>Pláss í kring</b><p>Hafðu autt svæði í kringum merkið sem nemur að minnsta kosti hæð stafsins R í því.</p></div>
+      <div class="mk-regla synd" style="--n:1"><b>Ekki afbaka</b><p>Merkið er ekki teygt, snúið, skyggt eða litað í öðrum litum en þessum þremur.</p></div>
+      <div class="mk-regla synd" style="--n:2"><b>Einn litur í senn</b><p>Allt merkið í einum lit. REY og TAL eru aldrei í sitt hvorum litnum.</p></div>
+      <div class="mk-regla synd" style="--n:3"><b>Lágmarksstærð</b><p>Staflaða merkið ekki minna en 24 pixlar á hæð á skjá, 8 mm í prenti.</p></div>
     </div>
-    <div class="footer-bottom">
-      <span>REYTAL © 2026</span>
-      <a href="mailto:hallo@reytal.is?subject=Fyrirspurn%20af%20vef">Hafa samband ↗︎</a>
+  </div>
+</section>
+
+<section class="samband samband-rond" id="samband">
+  <div class="umgjord samband-rod">
+    <h2 class="samband-spurn klippt"><span class="lina"><span class="inn">Vantar þig annað snið?</span></span></h2>
+    <div class="synd" style="--n:1"><a class="pilla pilla-ljos pilla-stor" href="mailto:hallo@reytal.is?subject=Fyrirspurn%20af%20vef"><span>Hafa samband</span></a></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="fotur">
+  <div class="umgjord fotur-grind">
+    <div>
+      <p class="fotur-nafn">RVK DGT ehf.</p>
+      <p>Guðrúnartún 8, 105 Reykjavík<br>og Tallinn</p>
     </div>
+    <div>
+      <a href="mailto:hallo@reytal.is">hallo@reytal.is</a><br>
+      <a href="tel:+3545109000">510 9000</a>
+    </div>
+    <nav aria-label="Fótur">
+      <a href="/thjonusta">Þjónusta</a>
+      <a href="/verkefni">Verkefni</a>
+      <a href="/vefuttekt">Vefúttekt</a>
+      <a href="/um-okkur">Um okkur</a>
+    </nav>
+    <p class="fotur-ar">© 2026</p>
+  </div>
+  <div class="fotmerki" aria-hidden="true">
+    <svg class="fot-bylgja" viewBox="0 0 1440 420" preserveAspectRatio="none"><path d="M0 260C300 170 760 120 1080 60 1240 30 1360 10 1440 0V420H0Z"/></svg>
+    <svg class="fot-stafir" viewBox="-.6 -3.2 48.4 12.9">
+      <defs><path id="fs0" d="M7.03,7.62c0,.38.09.69.24.92h-2.09c-.13-.24-.2-.55-.2-.94l-.04-.96c-.02-.47-.12-.8-.32-.98-.2-.18-.51-.27-.94-.27h-1.66v3.14H0V0h4.04c1,0,1.77.22,2.3.67s.8,1.05.8,1.8c0,.98-.46,1.66-1.38,2.03.44.14.75.36.92.66.17.3.27.72.29,1.26l.06,1.2ZM2.03,3.87h1.79c.39,0,.7-.1.91-.29.22-.2.32-.48.32-.85,0-.74-.42-1.12-1.27-1.12h-1.75v2.25Z"/><path id="fs1" d="M14.25,1.81h-4.1v1.55h3.38v1.7h-3.38v1.67h4.09v1.81h-6.11V0h6.13v1.81Z"/><path id="fs2" d="M20.96,0h2.23l-3.17,5.22v3.32h-2.03v-3.32L14.8,0h2.29l1.97,3.36,1.91-3.36Z"/><path id="fs3" d="M3.91,12.16H0v-1.81h5.94v8.54h-2.03v-6.73Z"/><path id="fs4" d="M9.37,10.35l.5,1.49h3.55l.49-1.49h2.07l-3.14,8.54h-2.41l-3.21-8.54h2.15ZM12.86,13.53h-2.41l.49,1.46c.15.43.39,1.15.72,2.16.42-1.3.66-2.02.71-2.16l.49-1.46Z"/><path id="fs5" d="M14.83,18.89v-1.81h3.17s0-6.73,0-6.73h2.03v6.73s3.17,0,3.17,0v1.81h-8.36Z"/><linearGradient id="fgljai" gradientUnits="userSpaceOnUse" x1="0" y1="-2" x2="30" y2="14"><stop offset="0" stop-color="#f3f0ea" stop-opacity=".92"/><stop offset=".38" stop-color="#f3f0ea" stop-opacity=".92"/><stop offset=".385" stop-color="#e3ecee" stop-opacity=".72"/><stop offset="1" stop-color="#dbe7ea" stop-opacity=".62"/></linearGradient></defs>
+      <g class="fs" style="--i:0"><use class="l3" href="#fs0"/><use class="l2" href="#fs0"/><use class="l1" href="#fs0"/></g><g class="fs" style="--i:1"><use class="l3" href="#fs1"/><use class="l2" href="#fs1"/><use class="l1" href="#fs1"/></g><g class="fs" style="--i:2"><use class="l3" href="#fs2"/><use class="l2" href="#fs2"/><use class="l1" href="#fs2"/></g><g class="fs" style="--i:3" transform="translate(24.1 -10.35)"><use class="l3" href="#fs3"/><use class="l2" href="#fs3"/><use class="l1" href="#fs3"/></g><g class="fs" style="--i:4" transform="translate(24.1 -10.35)"><use class="l3" href="#fs4"/><use class="l2" href="#fs4"/><use class="l1" href="#fs4"/></g><g class="fs" style="--i:5" transform="translate(24.1 -10.35)"><use class="l3" href="#fs5"/><use class="l2" href="#fs5"/><use class="l1" href="#fs5"/></g>
+    </svg>
   </div>
 </footer>
 
-</div><!-- /.site -->
 
-<script src="main.js?v=8"></script>
+<!-- ═══ SPYRÐU REYTAL: stikan birtist þegar skrunað er niður fyrir toppinn og opnar spjallið ═══ -->
+<button class="spurnarstika spurnarstika-fost" id="spurnarstika" type="button" tabindex="-1" data-spurt aria-haspopup="dialog">
+  <canvas class="spurnarstika-ljos" aria-hidden="true"></canvas>
+  <span class="spurnarstika-texti">Spyrðu REYTAL…</span>
+  <span class="spurnarstika-merki">Spjall</span>
+</button>
 
+<div class="spurt" id="spurt" role="dialog" aria-modal="true" aria-labelledby="spurt-titill" hidden>
+  <div class="spurt-bak" data-loka></div>
+  <div class="spurt-spjald">
+    <span class="spurt-merki">Spyrðu REYTAL</span>
+    <button class="spurt-loka" type="button" aria-label="Loka" data-loka><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="spurt-svaedi" id="spurt-svaedi">
+      <div class="spurt-kynning" id="spurt-kynning">
+        <div class="spurt-kynning-texti">
+          <h2 class="spurt-titill" id="spurt-titill"><span class="feitt">Hæ, hvernig getum</span><span class="lett">við aðstoðað?</span></h2>
+          <p class="spurt-lysing" data-ord-ris>Spurðu um þjónustuna, verkefnin, teymið eða vefinn þinn.</p>
+          <div class="spurt-tillogur" id="spurt-tillogur"></div>
+        </div>
+        <div class="spurt-figura" id="spurt-figura" aria-hidden="true">
+          <svg viewBox="0 0 200 200">
+            <defs>
+              <radialGradient id="sfl" cx="34%" cy="28%" r="78%"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#F3F0EA"/><stop offset="1" stop-color="#BDB6A6"/></radialGradient>
+              <radialGradient id="sfr" cx="78%" cy="82%" r="40%"><stop offset="0" stop-color="#BEBFA6" stop-opacity=".55"/><stop offset="1" stop-color="#BEBFA6" stop-opacity="0"/></radialGradient>
+              <filter id="sfb" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+              <filter id="sfs" filterUnits="userSpaceOnUse" x="0" y="130" width="200" height="110"><feGaussianBlur stdDeviation="7"/></filter>
+            </defs>
+            <ellipse class="sf-skuggi" cx="100" cy="186" rx="52" ry="8" fill="#031820" opacity=".6" filter="url(#sfs)"/>
+            <g class="sf-likami">
+              <path d="M100 38c22-2 41 8 52 24 13 6 22 22 18 40 6 20-4 40-22 48-12 16-34 22-52 16-20 6-42-2-52-18-16-8-22-28-14-44-4-20 8-38 26-46 10-14 26-20 44-20z" fill="url(#sfl)"/><path d="M100 38c22-2 41 8 52 24 13 6 22 22 18 40 6 20-4 40-22 48-12 16-34 22-52 16-20 6-42-2-52-18-16-8-22-28-14-44-4-20 8-38 26-46 10-14 26-20 44-20z" fill="url(#sfr)"/>
+              <ellipse cx="68" cy="66" rx="20" ry="11" transform="rotate(-32 68 66)" fill="#fff" opacity=".5" filter="url(#sfb)"/>
+              <ellipse cx="62" cy="62" rx="6" ry="3.500" transform="rotate(-32 62 62)" fill="#fff" opacity=".85"/>
+              <g class="sf-horf"><g class="sf-augu"><ellipse cx="84" cy="104" rx="8" ry="13" fill="#0B0C0D"/><ellipse cx="118" cy="104" rx="8" ry="13" fill="#0B0C0D"/><ellipse cx="86" cy="98" rx="2.400" ry="3.400" fill="#fff" opacity=".85"/><ellipse cx="120" cy="98" rx="2.400" ry="3.400" fill="#fff" opacity=".85"/></g></g>
+            </g>
+            <g class="sf-hae" fill="none" stroke="#E07A45" stroke-width="6" stroke-linecap="round"><path d="M150 40l10-14"/><path d="M162 50l14-8"/><path d="M140 32l2-16"/></g>
+          </svg>
+        </div>
+      </div>
+      <div class="spurt-log" id="spurt-log" aria-live="polite"></div>
+    </div>
+    <form class="spurt-stika" id="spurt-form">
+      <canvas class="spurt-stika-ljos" aria-hidden="true"></canvas>
+      <label class="sr" for="spurt-reitur">Skrifaðu spurningu</label>
+      <textarea id="spurt-reitur" rows="1" placeholder="Skrifaðu spurningu…" maxlength="1000"></textarea>
+      <button class="spurt-senda" type="submit" aria-label="Senda" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+    </form>
+    <p class="spurt-fyrirvari">Svörin geta verið röng. Ekki setja inn persónuupplýsingar.</p>
+  </div>
+</div>
 
-<script src="samband.js?v=9" defer></script>
-<script>
-  // Litaspjöld: smellur afritar hex-gildið og merkir spjaldið í tvær sekúndur
-  document.querySelectorAll('.swatch').forEach(function(b){
-    b.addEventListener('click', function(){
-      var hex = b.getAttribute('data-hex');
-      var fn = function(){ b.classList.add('afritad'); setTimeout(function(){ b.classList.remove('afritad'); }, 2000); };
-      if (navigator.clipboard) navigator.clipboard.writeText(hex).then(fn, fn); else fn();
-    });
-  });
-</script>
+<script src="/hreyfing.js?v=1212x" defer></script>
+<script src="/merki.js?v=1212x" defer></script>
+<script src="/hafa-samband.js?v=1212x" defer></script>
 </body>
 </html>
