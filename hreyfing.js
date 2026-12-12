@@ -4,6 +4,8 @@
 (function () {
   "use strict";
   var rolegt = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* símar og snertitæki fá léttari teikningu (sama skilyrði og í stilar.css) */
+  var simi = matchMedia("(max-width:640px),(hover:none) and (pointer:coarse)").matches;
   var klemma = function (x) { return x < 0 ? 0 : x > 1 ? 1 : x; };
   var bil = function (p, fra, til) { return klemma((p - fra) / (til - fra)); };
   var mjukt = function (x) { return x * x * (3 - 2 * x); };
@@ -14,10 +16,14 @@
   var sestHlekkir = sest ? sest.querySelectorAll("a,button") : [];
   var sestVirk = null;
   var flipp = document.getElementById("flipp"), flippAtt = -1;
-  function hetja() {
+  /* hæð límda skjásins er mæld einu sinni (ekki innerHeight, sem breytist þegar
+     vafrastikan í síma dregst saman og lét framvinduna hoppa) */
+  var hetjaSkjar = svid && svid.querySelector(".hetja"), hHetja = 0, hArtal = 0, hetjaP = -1, artalP = -1;
+  function hetja(r) {
     if (!svid) return;
-    var r = svid.getBoundingClientRect(), h = innerHeight;
-    var p = klemma(-r.top / (r.height - h));
+    var p = klemma(-r.top / (r.height - (hHetja || innerHeight)));
+    if (p === hetjaP) return;
+    hetjaP = p;
     var b = mjukt(bil(p, .32, .54));
     var s = svid.style;
     s.setProperty("--a", mjukt(bil(p, .17, .36)).toFixed(4));
@@ -75,10 +81,16 @@
     var innf = Math.max(14, (artalSkjar.clientHeight - h) / 2 - 44);
     artal.style.setProperty("--iy", innf.toFixed(1) + "px");
   }
-  function artalSkrun() {
+  function staerdir() {
+    hHetja = hetjaSkjar ? hetjaSkjar.offsetHeight : 0;
+    hArtal = artalSkjar ? artalSkjar.offsetHeight : 0;
+    hetjaP = artalP = -1;
+  }
+  function artalSkrun(r) {
     if (!artal) return;
-    var r = artal.getBoundingClientRect(), h = innerHeight;
-    var p = klemma(-r.top / (r.height - h));
+    var p = klemma(-r.top / (r.height - (hArtal || innerHeight)));
+    if (p === artalP) return;
+    artalP = p;
     var st = artal.style;
     st.setProperty("--m", mjukt(bil(p, .12, .5)).toFixed(4));
     st.setProperty("--z", mjukt(bil(p, .08, .58)).toFixed(4));
@@ -89,11 +101,9 @@
 
   /* ── kort sem rísa inn eftir skrunstöðu (--e frá 0 upp í 1) ──────────── */
   var inn = [].slice.call(document.querySelectorAll("[data-inn]"));
-  function innKort() {
-    var h = innerHeight;
-    inn.forEach(function (el) {
-      var t = el.getBoundingClientRect().top;
-      el.style.setProperty("--e", mjukt(bil(h - t, 0, h * .75)).toFixed(4));
+  function innKort(toppar, h) {
+    inn.forEach(function (el, i) {
+      el.style.setProperty("--e", mjukt(bil(h - toppar[i], 0, h * .75)).toFixed(4));
     });
   }
 
@@ -101,14 +111,15 @@
   var ordHlutar = [].slice.call(document.querySelectorAll("[data-ord]")).map(function (el) {
     var ord = el.textContent.trim().split(/\s+/);
     el.innerHTML = ord.map(function (o) { return '<span class="ord">' + o + "</span>"; }).join(" ");
-    return { el: el, ord: [].slice.call(el.querySelectorAll(".ord")) };
+    return { el: el, ord: [].slice.call(el.querySelectorAll(".ord")), n: -1 };
   });
-  function ordLysa() {
-    var h = innerHeight;
-    ordHlutar.forEach(function (x) {
-      var r = x.el.getBoundingClientRect();
+  function ordLysa(reitir, h) {
+    ordHlutar.forEach(function (x, k) {
+      var r = reitir[k];
       var p = bil(h * .85 - r.top, 0, r.height + h * .3);
       var n = Math.round(p * x.ord.length);
+      if (n === x.n) return;
+      x.n = n;
       x.ord.forEach(function (o, i) { o.classList.toggle("lyst", i < n); });
     });
   }
@@ -126,11 +137,11 @@
   /* undirsíður: orðið á hvolfi réttist á fyrsta skjánum */
   var siduForm = document.querySelector(".sidu-form");
   var siduFotur = document.querySelector(".fotur");
-  function siduFlipp() {
+  function siduFlipp(fotTopp) {
     if (siduForm) {
       siduForm.style.setProperty("--sk", (scrollY / innerHeight).toFixed(4));
       /* formin dofna alveg út áður en fóturinn kemur inn á skjáinn */
-      if (siduFotur) siduForm.style.setProperty("--fo", klemma((siduFotur.getBoundingClientRect().top - innerHeight) / (innerHeight * .6)).toFixed(4));
+      if (siduFotur) siduForm.style.setProperty("--fo", klemma((fotTopp - innerHeight) / (innerHeight * .6)).toFixed(4));
     }
     if (svid || !flipp) return;
     var fp = mjukt(bil(scrollY / innerHeight, 0, .4));
@@ -153,11 +164,9 @@
 
   /* þjónustusíður: þættirnir í "Þetta felst í" lýsast upp þegar þeir nálgast miðjan skjá */
   var thaettir = rolegt ? [] : [].slice.call(document.querySelectorAll(".thattur"));
-  function thaettirLysa() {
-    if (!thaettir.length) return;
-    var h = innerHeight;
-    thaettir.forEach(function (el) {
-      var r = el.getBoundingClientRect(), fjar = Math.abs(r.top + r.height / 2 - h * .5);
+  function thaettirLysa(reitir, h) {
+    thaettir.forEach(function (el, i) {
+      var r = reitir[i], fjar = Math.abs(r.top + r.height / 2 - h * .5);
       el.style.setProperty("--ljos", klemma(1 - (fjar - h * .2) / (h * .3)).toFixed(3));
     });
   }
@@ -172,17 +181,33 @@
     stikaSynd = syna;
     fostStika.classList.toggle("synd-stika", syna); fostStika.tabIndex = syna ? 0 : -1;
   }
+  function rammiAf(el) { return el.getBoundingClientRect(); }
   function teikna() {
     bidur = false;
-    hausinn(); stikanFylgir();
+    stikanFylgir(); hausinn();
     if (rolegt) return;
-    hetja(); innKort(); ordLysa(); artalSkrun(); siduFlipp(); thaettirLysa();
+    /* Fyrst er allt mælt og síðan skrifað. Ef mælt er á milli skrifa neyðist
+       vafrinn til að reikna útlitið upp á nýtt í hverju skrefi og skrunið höktir. */
+    var h = innerHeight;
+    var rHetja = svid && rammiAf(svid), rArtal = artal && rammiAf(artal);
+    var tInn = inn.map(function (el) { return rammiAf(el).top; });
+    var rOrd = ordHlutar.map(function (x) { return rammiAf(x.el); });
+    var rThaettir = thaettir.map(rammiAf);
+    var fotTopp = siduForm && siduFotur ? rammiAf(siduFotur).top : 0;
+    hetja(rHetja); innKort(tInn, h); ordLysa(rOrd, h); artalSkrun(rArtal); siduFlipp(fotTopp); thaettirLysa(rThaettir, h);
   }
   function aSkrun() { if (!bidur) { bidur = true; requestAnimationFrame(teikna); } }
   addEventListener("scroll", aSkrun, { passive: true });
-  addEventListener("resize", function () { artalStaerd(); aSkrun(); });
-  artalStaerd();
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(artalStaerd);
+  /* Í síma kemur resize í hvert sinn sem vafrastikan dregst saman eða birtist. Þá hefur
+     ekkert breyst nema hæðin, svo ekkert er mælt upp á nýtt nema breiddin hafi breyst. */
+  var sidastaBreidd = innerWidth;
+  addEventListener("resize", function () {
+    if (simi && innerWidth === sidastaBreidd) { aSkrun(); return; }
+    sidastaBreidd = innerWidth;
+    staerdir(); artalStaerd(); aSkrun();
+  });
+  staerdir(); artalStaerd();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { staerdir(); artalStaerd(); aSkrun(); });
   teikna();
 
   if (rolegt) {
@@ -213,11 +238,26 @@
   /* ── myndbönd spila aðeins þegar þau sjást ───────────────────────────── */
   var myndbond = document.querySelectorAll("video[data-sjalfvirkt]");
   if ("IntersectionObserver" in window) {
+    /* Að ræsa afspilun í miðju skruni kostar ramma, mest í símum. Myndböndin í kortunum
+       fara því fyrst af stað þegar skrunið hefur staðnað; þangað til sést kyrrmyndin
+       (poster). Myndbandið í 2025 senunni er hluti af skrunhreyfingunni og fer strax af stað. */
+    var bidaSpilunar = [], kyrrt = true, kyrrTimi = 0;
+    function spila(v) {
+      if (v.dataset.stopp || !v.dataset.sest) return;
+      var p = v.play(); if (p && p.catch) p.catch(function () {});
+    }
+    addEventListener("scroll", function () {
+      kyrrt = false; clearTimeout(kyrrTimi);
+      kyrrTimi = setTimeout(function () { kyrrt = true; bidaSpilunar.splice(0).forEach(spila); }, 160);
+    }, { passive: true });
     var vio = new IntersectionObserver(function (f) {
       f.forEach(function (x) {
         var v = x.target;
-        if (x.isIntersecting && !v.dataset.stopp) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
-        else v.pause();
+        if (x.isIntersecting) {
+          v.dataset.sest = "1";
+          if (kyrrt || v.closest(".artal-lag")) spila(v);
+          else if (bidaSpilunar.indexOf(v) < 0) bidaSpilunar.push(v);
+        } else { delete v.dataset.sest; v.pause(); }
       });
     }, { threshold: .2 });
     myndbond.forEach(function (v) { vio.observe(v); });
@@ -278,16 +318,21 @@
     var cx = cv.getContext("2d"), w = 0, h = 0, dpr = Math.min(2, devicePixelRatio || 1), t = 0, synilegt = false, lifir = false;
     var neistar = [];
     function staerd() {
-      var r = cv.getBoundingClientRect(); w = r.width; h = r.height;
+      var r = cv.getBoundingClientRect();
+      if (r.width === w && r.height === h) return; /* strigi sem fær sömu stærð aftur hreinsast og blikkar */
+      w = r.width; h = r.height;
       cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); cx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
     function nyrNeisti() {
       return { x: Math.random() * w, y: h * (.25 + Math.random() * .5), r: .6 + Math.random() * 1.8, v: .15 + Math.random() * .35, a: 0, l: 0, L: 120 + Math.random() * 160, k: Math.random() < .25 };
     }
-    for (var i = 0; i < 34; i++) neistar.push(null);
+    for (var i = 0; i < (simi ? 16 : 34); i++) neistar.push(null);
+    var annar = false;
     function rammi() {
       if (!synilegt) { lifir = false; return; }
-      t += 1;
+      /* í síma er teiknað í öðrum hverjum ramma; hreyfingin er hæg svo það sést ekki */
+      if (simi && (annar = !annar)) { requestAnimationFrame(rammi); return; }
+      t += simi ? 2 : 1;
       cx.clearRect(0, 0, w, h);
       // pillan sjálf: innan hennar liggur bylgja sem hreyfist hægt
       var px = 90, py = 70, pw = w - 180, ph = h - 140, rr = ph / 2;
@@ -311,8 +356,9 @@
       // neistar sem svífa upp í kringum stikuna
       for (var n = 0; n < neistar.length; n++) {
         var p = neistar[n];
-        if (!p) { if (Math.random() < .03) neistar[n] = nyrNeisti(); continue; }
-        p.l++; p.y -= p.v; p.x += Math.sin((p.l + n * 20) / 30) * .2;
+        if (!p) { if (Math.random() < (simi ? .06 : .03)) neistar[n] = nyrNeisti(); continue; }
+        var skref = simi ? 2 : 1;
+        p.l += skref; p.y -= p.v * skref; p.x += Math.sin((p.l + n * 20) / 30) * .2 * skref;
         p.a = Math.sin(Math.PI * p.l / p.L);
         cx.globalAlpha = Math.max(0, p.a) * .85;
         cx.fillStyle = "#f3f0ea";
@@ -421,6 +467,7 @@
       if (b.klipp) likami.insertAdjacentHTML("beforeend", '<clipPath id="sfc"><path d="' + D + '"/></clipPath><g clip-path="url(#sfc)">' + b.klipp + "</g>");
       if (b.fram) likami.insertAdjacentHTML("beforeend", b.fram);
       fig.classList.add("i-buningi");
+      window.reytalBuningur = { bak: b.bak, klipp: b.klipp, fram: b.fram, d: D };   // sambandsformið klæðir sína fígúru eins
     })();
     var figura = document.getElementById("spurt-figura"), horf = figura && figura.querySelector(".sf-horf");
     if (horf && !rolegt) addEventListener("pointermove", function (e) {
@@ -537,7 +584,10 @@
       texti.appendChild(h); texti.appendChild(nytt("p", null, "Segðu okkur í stuttu máli hvað þig vantar. Það tekur innan við mínútu."));
       var takki = nytt("button", "pilla pilla-dokk"); takki.type = "button"; takki.appendChild(nytt("span", null, "Hafa samband"));
       takki.addEventListener("click", function () {
-        if (window.reytalSamband) window.reytalSamband.open(efni || undefined); else location.href = "mailto:hallo@reytal.is";
+        if (!window.reytalSamband) { location.href = "mailto:hallo@reytal.is"; return; }
+        // formið tekur við af spjallinu: spjallið lokast á bak við það, svo Esc eða X í forminu skilar gestinum beint á síðuna
+        window.reytalSamband.open(efni || undefined);
+        setTimeout(function () { kveikja = null; loka(); }, 380);
       });
       texti.appendChild(takki);
       var teikning = nytt("div", "sj-postur-mynd"); teikning.innerHTML = POSTKASSI;
@@ -762,13 +812,29 @@
       function () {           // 1: merkið og baugur sem teiknast utan um það
         return '<svg class="sk-baugur" viewBox="0 0 100 100"><circle cx="50" cy="50" r="49.5" pathLength="1"/></svg>' + merki(false);
       },
-      function () {           // 2: stafahringir. [orð í hring, gráður milli stafa, fjarlægð frá brún, leturstærð, sýnileiki, sek]
-        var H = [[13, 3.956, 28, 34, .95, 70], [12, 4.286, 100, 28, .6, 56], [12, 4.286, 170, 22, .4, 44], [12, 4.286, 236, 16, .26, 34]], u = '<div class="sk-hringir">';
+      function () {           // 2: REYTAL í heilum hringjum, með stöfunum úr merkinu sjálfu og jöfnu bili
+        var st = [].map.call(slodir, function (p) { var k = p.getBBox(); return { d: p.getAttribute("d"), x: k.x, y: k.y, w: k.width, h: k.height }; });
+        if (st.some(function (g) { return !g.w; })) return SMIDIR[0]();
+        // efri röðin er REY frá vinstri; neðri röðin er TAL á hvolfi, svo T er lengst til hægri og hver stafur snýr öfugt
+        var efri = st.filter(function (g) { return g.y < 9; }).sort(function (a, b) { return a.x - b.x; });
+        var nedri = st.filter(function (g) { return g.y >= 9; }).sort(function (a, b) { return b.x - a.x; });
+        nedri.forEach(function (g) { g.hvolf = true; });
+        var stafir = efri.concat(nedri), bil = efri[1].x - (efri[0].x + efri[0].w), HAED = 8.54;
+        var breidd = stafir.reduce(function (t, g) { return t + g.w; }, 0) + bil * 5, x0 = 0;
+        stafir.forEach(function (g) { g.midja = x0 + g.w / 2 - breidd / 2; x0 += g.w + bil; });
+        // [radíus að miðjum staf, stafahæð, sýnileiki, sek á hring]
+        var H = [[332, 44, .96, 90], [252, 30, .5, 72], [190, 19, .28, 56]], u = '<div class="sk-hringir">';
         H.forEach(function (h, n) {
-          var t = "", per = 360 / h[0];
-          for (var w = 0; w < h[0]; w++) for (var k = 0; k < 6; k++)
-            t += '<text transform="rotate(' + (w * per + k * h[1]).toFixed(3) + " 400 400) translate(400 " + h[2] + ")" + (k >= 3 ? " rotate(180)" : "") + '">' + "REYTAL".charAt(k) + "</text>";
-          u += '<div class="sk-hringur" style="--n:' + n + ";--att:" + (n % 2 ? -1 : 1) + ";--o:" + h[4] + ";--s:" + h[5] + 's"><svg viewBox="0 0 800 800" style="font-size:' + h[3] + 'px">' + t + "</svg></div>";
+          var r = h[0], kv = h[1] / HAED, ord = breidd * kv, fjoldi = Math.round(2 * Math.PI * r / (ord + h[1] * 1.5)), per = 360 / fjoldi, t = "";
+          for (var w = 0; w < fjoldi; w++) {
+            stafir.forEach(function (g) {
+              var horn = w * per + g.midja * kv / r * 180 / Math.PI;
+              t += '<path transform="rotate(' + horn.toFixed(3) + " 400 400) translate(400 " + (400 - r) + ") scale(" + kv.toFixed(4) + ")" + (g.hvolf ? " rotate(180)" : "") +
+                " translate(" + (-(g.x + g.w / 2)).toFixed(3) + " " + (-(g.y + g.h / 2)).toFixed(3) + ')" d="' + g.d + '"/>';
+            });
+            t += '<circle transform="rotate(' + ((w + .5) * per).toFixed(3) + ' 400 400)" cx="400" cy="' + (400 - r) + '" r="' + (h[1] * .085).toFixed(2) + '"/>';
+          }
+          u += '<div class="sk-hringur" style="--n:' + n + ";--att:" + (n % 2 ? -1 : 1) + ";--o:" + h[2] + ";--s:" + h[3] + 's"><svg viewBox="0 0 800 800">' + t + "</svg></div>";
         });
         return u + "</div>" + merki(true);
       },
@@ -801,6 +867,8 @@
     }
     var aLeid = false;
     document.addEventListener("click", function (e) {
+      // hin hliðin (8 bitar) sér sjálf um flakk á milli síðna
+      if (/\br8-(a|skipti|raesing)\b/.test(document.documentElement.className)) return;
       if (aLeid || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       var a = e.target.closest ? e.target.closest("a[href]") : null;
       if (!a || a.target === "_blank" || a.hasAttribute("download")) return;

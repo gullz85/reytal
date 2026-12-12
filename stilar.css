@@ -319,6 +319,9 @@ a:hover > .hakhnappur, .hakhnappur:hover{transform:scale(1.08);}
 /* sama hak og á verkefnaspjöldunum: úrtakið nær alveg út í hornið */
 .thj-kort{--hr:40px;--hm:32px;}
 .thj-kort > .hakhnappur{right:4px;bottom:4px;}
+/* örvar sem eru skraut (span, ekki tengill) hleypa smellinum í gegn í tengilinn undir. Áður
+   lyftist örin upp fyrir tengilinn þegar músin fór yfir hana og smellur á hana gerði ekkert. */
+span.hakhnappur{pointer-events:none;}
 .thj-dokkt{--flotur:linear-gradient(150deg,#14607a 0%,var(--navy) 55%,#08394a 100%);}
 .thj-ljost{--flotur:linear-gradient(160deg,#fbf9f5 0%,var(--krem) 50%,var(--krem-dokkt) 100%);color:var(--navy);}
 .thj-ljost .hakhnappur{background:var(--navy);color:var(--krem);}
@@ -604,8 +607,8 @@ a:hover > .hakhnappur, .hakhnappur:hover{transform:scale(1.08);}
 .sj-lina .sj-or{background:var(--krem);color:var(--navy);}
 
 /* póstkassinn: ljóst spjald undir svarinu með hnappi í sambandsformið */
-.sj-postur{position:relative;display:grid;grid-template-columns:minmax(0,1fr) clamp(170px,21vw,290px);align-items:center;gap:clamp(20px,4vw,72px);
-  max-width:900px;margin-top:clamp(30px,4vw,56px);padding:clamp(26px,3.4vw,54px) clamp(26px,3.8vw,62px);color:var(--navy);
+.sj-postur{position:relative;display:grid;grid-template-columns:minmax(0,1fr) clamp(170px,24vw,330px);align-items:center;gap:clamp(20px,4vw,72px);
+  margin-top:clamp(30px,4vw,56px);padding:clamp(26px,3.4vw,54px) clamp(26px,5.5vw,96px) clamp(26px,3.4vw,54px) clamp(26px,3.8vw,62px);color:var(--navy);
   background:linear-gradient(160deg,#fbf9f5 0%,var(--krem) 50%,var(--krem-dokkt,#e4dfd4) 100%);box-shadow:0 40px 90px -50px rgba(1,14,19,.85);}
 .sj-postur-texti{grid-column:1;grid-row:1;}
 .sj-postur-mynd{grid-column:2;grid-row:1;}
@@ -613,7 +616,7 @@ a:hover > .hakhnappur, .hakhnappur:hover{transform:scale(1.08);}
 .sj-postur h3 span{display:block;}
 .sj-postur h3 .lett{font-weight:300;}
 .sj-postur h3 .feitt{font-weight:700;}
-.sj-postur-texti p{margin-top:16px;font-size:clamp(16px,1.3vw,19px);line-height:1.45;max-width:32ch;text-wrap:pretty;}
+.sj-postur-texti p{margin-top:16px;font-size:clamp(16px,1.35vw,20px);line-height:1.45;max-width:38ch;text-wrap:pretty;}
 .sj-postur .pilla{margin-top:clamp(22px,2.2vw,32px);padding:17px 28px;font-size:13px;border:0;cursor:pointer;}
 .sj-postur-mynd svg{display:block;width:100%;height:auto;overflow:visible;}
 /* flaggið liggur niðri og bréfið bíður; þegar bendillinn kemur á spjaldið rennur bréfið inn um lúguna og flaggið rís */
@@ -708,7 +711,7 @@ a:hover > .hakhnappur, .hakhnappur:hover{transform:scale(1.08);}
 }
 @media (max-width:980px){.artal-svid{margin-top:-40vh;}}
 @media (max-width:640px){
-  .artal-svid{margin-top:0;height:220vh;}
+  .artal-svid{margin-top:-40vh;height:220vh;}
   .artal-brot{display:block;}
   .artal-tala{font-size:min(60cqw,30vh);line-height:.78;padding:.08em 0 .06em;}
   .artal-nedri{grid-template-columns:1fr;align-items:start;gap:12px;}
@@ -834,7 +837,10 @@ a:hover > .hakhnappur, .hakhnappur:hover{transform:scale(1.08);}
 .thj-sida{padding:clamp(20px,4vw,70px) 0 clamp(30px,5vw,80px);}
 .thj-sida .hurd + .hurd{margin-top:clamp(14px,1.6vw,24px);}
 @media (min-width:981px){.hurd-tvo{grid-template-columns:repeat(2,minmax(0,1fr));}}
-.thj-yfirlit h3{font-size:clamp(30px,3vw,50px);transition:transform .6s var(--ut);}
+.thj-yfirlit h3{font-size:clamp(30px,3vw,50px);}
+/* fyrirsögnin sjálf má ekki fá transform: þá yrði hún umgjörð smellflatarins (::after) og
+   aðeins fyrirsögnin yrði smellanleg á meðan músin er yfir spjaldinu. Textinn hreyfist í staðinn. */
+.thj-hlekkur > span{display:inline-block;transition:transform .6s var(--ut);}
 .thj-yfirlit p{max-width:46ch;}
 .thj-hlekkur{color:inherit;text-decoration:none;}
 .thj-hlekkur::after{content:'';position:absolute;inset:0;z-index:1;border-radius:inherit;}
@@ -842,7 +848,7 @@ a:hover > .hakhnappur, .hakhnappur:hover{transform:scale(1.08);}
 .thj-merki span{font-family:'DM Mono',monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:999px;
   box-shadow:inset 0 0 0 1px color-mix(in srgb,currentColor 36%,transparent);}
 @media (hover:hover){
-  .thj-yfirlit:hover h3{transform:translateX(8px);}
+  .thj-yfirlit:hover .thj-hlekkur > span{transform:translateX(8px);}
   .thj-yfirlit:hover .hakhnappur{transform:scale(1.1);}
   .thj-yfirlit:hover .ormur-skaft{animation:skaft .55s var(--ut);}
   .thj-yfirlit:hover .ormur-oddur{animation:oddur .55s var(--ut);}
@@ -890,20 +896,20 @@ a:hover > .hakhnappur, .hakhnappur:hover{transform:scale(1.08);}
 /* búningar á fígúrunni í Spyrðu REYTAL glugganum (hreyfing.js): dúskurinn sveiflast,
    hreindýrsnefið glóir, perurnar blikka, vængirnir blaka og lausa sárabindið dinglar */
 .spurt-figura.i-buningi .sf-hae{display:none;}
-.spurt-figura .dusk{transform-box:fill-box;transform-origin:30% 0;animation:sf-dusk 3s ease-in-out infinite;}
+:is(.spurt-figura,.sb-fig,.sp-bidur) .dusk{transform-box:fill-box;transform-origin:30% 0;animation:sf-dusk 3s ease-in-out infinite;}
 @keyframes sf-dusk{0%,100%{transform:rotate(-5deg);}50%{transform:rotate(7deg);}}
-.spurt-figura .nef{animation:sf-nef 1.6s ease-in-out infinite;}
+:is(.spurt-figura,.sb-fig,.sp-bidur) .nef{animation:sf-nef 1.6s ease-in-out infinite;}
 @keyframes sf-nef{0%,100%{opacity:1;}50%{opacity:.55;}}
-.spurt-figura .pera{animation:sf-pera 1.2s steps(1) infinite;}
-.spurt-figura .pera:nth-child(2n){animation-delay:-.6s;}
-.spurt-figura .pera:nth-child(3n){animation-delay:-.3s;}
+:is(.spurt-figura,.sb-fig,.sp-bidur) .pera{animation:sf-pera 1.2s steps(1) infinite;}
+:is(.spurt-figura,.sb-fig,.sp-bidur) .pera:nth-child(2n){animation-delay:-.6s;}
+:is(.spurt-figura,.sb-fig,.sp-bidur) .pera:nth-child(3n){animation-delay:-.3s;}
 @keyframes sf-pera{0%{opacity:1;}50%{opacity:.35;}}
-.spurt-figura .vaengur{transform-box:fill-box;transform-origin:100% 40%;animation:sf-blak 1.5s ease-in-out infinite;}
-.spurt-figura .vaengur.h{transform-origin:0% 40%;animation-delay:-.75s;}
+:is(.spurt-figura,.sb-fig,.sp-bidur) .vaengur{transform-box:fill-box;transform-origin:100% 40%;animation:sf-blak 1.5s ease-in-out infinite;}
+:is(.spurt-figura,.sb-fig,.sp-bidur) .vaengur.h{transform-origin:0% 40%;animation-delay:-.75s;}
 @keyframes sf-blak{0%,100%{transform:rotate(0);}50%{transform:rotate(-16deg);}}
-.spurt-figura .lausbindi{transform-box:fill-box;transform-origin:50% 0;animation:sf-dingl 2.8s ease-in-out infinite;}
+:is(.spurt-figura,.sb-fig,.sp-bidur) .lausbindi{transform-box:fill-box;transform-origin:50% 0;animation:sf-dingl 2.8s ease-in-out infinite;}
 @keyframes sf-dingl{0%,100%{transform:rotate(-6deg);}50%{transform:rotate(9deg);}}
-@media (prefers-reduced-motion:reduce){.spurt-figura .dusk,.spurt-figura .nef,.spurt-figura .pera,.spurt-figura .vaengur,.spurt-figura .lausbindi{animation:none;}}
+@media (prefers-reduced-motion:reduce){:is(.spurt-figura,.sb-fig,.sp-bidur) .dusk,:is(.spurt-figura,.sb-fig,.sp-bidur) .nef,:is(.spurt-figura,.sb-fig,.sp-bidur) .pera,:is(.spurt-figura,.sb-fig,.sp-bidur) .vaengur,:is(.spurt-figura,.sb-fig,.sp-bidur) .lausbindi{animation:none;}}
 
 /* spurnarstikan flýtur neðst á skjánum á forsíðunni: hún birtist fyrst þegar Orkureitskaflinn
    kemur inn (.synd-stika úr hreyfing.js) og fylgir svo skruninu niður síðuna */
@@ -947,15 +953,14 @@ a:hover > .hakhnappur, .hakhnappur:hover{transform:scale(1.08);}
 .skipti.a .sk-baugur circle{animation:sk-draga .8s var(--inn-ut) .04s both;}
 @keyframes sk-draga{to{stroke-dashoffset:0;}}
 
-/* stafahringir: fjórir hringir af REYTAL sem snúast hver á móti öðrum */
-.sk-hringir{position:absolute;left:50%;top:50%;width:135vmin;aspect-ratio:1;translate:-50% -50%;}
+/* stafahringir: þrír heilir hringir af REYTAL, með stöfunum úr merkinu, sem snúast hver á móti öðrum */
+.sk-hringir{position:absolute;left:50%;top:50%;width:min(94vmin,900px);aspect-ratio:1;translate:-50% -50%;}
 .sk-hringur{position:absolute;inset:0;opacity:0;}
 .skipti.a .sk-hringur{animation:sk-hringur-inn .8s var(--ut) calc(.06s + var(--n) * 55ms) both;}
 @keyframes sk-hringur-inn{from{opacity:0;rotate:calc(var(--att) * 34deg);scale:calc(1 + var(--att) * .12);}to{opacity:var(--o);}}
-.sk-hringur svg{display:block;width:100%;height:100%;fill:currentColor;font-family:'DM Sans',sans-serif;font-weight:300;text-anchor:middle;
+.sk-hringur svg{display:block;width:100%;height:100%;fill:currentColor;overflow:visible;
   animation:sk-snua var(--s) linear infinite;}
 @keyframes sk-snua{to{rotate:calc(var(--att) * 360deg);}}
-@media (max-aspect-ratio:1/1){.sk-hringir{width:165vmin;}}
 
 /* orðaraðir: breiða merkið í röðum sem skríða í sitt hvora áttina, í sama halla og fóturinn */
 .sk-radir{position:absolute;inset:-25%;display:flex;flex-direction:column;justify-content:center;gap:2.6vh;rotate:-8deg;}
@@ -965,3 +970,35 @@ a:hover > .hakhnappur, .hakhnappur:hover{transform:scale(1.08);}
 .sk-rod i{display:block;height:100%;width:calc(100% + var(--h) * 6.206);background:var(--mynd) 0 0/auto 100% repeat-x;animation:sk-skrid var(--s) linear infinite;}
 .sk-rod.ofugt i{animation-direction:reverse;}
 @keyframes sk-skrid{to{transform:translateX(calc(var(--h) * -6.206));}}
+
+/* ─── SÍMAR OG SNERTITÆKI: léttari teikning svo skrunið hökti ekki ───────
+   Kornasían, ljósblettir á hreyfingu og móðusíur sem fylgja skruninu kosta mest
+   í símum. Hér hreyfist því aðeins gagnsæi og færsla, sem skjákortið sér um.
+   Sama skilyrði er í hreyfing.js (breytan simi). */
+@media (max-width:640px),(hover:none) and (pointer:coarse){
+  .sky,.korn,.ljosblettur{display:none;}
+  /* ljósblettirnir þrír bakaðir í kyrran bakgrunn */
+  .bakgrunnur{background:
+    radial-gradient(90vmax 70vmax at 0% 0%,rgba(29,111,138,.36) 0%,rgba(29,111,138,0) 62%),
+    radial-gradient(80vmax 60vmax at 105% 42%,rgba(76,124,147,.24) 0%,rgba(76,124,147,0) 62%),
+    radial-gradient(70vmax 50vmax at 45% 108%,rgba(111,122,92,.18) 0%,rgba(111,122,92,0) 60%),
+    radial-gradient(120% 90% at 85% 10%,#0f5068 0%,var(--djup) 55%,#041f28 100%);}
+  /* efri og neðri brún renna saman við lit vafrastikanna í síma (áður sást skörp lína) */
+  .bakgrunnur::after{content:'';position:absolute;inset:0;
+    background:linear-gradient(var(--djup) 0,rgba(6,44,56,0) 96px,rgba(6,44,56,0) calc(100% - 96px),var(--djup) 100%);}
+  .risamerki{filter:none;--f:0;opacity:calc(1 - var(--b) * .55);will-change:opacity;}
+  .risi .ytri{filter:none;}
+  .risi .inn{animation-name:inn-moda-lett;}
+  .kemur{animation-name:kemur-lett;}
+  .sest{filter:none;will-change:opacity,transform;}
+  .hetja-innra{will-change:transform,opacity;}
+  .synd{filter:none;}
+  .spurnarstika,.spurnarstika-fost{backdrop-filter:none;-webkit-backdrop-filter:none;}
+  .spurnarstika-fost{background:rgba(8,48,61,.94);}
+}
+@keyframes inn-moda-lett{from{opacity:0;transform:translateX(.35em);}to{opacity:1;transform:none;}}
+@keyframes kemur-lett{from{opacity:0;transform:translateY(10px);}}
+/* skrunörin situr ofan við vafrastikuna í síma (100lvh nær niður fyrir hana) */
+@supports (height:100svh){
+  @media (max-width:640px){.skrunor{bottom:calc(100lvh - 100svh + 18px);}}
+}

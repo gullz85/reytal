@@ -240,6 +240,13 @@
       '<ellipse cx="62" cy="62" rx="6" ry="3.5" transform="rotate(-32 62 62)" fill="#fff" opacity=".85"/>' +
       '<g class="hf"><g class="au"><ellipse cx="84" cy="104" rx="8" ry="13" fill="#0B0C0D"/><ellipse cx="118" cy="104" rx="8" ry="13" fill="#0B0C0D"/>' +
       '<ellipse cx="86" cy="98" rx="2.4" ry="3.4" fill="#fff" opacity=".85"/><ellipse cx="120" cy="98" rx="2.4" ry="3.4" fill="#fff" opacity=".85"/></g></g></g></svg>';
+    // Sami búningur og fígúran í spjallinu fékk (jól, hrekkjavaka); hreyfing.js velur hann.
+    var bun = window.reytalBuningur, lk = fig.querySelector(".lk");
+    if (bun && lk) {
+      if (bun.bak) lk.insertAdjacentHTML("afterbegin", bun.bak);
+      if (bun.klipp) lk.insertAdjacentHTML("beforeend", '<clipPath id="sbc"><path d="' + bun.d + '"/></clipPath><g clip-path="url(#sbc)">' + bun.klipp + "</g>");
+      if (bun.fram) lk.insertAdjacentHTML("beforeend", bun.fram);
+    }
     body.appendChild(fig);
     var horf = fig.querySelector(".hf");
     root.addEventListener("pointermove", function (e) {
