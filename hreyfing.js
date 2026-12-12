@@ -519,52 +519,29 @@
       });
       return kassi;
     }
-    /* póstkassinn: spurningin skilin eftir hjá teyminu, fer í sama innhólf og sambandsformið */
-    var POSTKASSI = '<svg viewBox="0 0 240 250" aria-hidden="true"><defs>' +
+    /* póstkassinn: ljóst spjald undir svarinu með hnappi sem opnar sambandsformið */
+    var POSTKASSI = '<svg viewBox="0 0 250 244" aria-hidden="true"><defs>' +
       '<linearGradient id="pk1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f6d85"/><stop offset="1" stop-color="#0D4659"/></linearGradient>' +
-      '<linearGradient id="pk2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9dbe6"/><stop offset="1" stop-color="#7fb0c2"/></linearGradient></defs>' +
-      '<rect x="138" y="158" width="24" height="92" rx="6" fill="#08394a"/>' +
+      '<linearGradient id="pk2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c3e0ea"/><stop offset="1" stop-color="#84b4c6"/></linearGradient></defs>' +
+      '<ellipse cx="150" cy="234" rx="74" ry="8" fill="#0D4659" opacity=".13"/>' +
+      '<rect x="138" y="150" width="24" height="84" rx="6" fill="#08394a"/>' +
       '<path d="M74 52h96a48 48 0 0 1 48 48v70H74z" fill="url(#pk1)"/>' +
-      '<g class="pk-flagg"><rect x="186" y="34" width="11" height="96" rx="5.500" fill="#E07A45"/><rect x="194" y="34" width="34" height="24" rx="5" fill="#E07A45"/></g>' +
+      '<g class="pk-flagg"><rect x="145" y="54" width="10" height="69" rx="5" fill="#E07A45"/><rect x="153" y="54" width="32" height="22" rx="5" fill="#E07A45"/><circle cx="150" cy="118" r="7.500" fill="#c9632f"/></g>' +
       '<path d="M22 170v-70a48 48 0 0 1 96 0v70z" fill="url(#pk2)"/>' +
       '<text x="70" y="104" text-anchor="middle" font-family="DM Sans,sans-serif" font-weight="300" font-size="38" fill="#0D4659">8</text>' +
       '<rect x="42" y="124" width="56" height="9" rx="4.500" fill="#0D4659"/>' +
-      '<g class="pk-bref"><rect x="6" y="176" width="62" height="40" rx="6" fill="#fff"/><path d="M14 186l23 15 23-15" fill="none" stroke="#0D4659" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g></svg>';
-    function postkassi(efni, spurning) {
-      var kassi = nytt("form", "sj sj-postur"); kassi.noValidate = true;
-      var texti = nytt("div", "sj-postur-texti"), h = nytt("h3");
-      h.appendChild(nytt("span", "lett", "Skildu spurninguna")); h.appendChild(nytt("span", "feitt", "eftir hjá okkur"));
-      texti.appendChild(h); texti.appendChild(nytt("p", null, "Segðu okkur hvað þig vantar og við svörum þér, yfirleitt samdægurs."));
-      var reitir = nytt("div", "sj-postur-reitir");
-      function reitur2(tag, teg, stadg, auto) {
-        var r = nytt(tag); if (teg) r.type = teg; r.placeholder = stadg; r.setAttribute("aria-label", stadg); if (auto) r.autocomplete = auto; r.required = true; reitir.appendChild(r); return r;
-      }
-      var nafn = reitur2("input", "text", "Nafnið þitt", "name"), post = reitur2("input", "email", "Netfangið þitt", "email"), skilabod = reitur2("textarea", null, "Hvað viltu vita?");
-      skilabod.rows = 3; skilabod.value = spurning || "";
-      var gildra = nytt("input", "sj-gildra"); gildra.type = "text"; gildra.tabIndex = -1; gildra.autocomplete = "off"; gildra.setAttribute("aria-hidden", "true"); reitir.appendChild(gildra);
-      var nedst = nytt("div", "sj-postur-nedst"), takki = nytt("button", "pilla pilla-dokk"), villa = nytt("p", "sj-postur-villa");
-      takki.type = "submit"; takki.appendChild(nytt("span", null, "Senda")); villa.setAttribute("role", "alert");
-      nedst.appendChild(takki); nedst.appendChild(villa); reitir.appendChild(nedst);
-      var teikning = nytt("div", "sj-postur-mynd"); teikning.innerHTML = POSTKASSI;
-      kassi.appendChild(texti); kassi.appendChild(reitir); kassi.appendChild(teikning);
-      kassi.addEventListener("submit", function (e) {
-        e.preventDefault(); villa.textContent = "";
-        if (!nafn.value.trim() || !skilabod.value.trim() || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(post.value.trim())) { villa.textContent = "Fylltu út nafn, gilt netfang og skilaboð."; return; }
-        takki.disabled = true; takki.firstChild.textContent = "Sendi…";
-        fetch("https://wisdom.reytal.is/api/public/lead", { method: "POST", headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ name: nafn.value.trim(), email: post.value.trim(), phone: "", message: skilabod.value.trim(), topics: efni ? [efni] : [], domain: "", website: gildra.value }) })
-          .then(function (r) { return r.json(); })
-          .then(function (j) {
-            if (!j || !j.ok) throw { fra: (j && j.error) || "" };
-            if (typeof gtag === "function") gtag("event", "samband_sent");
-            kassi.classList.add("sent"); h.firstChild.textContent = "Takk, " + nafn.value.trim().split(" ")[0] + "."; h.lastChild.textContent = "Þetta er komið til okkar";
-            texti.querySelector("p").textContent = "Þú heyrir í okkur innan skamms.";
-          })
-          .catch(function (er) {
-            takki.disabled = false; takki.firstChild.textContent = "Senda";
-            villa.textContent = (er && er.fra) || ("Við náðum ekki sambandi. Reyndu aftur eða sendu línu á hallo@reytal.is." + (AFLIFANDI ? "" : " Sending virkar aðeins á reytal.is."));
-          });
+      '<g class="pk-bref"><rect x="6" y="180" width="66" height="44" rx="7" fill="#fff"/><path d="M15 191l24 15 24-15" fill="none" stroke="#0D4659" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g></svg>';
+    function postkassi(efni) {
+      var kassi = nytt("div", "sj sj-postur"), texti = nytt("div", "sj-postur-texti"), h = nytt("h3");
+      h.appendChild(nytt("span", "lett", "Sendu okkur línu")); h.appendChild(nytt("span", "feitt", "og við höfum samband"));
+      texti.appendChild(h); texti.appendChild(nytt("p", null, "Segðu okkur í stuttu máli hvað þig vantar. Það tekur innan við mínútu."));
+      var takki = nytt("button", "pilla pilla-dokk"); takki.type = "button"; takki.appendChild(nytt("span", null, "Hafa samband"));
+      takki.addEventListener("click", function () {
+        if (window.reytalSamband) window.reytalSamband.open(efni || undefined); else location.href = "mailto:hallo@reytal.is";
       });
+      texti.appendChild(takki);
+      var teikning = nytt("div", "sj-postur-mynd"); teikning.innerHTML = POSTKASSI;
+      kassi.appendChild(texti); kassi.appendChild(teikning);
       return kassi;
     }
 
@@ -668,7 +645,7 @@
           if (teg === "verkefni") { var lyklar = gildi.split(",").map(function (k) { return k.trim(); }).filter(function (k) { return VERK[k]; }); if (lyklar.length) sk = verkefnaspjald(lyklar); else if (/uttekt/.test(gildi)) sk = uttektarspjald(); }
           else if (teg === "teymi") sk = teymisspjald();
           else if (teg === "uttekt") sk = uttektarspjald();
-          else if (teg === "samband") { var pk = postkassi(gildi, texti); lota.appendChild(pk); }
+          else if (teg === "samband") { lota.appendChild(postkassi(gildi)); }
           if (sk) { sk.style.setProperty("--n", hlid.children.length); hlid.appendChild(sk); }
         }
         if (loka && g.hreint && navigator.clipboard) {

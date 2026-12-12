@@ -603,35 +603,26 @@ a:hover > .hakhnappur, .hakhnappur:hover{transform:scale(1.08);}
 .sj-lina input::placeholder{color:rgba(243,240,234,.55);}
 .sj-lina .sj-or{background:var(--krem);color:var(--navy);}
 
-/* póstkassinn: ljóst spjald undir svarinu */
-.sj-postur{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr) clamp(140px,16vw,220px);align-items:center;gap:clamp(22px,3.4vw,56px);
-  margin-top:clamp(30px,4vw,56px);padding:clamp(24px,3.2vw,52px);color:var(--navy);
+/* póstkassinn: ljóst spjald undir svarinu með hnappi í sambandsformið */
+.sj-postur{position:relative;display:grid;grid-template-columns:minmax(0,1fr) clamp(170px,21vw,290px);align-items:center;gap:clamp(20px,4vw,72px);
+  max-width:900px;margin-top:clamp(30px,4vw,56px);padding:clamp(26px,3.4vw,54px) clamp(26px,3.8vw,62px);color:var(--navy);
   background:linear-gradient(160deg,#fbf9f5 0%,var(--krem) 50%,var(--krem-dokkt,#e4dfd4) 100%);box-shadow:0 40px 90px -50px rgba(1,14,19,.85);}
-.sj-postur h3{font-size:clamp(28px,3vw,48px);line-height:1.04;letter-spacing:-.03em;font-weight:inherit;}
+.sj-postur-texti{grid-column:1;grid-row:1;}
+.sj-postur-mynd{grid-column:2;grid-row:1;}
+.sj-postur h3{font-size:clamp(30px,3.3vw,52px);line-height:1.03;letter-spacing:-.03em;font-weight:inherit;}
 .sj-postur h3 span{display:block;}
 .sj-postur h3 .lett{font-weight:300;}
 .sj-postur h3 .feitt{font-weight:700;}
-.sj-postur-texti p{margin-top:16px;font-size:clamp(16px,1.3vw,19px);line-height:1.45;max-width:26ch;}
-.sj-postur-reitir{display:grid;gap:10px;}
-.sj-postur-reitir input,.sj-postur-reitir textarea{width:100%;border:0;outline:0;font:inherit;font-size:17px;color:var(--navy);background:rgba(255,255,255,.55);
-  box-shadow:inset 0 0 0 1px rgba(13,70,89,.3);border-radius:999px;height:56px;padding:0 24px;transition:box-shadow var(--t3),background var(--t3);}
-.sj-postur-reitir textarea{height:auto;min-height:104px;border-radius:24px;padding:16px 24px;resize:none;line-height:1.45;}
-.sj-postur-reitir input::placeholder,.sj-postur-reitir textarea::placeholder{color:rgba(13,70,89,.6);font-weight:500;}
-.sj-postur-reitir input:focus,.sj-postur-reitir textarea:focus{background:#fff;box-shadow:inset 0 0 0 1.5px var(--navy),0 0 0 5px rgba(13,70,89,.1);}
-.sj-postur-reitir .sj-gildra{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;}
-.sj-postur-nedst{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;margin-top:6px;}
-.sj-postur-nedst .pilla{border:0;cursor:pointer;}
-.sj-postur-nedst .pilla:disabled{opacity:.5;}
-.sj-postur-villa{flex:1 1 200px;font-size:14.5px;line-height:1.4;color:#8a2b2b;}
-.sj-postur-villa:empty{display:none;}
+.sj-postur-texti p{margin-top:16px;font-size:clamp(16px,1.3vw,19px);line-height:1.45;max-width:32ch;text-wrap:pretty;}
+.sj-postur .pilla{margin-top:clamp(22px,2.2vw,32px);padding:17px 28px;font-size:13px;border:0;cursor:pointer;}
 .sj-postur-mynd svg{display:block;width:100%;height:auto;overflow:visible;}
-/* flaggið liggur niðri þar til bréfið er farið; þá rís það og bréfið rennur inn um lúguna */
-.pk-flagg{transform-box:fill-box;transform-origin:5.500px 100%;transform:rotate(88deg);transition:transform .9s var(--skot) .35s;}
-.pk-bref{transform-box:fill-box;transform-origin:50% 50%;transform:rotate(-7deg);transition:transform .7s var(--inn-ut),opacity .3s ease .45s;animation:pk-vagg 3.2s ease-in-out infinite;}
-@keyframes pk-vagg{50%{transform:rotate(-3deg) translateY(-4px);}}
-.sj-postur.sent .pk-flagg{transform:none;}
-.sj-postur.sent .pk-bref{animation:none;transform:translate(32px,-72px) rotate(0) scale(.7);opacity:0;}
-.sj-postur.sent .sj-postur-reitir{opacity:.45;pointer-events:none;}
+/* flaggið liggur niðri og bréfið bíður; þegar bendillinn kemur á spjaldið rennur bréfið inn um lúguna og flaggið rís */
+.pk-flagg{transform-origin:150px 118px;transform:rotate(90deg);transition:transform .8s var(--skot) .2s;}
+.pk-bref{transform-origin:39px 202px;filter:drop-shadow(0 8px 10px rgba(13,70,89,.22));animation:pk-vagg 3.2s ease-in-out infinite;transition:opacity .25s ease .3s;}
+@keyframes pk-vagg{0%,100%{transform:rotate(-7deg);}50%{transform:rotate(-3deg) translateY(-5px);}}
+@keyframes pk-inn{to{transform:translate(31px,-74px) rotate(0) scale(.72);}}
+.sj-postur:hover .pk-flagg,.sj-postur:focus-within .pk-flagg{transform:none;}
+.sj-postur:hover .pk-bref,.sj-postur:focus-within .pk-bref{animation:pk-inn .55s var(--inn-ut) forwards;opacity:0;}
 
 /* stikan sýnir ferning á meðan svar er í vinnslu (smellur stöðvar) */
 .spurt-stika.svarar .spurt-senda svg{display:none;}
@@ -640,8 +631,11 @@ a:hover > .hakhnappur, .hakhnappur:hover{transform:scale(1.08);}
 @media (max-width:900px){
   .sp-grind{grid-template-columns:minmax(0,1fr);gap:28px;}
   .sp-hlid{position:static;}
+}
+@media (max-width:560px){
   .sj-postur{grid-template-columns:minmax(0,1fr);}
-  .sj-postur-mynd{order:-1;width:120px;}
+  .sj-postur-texti,.sj-postur-mynd{grid-column:1;grid-row:auto;}
+  .sj-postur-mynd{order:-1;width:132px;}
   .sj-postur-texti p{max-width:none;}
 }
 @media (prefers-reduced-motion:reduce){.sp-bidur *,.pk-bref,.sj{animation:none !important;}}
