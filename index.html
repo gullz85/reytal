@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <script>/* REYTAL 8-bit: ræsing */try{if(localStorage.getItem("r8-hamur")==="8bit"&&!/[?&]r8=af/.test(location.search)&&!(matchMedia("(pointer:coarse)").matches&&Math.min(screen.width,screen.height)<600))document.documentElement.classList.add("r8-raesing")}catch(e){}</script>
 <style>html{background:#062C38}html.r8-raesing body{visibility:hidden}html.r8-raesing{background:#000}</style>
+<script>/* jólakveðja: 1. des til 6. jan, einu sinni í lotu; ?jolakvedja=1 sýnir hana alltaf */try{var jd=new Date(),jm=jd.getMonth(),jh=document.documentElement;if((/[?&]jolakvedja=(1|halda)/.test(location.search)||((jm===11||(jm===0&&jd.getDate()<=6))&&!sessionStorage.getItem("reytal-jolakvedja")))&&!jh.classList.contains("r8-raesing")&&!matchMedia("(prefers-reduced-motion:reduce)").matches)jh.classList.add("jk")}catch(e){}</script>
+<style>html.jk{overflow:hidden}html.jk body::before{content:"";position:fixed;inset:0;z-index:9999;background:#062C38}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Vefþróun og stafrænar lausnir - REYTAL</title>
 <meta name="description" content="REYTAL hannar og þróar vefi, netverslanir og stafrænar lausnir fyrir fyrirtæki. Sterk tækni, góð upplifun og lausnir sem skila árangri.">
@@ -34,7 +36,7 @@
   gtag('js', new Date());
   gtag('config', 'G-KZYV12RDN2');
 </script>
-<link rel="stylesheet" href="/stilar.css?v=1214a">
+<link rel="stylesheet" href="/stilar.css?v=1214c">
 </head>
 <body>
 
@@ -347,8 +349,9 @@
   </div>
 </div>
 
-<script src="/hreyfing.js?v=1214a" defer></script>
-<script src="/hafa-samband.js?v=1214a" defer></script>
+<script src="/jolakvedja.js?v=1214c" defer></script>
+<script src="/hreyfing.js?v=1214c" defer></script>
+<script src="/hafa-samband.js?v=1214c" defer></script>
 <script type="module" src="/8bit/10/trigger.js"></script>
 </body>
 </html>
