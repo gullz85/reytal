@@ -350,9 +350,17 @@ span.hakhnappur{pointer-events:none;}
           mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);}
 .vinir-rod{display:flex;width:max-content;animation:band 60s linear infinite;}
 .vinir-band:hover .vinir-rod{animation-play-state:paused;}
-.vinir-rod img{height:34px;width:auto;max-width:150px;object-fit:contain;margin:0 clamp(28px,3.4vw,56px);
-  filter:brightness(0) invert(1);opacity:.62;transition:opacity var(--t3);}
-.vinir-rod img:hover{opacity:1;}
+.vinir-band{padding:18px 0 22px;margin-top:12px;}
+.vinur{display:block;flex:none;padding:10px clamp(28px,3.4vw,56px);margin:-10px 0;}
+.vinir-rod img{display:block;height:34px;width:auto;max-width:150px;object-fit:contain;
+  filter:brightness(0) invert(1) drop-shadow(0 0 0 rgba(76,124,147,0)) drop-shadow(0 0 0 rgba(58,95,112,0));opacity:.62;
+  transition:opacity var(--t3),transform .7s var(--skot),filter .5s var(--ut);}
+/* músin yfir: merkið lyftist og fær sama stallaskugga og stóru REYTAL stafirnir */
+@media (hover:hover) and (pointer:fine){
+  .vinur:hover img{opacity:1;transform:translateY(-7px);
+    filter:brightness(0) invert(1) drop-shadow(2px 4px 0 #4C7C93) drop-shadow(2px 4px 0 #3A5F70);
+    transition:opacity var(--t3),transform .45s var(--skot),filter .35s var(--ut);}
+}
 @keyframes band{to{transform:translateX(-50%);}}
 
 /* ─── TEYMIÐ ─────────────────────────────────────────────────────────── */

@@ -291,7 +291,7 @@
   if (rod) {
     var logo = ["arnarlax", "verkis", "olis", "sjova", "olgerdin", "safir", "klasi", "nox", "samgongustofa", "stolpi",
                 "kjarkur", "thjodkirkjan", "lbhi", "regla", "vefold", "ki", "vikingheli"];
-    var html = logo.map(function (n) { return '<img src="/logo-' + n + '.svg" alt="" loading="lazy">'; }).join("");
+    var html = logo.map(function (n) { return '<span class="vinur"><img src="/logo-' + n + '.svg" alt="" loading="lazy"></span>'; }).join("");
     rod.innerHTML = html + html;
     rod.setAttribute("aria-hidden", "true");
   }
