@@ -6,9 +6,9 @@
   var LOGO = {"Orkureiturinn":"logo-safir.svg","Regla":"logo-regla.svg","Kirkjan":"logo-thjodkirkjan.svg","LBHÍ":"logo-lbhi.svg","Verkís":"logo-verkis.svg",
     "Klasi":"logo-klasi.svg","Stólpi Gámar":"logo-stolpi.svg","Kjarkur endurhæfing":"logo-kjarkur.svg","Nox Medical":"logo-nox.svg",
     "Takk":"logo-takk.svg","Sigur Rós":"logo-sigurros.svg","Óskaskrín":"logo-oskaskrin.svg","March Forward 2025":"logo-unwomen.svg",
-    "Skjáhætta":"logo-skjahaetta.svg","Veföld":"logo-vefold.svg","FLE":"logo-fle.png","Million Dollar Facial":"logo-mdf.png","Mótum framtíðina saman":"logo-ki.svg","Viking Heliskiing":"logo-vikingheli.svg","Aurora Seafood":"logo-aurora-hreyfdur.svg?v=2","Hotel Lotus":"logo-lotus.svg","Líttupp":"logo-littupp.png","Arnarlax":"logo-arnarlax.svg","Colas":"logo-colas.svg"};
+    "Skjáhætta":"logo-skjahaetta.svg","Veföld":"logo-vefold.svg","FLE":"logo-fle.png","Million Dollar Facial":"logo-mdf.png","Mótum framtíðina saman":"logo-ki.svg","Viking Heliskiing":"logo-vikingheli.svg","Aurora Seafood":"logo-aurora-hreyfdur.svg?v=2","Hotel Lotus":"logo-lotus.svg","Líttupp":"logo-littupp.png","Arnarlax":"logo-arnarlax.svg","Colas":"logo-colas.svg","Holuleikurinn":"logo-holuleikur.svg"};
   // lógó sem halda eigin litum (merki í hring o.þ.h.) og undirtexti þar sem lógóið segir ekki nafn verkefnisins
-  var LITAD = {};
+  var LITAD = {"Holuleikurinn":1};
   // lógó sem haldast við hover og lyftast upp ofan á myndefninu (eins og í haus viðskiptavinarins)
   var LYFTA = {"Aurora Seafood":1};
   // hreyfð lógó (Lottie af vefjum viðskiptavinanna). ord = lógóið án þess hluta sem hreyfist,
@@ -22,11 +22,13 @@
   var MYND = {"Orkureiturinn":"orkureiturinn-kort.mp4","Verkís":"verkis-web.mp4","Líttupp":"littupp-web.mp4","Skjáhætta":"skjahaetta-web.mp4",
     "March Forward 2025":"march-forward-web.mp4","Kirkjan":"verk-kirkjan.jpg","Klasi":"verk-klasi.jpg","LBHÍ":"verk-lbhi.jpg",
     "Óskaskrín":"verk-oskaskrin.jpg","Sigur Rós":"verk-sigurros.jpg","Takk":"verk-takk.jpg","Kjarkur endurhæfing":"verk-kjarkur.jpg",
-    "Regla":"verk-regla-pos.jpg","Stólpi Gámar":"verk-stolpi.jpg","Arnarlax":"arnarlax-web.mp4?v=2","Colas":"verk-colas.jpg","Veföld":"#rist","FLE":"fle-web.mp4","Million Dollar Facial":"mdf-web.mp4","Mótum framtíðina saman":"verk-ki.jpg","Viking Heliskiing":"viking-heli-web.mp4","Aurora Seafood":"aurora-web.mp4","Hotel Lotus":"verk-lotus.jpg"};
+    "Regla":"verk-regla-pos.jpg","Stólpi Gámar":"verk-stolpi.jpg","Arnarlax":"arnarlax-web.mp4?v=2","Colas":"verk-colas.jpg","Veföld":"#rist","FLE":"fle-web.mp4","Million Dollar Facial":"mdf-web.mp4","Mótum framtíðina saman":"verk-ki.jpg","Viking Heliskiing":"viking-heli-web.mp4","Aurora Seafood":"aurora-web.mp4","Hotel Lotus":"verk-lotus.jpg","Holuleikurinn":"holuleikur-web.mp4"};
   // [nafn, hlutfall, tegund]: m = mynd/myndband, s = svart lógóspjald, k = kremað, b = navy (blátt)
   // [nafn, hlutfall, tegund]: m = myndband sem fyllir spjaldið, s/k/b = svart/kremað/navy lógóspjald.
   // Lógóspjöld með skjáskoti sýna vefinn í litlum vafraglugga við hover.
+  // fjórði reiturinn festir spjald efst í tilteknum dálki (0, 1 eða 2); hin raðast áfram eins og áður
   var VALIN = [
+    ["Holuleikurinn","4/5","s",0],
     ["Orkureiturinn","4/5","s"], ["Kirkjan","1/1","k"], ["Verkís","3/4","b"],
     ["LBHÍ","4/5","s"], ["Sigur Rós","4/5","s"], ["Líttupp","3/4","b"],
     ["FLE","5/4","b"], ["Nox Medical","1/1","s"], ["Skjáhætta","4/5","k"],
@@ -60,13 +62,14 @@
     "Mótum framtíðina saman":"Tillögur Kennarasambands Íslands í menntamálum. Hönnun og forritun.",
     "Viking Heliskiing":"Hönnun, vefþróun og leitarvélabestun.",
     "Aurora Seafood":"Villt íslensk sæbjúgu úr Norður-Atlantshafi. Hönnun, forritun og leitarvélabestun.",
-    "Hotel Lotus":"Fjölskyldurekið hótel í Reykjavík. Hönnun, forritun og leitarvélabestun."
+    "Hotel Lotus":"Fjölskyldurekið hótel í Reykjavík. Hönnun, forritun og leitarvélabestun.",
+    "Holuleikurinn":"Vefleikur fyrir ¡Hola! herferð Colas. Hönnun og forritun."
   };
   var litir = ['#C46A78','#D9A04A','#E07A45','#8FA36A','#6E9FB8','#BEBFA6'], fyrri = '', fyrri2 = '';
   function einn(utan){ var v = litir.filter(function(l){ return utan.indexOf(l) < 0; }); return v[Math.floor(Math.random() * v.length)]; }
   var radir = Array.prototype.slice.call(gogn.content.querySelectorAll(".work-row"));
   // verkefni sem eru ekki (enn) á verkefnalistanum en eiga heima í ristinni
-  var AUKA = [["Arnarlax","https://arnarlax.is",["Vefþróun"]]];
+  var AUKA = [["Arnarlax","https://arnarlax.is",["Vefþróun"]], ["Holuleikurinn","https://holuleikur.is",["Hönnun","Forritun"]]];
   AUKA.forEach(function(x){
     var el = document.createElement("a"); el.className = "work-row"; el.setAttribute("href", x[1]);
     el.innerHTML = "<h3>" + x[0] + "</h3>" + x[2].map(function(t){ return '<span class="work-tag">' + t + "</span>"; }).join("");
@@ -74,6 +77,7 @@
   });
   var nafnRadar = function(r){ return (r.querySelector("h3").childNodes[0].textContent || "").trim(); };
   var valinNofn = VALIN.map(function(v){ return v[0]; });
+  var fremst = VALIN.filter(function(v){ return v.length > 3; }).length;
   var dalkur = dalkar.querySelectorAll(".vg-dalkur");
   VALIN.forEach(function(v, i){
     var r = radir.filter(function(x){ return nafnRadar(x) === v[0]; })[0];
@@ -132,7 +136,7 @@
     }
     a.addEventListener("pointerenter", function(){ var vd = a.querySelector("video"); if (vd) vd.play().catch(function(){}); });
     a.addEventListener("pointerleave", function(){ var vd = a.querySelector(".logo video"); if (a.classList.contains("logo") && vd) vd.pause(); });
-    dalkur[i % 3].appendChild(a);
+    if (v.length > 3) dalkur[v[3]].insertBefore(a, dalkur[v[3]].firstChild); else dalkur[(i - fremst) % 3].appendChild(a);
   });
   // myndbönd á myndaspjöldum spilast hljóðlaust þegar þau sjást (fyrsti rammi er oft svartur)
   if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion:reduce)").matches) {

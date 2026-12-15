@@ -113,6 +113,7 @@
 .vg-kort.logo:hover .vg-merkjahopur{transform:scale(1.06);}
 .vg-kort.logo.medmynd:hover .vg-merkjahopur{opacity:0;}
 .vg-logo.litad{filter:none !important;width:38%;max-height:none;}
+.vg-logo.litad[src*="logo-holuleikur"]{width:54%;}
 .vg-undir{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;opacity:.7;}
 .vg-kort.krem .vg-undir{color:var(--black);}
 .vg-kort.svart .vg-undir,.vg-kort.blar .vg-undir{color:var(--cream);}
