@@ -21,7 +21,7 @@ body{font-family:Inter,"Helvetica Neue",Arial,sans-serif;color:var(--krem);-webk
 .kvedja{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:4vh 5vw}
 .grind{display:flex;align-items:center;justify-content:center;gap:clamp(24px,5vw,90px);width:100%;max-width:1400px}
 .tre{position:relative;flex:none;height:min(72vh,640px);aspect-ratio:400/510}
-.tre canvas,.tre svg{position:absolute;inset:0;width:100%;height:100%}
+.tre canvas,.tre svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .ljomi{opacity:0;transition:opacity 1.6s ease var(--stjarna)}
 .stjarna{fill:var(--gull);stroke:var(--gull);stroke-width:1.2;stroke-linejoin:round;fill-opacity:0;stroke-dasharray:1;stroke-dashoffset:1;
   transition:stroke-dashoffset .7s ease var(--stjarna),fill-opacity .6s ease calc(var(--stjarna) + .5s)}
