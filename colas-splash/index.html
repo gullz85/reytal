@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="is">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0e1014">
+<title>Gleðileg jól | Colas Ísland</title>
+<!-- Tillaga REYTAL að jólakveðju fyrir Colas Ísland (leynislóð, ekki í leitarvélum).
+     „Vegurinn heim“: vetrarnótt, vegur teiknast að húsi með ljós í glugga, gulu miðlínurnar
+     málast ein af annarri, afturljós aka heim og kveðjan birtist. Gulur Colas litur #FFEC00. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;700;900&display=block">
+<style>
+:root{--gulur:#ffec00;--hvitt:#f4f2ec;--nott:#0e1014;--inn:cubic-bezier(.22,.61,.24,1);--skot:cubic-bezier(.3,1.5,.5,1)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--nott)}
+body{font-family:Figtree,"Helvetica Neue",Arial,sans-serif;color:var(--hvitt);-webkit-font-smoothing:antialiased}
+.svid{position:fixed;inset:0;width:100%;height:100%;display:block}
+.stjarna{fill:#fff;opacity:0;transition:opacity 1.4s ease}
+.af-stad .stjarna{opacity:var(--o)}
+.af-stad .stjarna.glitra{animation:glitra var(--t) ease-in-out infinite;animation-delay:var(--d)}
+@keyframes glitra{0%,100%{opacity:var(--o)}50%{opacity:calc(var(--o) * .3)}}
+.lina-dregin{fill:none;stroke-dasharray:1;stroke-dashoffset:1}
+.af-stad .lina-dregin{stroke-dashoffset:0;transition:stroke-dashoffset var(--l,1.4s) ease-in-out var(--b,0s)}
+.fylla{opacity:0;transition:opacity 1.2s ease var(--b,0s)}
+.af-stad .fylla{opacity:1}
+.strik{fill:var(--gulur);opacity:0;transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0);transition:opacity .25s ease,transform .35s ease}
+.af-stad .strik{opacity:1;transform:none}
+.gluggi{fill:#ffd76a;opacity:0;transition:opacity .9s ease 2.7s}
+.gloa{opacity:0;transition:opacity 1.6s ease 2.8s}
+.af-stad .gluggi{opacity:1}
+.af-stad .gloa{opacity:1}
+.reykur{fill:none;stroke:rgba(244,242,236,.22);stroke-width:2;stroke-linecap:round;opacity:0;transition:opacity 1.5s ease 3.2s}
+.af-stad .reykur{opacity:1;animation:reykur 4s ease-in-out infinite 3.2s}
+@keyframes reykur{50%{transform:translateX(3px)}}
+
+.ordin{position:fixed;left:0;right:0;top:clamp(28px,8vh,90px);display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 6vw;pointer-events:none}
+.fyrirsogn{margin:0;font-weight:900;font-size:clamp(46px,7.4vw,118px);line-height:.95;letter-spacing:-.025em;color:var(--hvitt)}
+.fyrirsogn span{display:inline-block;opacity:0;transform:translateY(.35em);transition:opacity .6s ease,transform .8s var(--skot);transition-delay:calc(2.5s + var(--i) * 55ms)}
+.af-stad .fyrirsogn span{opacity:1;transform:none}
+.undir{margin:.32em 0 0;font-weight:700;font-size:clamp(20px,2.5vw,38px);color:var(--gulur);letter-spacing:-.01em;
+  opacity:0;transform:translateY(10px);transition:opacity .9s ease 3.4s,transform 1s var(--inn) 3.4s}
+.osk{margin:.8em 0 0;font-weight:400;font-size:clamp(16px,1.7vw,28px);color:rgba(244,242,236,.8);
+  opacity:0;transform:translateY(10px);transition:opacity .9s ease 3.9s,transform 1s var(--inn) 3.9s}
+.af-stad .undir,.af-stad .osk{opacity:1;transform:none}
+.merki{width:clamp(104px,10vw,190px);height:auto;margin-top:clamp(18px,3vh,30px);opacity:0;transform:scale(.4) rotate(-6deg);
+  transition:opacity .4s ease 4.6s,transform .7s var(--skot) 4.6s}
+.af-stad .merki{opacity:1;transform:none}
+.merki .g{fill:var(--gulur)}
+.snjor{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.snjor i{position:absolute;top:-12px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;background:#fff;opacity:var(--o);
+  animation:falla var(--t) linear infinite;animation-delay:var(--d)}
+@keyframes falla{to{transform:translate(var(--r),106vh)}}
+.aftur{position:fixed;right:clamp(14px,3vw,32px);bottom:clamp(14px,3vh,30px);border:1px solid rgba(244,242,236,.3);border-radius:999px;
+  background:rgba(14,16,20,.4);color:rgba(244,242,236,.8);font:700 13px/1 Figtree,Arial,sans-serif;letter-spacing:.03em;padding:11px 18px;cursor:pointer;
+  opacity:0;pointer-events:none;transition:opacity .8s ease,border-color .3s,color .3s}
+.aftur.synd{opacity:1;pointer-events:auto}
+.aftur:hover,.aftur:focus-visible{border-color:var(--gulur);color:#fff;outline:none}
+@media (prefers-reduced-motion:reduce){
+  .snjor{display:none}
+  *,*::before,*::after{transition-duration:0s !important;transition-delay:0s !important;animation:none !important}
+}
+</style>
+</head>
+<body>
+<main class="kvedja" aria-label="Gleðileg jól og farsælt nýtt ár. Megi allar leiðir liggja heim um jólin. Colas.">
+  <svg class="svid" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+  <div class="snjor" aria-hidden="true"></div>
+  <div class="ordin">
+    <h1 class="fyrirsogn">Gleðileg jól</h1>
+    <p class="undir">og farsælt nýtt ár</p>
+    <p class="osk">Megi allar leiðir liggja heim um jólin.</p>
+    <svg class="merki" viewBox="20 30 650 220" role="img" aria-label="Colas"><g> <path class="g" d="M601.5,136.6L347.4,38c-2.1-0.8-5-1.3-8-1.3c-3,0-5.8,0.4-8,1.3l-6.1,2.4c0,0,243.1,94.3,245.5,95.3 c1.8,0.7,3,2.3,3,4c0,1.8-1.1,3.3-3,4l-244.5,94.4l6.4,2.5c2.1,0.8,5,1.3,8,1.3c3,0,5.8-0.5,7.9-1.3l252.8-97.6 c1.9-0.7,3-1.9,3-3.2C604.5,138.6,603.4,137.4,601.5,136.6z"></path> <path class="g" d="M655.9,136.9L403.4,38.9c-2.1-0.8-5-1.3-8-1.3c-3,0-5.8,0.5-8,1.3l-6.1,2.4c0,0,241.5,93.7,243.9,94.6 c1.8,0.7,3,2.3,3,4c0,1.8-1.1,3.3-3,4l-241.4,93.3l6.4,2.5c2.1,0.8,5,1.3,8,1.3c3,0,5.8-0.5,7.9-1.3l249.7-96.5 c1.9-0.7,3-1.9,3-3.2C658.9,138.8,657.8,137.6,655.9,136.9z"></path> <g> <path class="g" d="M547.1,136.7L296.9,39.3c-2.3-0.9-5.2-1.3-8.2-1.3v0c-3,0-6,0.4-8.3,1.3L30.4,136c-3.9,1.5-3.9,4.5,0,6 l250.1,97.5c2.2,0.9,5.2,1.3,8.2,1.3v0c3,0,6-0.4,8.3-1.3l250-96.7C550.9,141.2,550.9,138.2,547.1,136.7z"></path> <g> <g> <g> <path d="M259.9,118c-2.7-2.5-9.4-7.9-21.5-7.9c-12.1,0-18.8,5.4-21.5,7.9c-2.7,2.5-8.6,9.1-8.6,21.4c0,12.1,5.8,18.8,8.5,21.4 c2.7,2.5,9.6,7.9,21.5,7.9c11.9,0,18.8-5.4,21.5-7.9c2.7-2.6,8.6-9.5,8.6-21.4C268.4,127.3,262.5,120.5,259.9,118z M249.4,150.7c-1.3,1.4-4.6,4.4-11.1,4.4c-6.6,0-9.8-3.1-11.1-4.5c-1.3-1.4-4.1-5-4.1-11.4c0-6.4,2.8-10,4.2-11.4 c1.3-1.4,4.8-4.4,11.1-4.4c6.2,0,9.8,3.1,11.1,4.5c1.3,1.4,4.2,4.9,4.2,11.4C253.6,145.7,250.7,149.3,249.4,150.7z"></path> <polygon points="292.8,111.4 278.4,111.4 278.4,167.3 314.5,167.3 314.5,153.9 292.8,153.9 "></polygon> <path d="M181.1,155.1c-5.5,0-8.5-3-9.7-4.4c-1.2-1.4-4-5-4-11.4c0-6.1,2.8-10,4.1-11.4c1.2-1.4,4.8-4.4,10.1-4.4 c6.9,0,9.9,4.9,9.9,4.9l11.1-9c0,0-5.6-9.3-19.8-9.3c-12,0-18.8,5.4-21.5,7.9c-2.7,2.5-8.5,9.5-8.5,21.4 c0,12.1,5.8,18.8,8.5,21.4c2.7,2.5,9.6,7.9,21.5,7.9c15.1,0,21.1-10.8,21.1-10.8l-11.9-8.9 C191.8,148.8,188.9,155.1,181.1,155.1z"></path> <polygon points="355.4,111.5 344,111.5 319.8,167.4 335.6,167.3 349.4,131.8 356.1,148.9 348.7,148.9 343.8,161.5 361.2,161.5 363.6,167.4 379.7,167.4 "></polygon> <path d="M417.4,136.9c-3.8-2.3-7.6-3.1-12.1-4.5c-3.9-1.2-5.5-2.4-5.5-4.6c0-1.4,1.2-4.2,6.6-4.2c6.3,0,8.4,4.2,8.4,4.2 l10-10.9c-0.6-0.6-4.2-4.1-9.1-5.5c-5.9-1.7-11.6-1.9-17.1-0.2c-7.6,2.3-13.7,8.3-13.7,17.4c0,8.3,5.2,11.3,7.1,12.7 c2.7,1.8,10.4,4.1,12.3,4.7c1.7,0.6,5.6,1.8,5.6,4.9c0,3.6-5.7,5.2-10.4,3.7c-4.2-1.4-6.1-4.6-6.5-5.2l-10.3,11.3 c0.9,1,5,4.8,9.7,6.3c3.1,1,6.5,1.7,10.1,1.7c8.6,0,13.2-3,15.2-4.6c2-1.6,6.6-5.7,6.6-14.3 C424.4,141.4,419.8,138.5,417.4,136.9z"></path> </g> </g> </g> </g> </g></svg>
+  </div>
+  <button class="aftur" type="button">Spila aftur</button>
+</main>
+<script>
+(function () {
+  "use strict";
+  var el = document.querySelector(".kvedja");
+  var simi = matchMedia("(max-width:700px)").matches;
+  var rolegt = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  var NS = "http://www.w3.org/2000/svg";
+
+  /* fyrirsögnin staf fyrir staf */
+  var fs = document.querySelector(".fyrirsogn"), txt = fs.textContent;
+  fs.innerHTML = txt.split("").map(function (c, i) { return c === " " ? " " : '<span style="--i:' + i + '">' + c + "</span>"; }).join("");
+
+  /* snjórinn */
+  var snjor = "";
+  for (var s = 0, fjs = simi ? 22 : 50; s < fjs; s++) {
+    snjor += '<i style="--x:' + (Math.random() * 100).toFixed(1) + "%;--s:" + (1.4 + Math.random() * 3).toFixed(1) +
+      "px;--t:" + (6 + Math.random() * 7).toFixed(1) + "s;--d:-" + (Math.random() * 12).toFixed(1) + "s;--o:" + (.25 + Math.random() * .5).toFixed(2) +
+      ";--r:" + (Math.random() * 50 - 25).toFixed(0) + 'px"></i>';
+  }
+  document.querySelector(".snjor").innerHTML = snjor;
+
+  /* ── vegurinn í fjarvídd: fjarlægð d (1 næst, 34 við sjóndeildarhring) ── */
+  var H0 = 640, K = 360, MX = 800, DMAX = 34;
+  var X = function (d) { return 1.5 * Math.sin((d - 1) * .19) * Math.min(1, (d - 1) / 5) + .05 * (d - 1); }; /* hliðrun vegarins */
+  var skjar = function (d, hl) { return [MX + K * (X(d) + hl) / d, H0 + K / d]; };
+  var f2 = function (p) { return p[0].toFixed(1) + "," + p[1].toFixed(1); };
+  var ferill = function (hl, d0, d1, n) {
+    var p = [];
+    for (var i = 0; i <= n; i++) { var u = i / n, d = d0 * Math.pow(d1 / d0, u); p.push(skjar(d, hl)); }
+    return p;
+  };
+  var B = 1.9; /* hálf breidd vegarins */
+  var vinstri = ferill(-B, .9, DMAX, 90), haegri = ferill(B, .9, DMAX, 90);
+  var vegur = "M" + vinstri.map(f2).join(" L") + " L" + haegri.slice().reverse().map(f2).join(" L") + "Z";
+  var bakkiV = ferill(-B - .55, .9, DMAX, 90), bakkiH = ferill(B + .55, .9, DMAX, 90);
+  var endi = skjar(DMAX, 0);
+
+  /* stjörnur */
+  var stj = "";
+  for (var k = 0, fst = 90; k < fst; k++) {
+    var sx = Math.random() * 1600, sy = Math.random() * (H0 - 60), sr = Math.random() < .12 ? 1.6 : .5 + Math.random() * .8;
+    stj += '<circle class="stjarna' + (k % 3 ? "" : " glitra") + '" cx="' + sx.toFixed(0) + '" cy="' + sy.toFixed(0) + '" r="' + sr.toFixed(1) +
+      '" style="--o:' + (.25 + Math.random() * .6).toFixed(2) + ";--t:" + (2 + Math.random() * 3).toFixed(1) + "s;--d:-" + (Math.random() * 3).toFixed(1) +
+      "s;transition-delay:" + (.2 + Math.random() * 1.2).toFixed(2) + 's"/>';
+  }
+
+  /* fjöll og hæðir við sjóndeildarhring */
+  var fjoll = "M0," + (H0 - 30) + " C 160," + (H0 - 70) + " 300," + (H0 - 96) + " 430," + (H0 - 92) + " C 560," + (H0 - 88) + " 610," + (H0 - 60) + " 700," + (H0 - 58) +
+    " C 820," + (H0 - 56) + " 900," + (H0 - 120) + " 1040," + (H0 - 124) + " C 1170," + (H0 - 128) + " 1260," + (H0 - 84) + " 1400," + (H0 - 70) + " C 1480," + (H0 - 62) + " 1560," + (H0 - 50) + " 1600," + (H0 - 46);
+  var haedir = "M0," + (H0 + 8) + " C 220," + (H0 - 26) + " 420," + (H0 - 10) + " 620," + (H0 - 2) + " C 760," + (H0 + 4) + " 860," + (H0 - 22) + " 1000," + (H0 - 20) +
+    " C 1180," + (H0 - 18) + " 1380," + (H0 - 34) + " 1600," + (H0 - 8);
+
+  /* miðlínustrikin, máluð nær og fjær */
+  var strik = "", nStrik = 0;
+  for (var d = 1.25; d < DMAX - 2; d += 1.15) {
+    var a = skjar(d, -.07), b = skjar(d, .07), c = skjar(d + .5, .07), e = skjar(d + .5, -.07);
+    strik += '<path class="strik" style="transition-delay:' + (1.25 + nStrik * .075).toFixed(3) + 's" d="M' + f2(a) + " L" + f2(b) + " L" + f2(c) + " L" + f2(e) + 'Z"/>';
+    nStrik++;
+  }
+
+  /* húsið við enda vegarins, ljós í glugga og reykur */
+  var hx = endi[0] + 26, hy = H0 - 2;
+  var hus = '<g transform="translate(' + (hx + 11) + ',' + hy + ') scale(2.1) translate(' + (-(hx + 11)) + ',' + (-hy) + ')">' +
+    '<circle class="gloa" cx="' + (hx + 9) + '" cy="' + (hy - 10) + '" r="70" fill="url(#gloa)"/>' +
+    '<path class="fylla" style="--b:1.4s" fill="#07080b" d="M' + hx + "," + hy + " v-16 l11,-10 l11,10 v16 Z\"/>" +
+    '<path class="fylla" style="--b:1.4s" fill="rgba(244,242,236,.8)" d="M' + (hx - 1.5) + "," + (hy - 15.5) + " l12.5,-11.5 l12.5,11.5 l-2,1 l-10.5,-9.5 l-10.5,9.5 Z\"/>" +
+    '<rect class="gluggi" x="' + (hx + 4) + '" y="' + (hy - 11) + '" width="5" height="5" rx=".6"/>' +
+    '<rect class="gluggi" x="' + (hx + 13) + '" y="' + (hy - 11) + '" width="5" height="5" rx=".6"/>' +
+    '<path class="reykur" d="M' + (hx + 17) + "," + (hy - 24) + " c 4,-8 -4,-12 1,-20 c 4,-6 -2,-10 2,-16\"/>" +
+    "</g>";
+
+  document.querySelector(".svid").innerHTML =
+    '<defs>' +
+      '<linearGradient id="himinn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#07080b"/><stop offset=".55" stop-color="#10131a"/><stop offset="1" stop-color="#1b2029"/></linearGradient>' +
+      '<linearGradient id="jord" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3039"/><stop offset="1" stop-color="#171a20"/></linearGradient>' +
+      '<linearGradient id="malbik" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2c30"/><stop offset="1" stop-color="#1c1d20"/></linearGradient>' +
+      '<radialGradient id="gloa"><stop offset="0" stop-color="#ffd76a" stop-opacity=".55"/><stop offset=".4" stop-color="#ffb43a" stop-opacity=".16"/><stop offset="1" stop-color="#ffb43a" stop-opacity="0"/></radialGradient>' +
+      '<radialGradient id="rautt"><stop offset="0" stop-color="#ff5a3c" stop-opacity=".9"/><stop offset="1" stop-color="#ff3b2f" stop-opacity="0"/></radialGradient>' +
+      '<filter id="ljomi" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>' +
+    '</defs>' +
+    '<rect width="1600" height="1000" fill="url(#himinn)"/>' + stj +
+    '<path class="fylla" style="--b:.2s" fill="#0b0d11" d="' + fjoll + ' V' + (H0 + 20) + ' H0 Z"/>' +
+    '<path class="lina-dregin" pathLength="1" style="--b:.2s;--l:1.8s" stroke="rgba(244,242,236,.42)" stroke-width="1.6" d="' + fjoll + '"/>' +
+    '<path fill="url(#jord)" d="' + haedir + ' V1000 H0 Z"/>' +
+    '<path class="lina-dregin" pathLength="1" style="--b:.45s;--l:1.6s" stroke="rgba(244,242,236,.5)" stroke-width="1.4" d="' + haedir + '"/>' +
+    '<path class="fylla" style="--b:.7s" fill="url(#malbik)" d="' + vegur + '"/>' +
+    '<path class="lina-dregin" pathLength="1" style="--b:.6s;--l:1.3s" stroke="rgba(244,242,236,.85)" stroke-width="2.2" d="M' + vinstri.map(f2).join(" L") + '"/>' +
+    '<path class="lina-dregin" pathLength="1" style="--b:.6s;--l:1.3s" stroke="rgba(244,242,236,.85)" stroke-width="2.2" d="M' + haegri.map(f2).join(" L") + '"/>' +
+    '<path class="lina-dregin" pathLength="1" style="--b:.8s;--l:1.3s" stroke="rgba(244,242,236,.28)" stroke-width="5" stroke-linecap="round" d="M' + bakkiV.map(f2).join(" L") + '"/>' +
+    '<path class="lina-dregin" pathLength="1" style="--b:.8s;--l:1.3s" stroke="rgba(244,242,236,.28)" stroke-width="5" stroke-linecap="round" d="M' + bakkiH.map(f2).join(" L") + '"/>' +
+    '<g filter="url(#ljomi)">' + strik + "</g>" + hus +
+    '<g class="bill" opacity="0"><circle class="ljos1g" r="18" fill="url(#rautt)"/><circle class="ljos2g" r="18" fill="url(#rautt)"/><circle class="ljos1" r="3" fill="#ff6a4d"/><circle class="ljos2" r="3" fill="#ff6a4d"/></g>';
+
+  /* afturljósin aka heim eftir veginum */
+  var bill = document.querySelector(".bill"), L1 = bill.querySelector(".ljos1"), L2 = bill.querySelector(".ljos2"),
+      G1 = bill.querySelector(".ljos1g"), G2 = bill.querySelector(".ljos2g");
+  function setja(d, alfa) {
+    var p1 = skjar(d, -.42), p2 = skjar(d, -.02), r = Math.max(.9, 7 / d), rg = Math.max(4, 40 / d);
+    L1.setAttribute("cx", p1[0]); L1.setAttribute("cy", p1[1] - 2 / d * 20); L1.setAttribute("r", r);
+    L2.setAttribute("cx", p2[0]); L2.setAttribute("cy", p2[1] - 2 / d * 20); L2.setAttribute("r", r);
+    G1.setAttribute("cx", p1[0]); G1.setAttribute("cy", p1[1] - 2 / d * 20); G1.setAttribute("r", rg);
+    G2.setAttribute("cx", p2[0]); G2.setAttribute("cy", p2[1] - 2 / d * 20); G2.setAttribute("r", rg);
+    bill.setAttribute("opacity", alfa.toFixed(2));
+  }
+  function aka() {
+    if (rolegt) return;
+    var byrjun = null, TOF = 2100, LENGD = 6500;
+    function ramm(nu) {
+      if (byrjun === null) byrjun = nu;
+      var f = (nu - byrjun - TOF) / LENGD;
+      if (f < 0) { requestAnimationFrame(ramm); return; }
+      f = Math.min(1, f);
+      var u = 1 - Math.pow(1 - f, 2.2), d = 1.6 * Math.pow((DMAX - 3) / 1.6, u);
+      setja(d, Math.min(1, f * 6) * (1 - Math.max(0, (f - .82) / .18)));
+      if (f < 1) requestAnimationFrame(ramm);
+    }
+    requestAnimationFrame(ramm);
+  }
+
+  var byrjad = false;
+  function af_stad() {
+    if (byrjad) return; byrjad = true;
+    requestAnimationFrame(function () { el.classList.add("af-stad"); });
+    setTimeout(function () { el.classList.add("af-stad"); }, 60);
+    aka();
+    setTimeout(function () { document.querySelector(".aftur").classList.add("synd"); }, rolegt ? 0 : 7600);
+  }
+  var letur = document.fonts && document.fonts.load ? Promise.all([document.fonts.load("900 100px Figtree", "Gleðileg jól"), document.fonts.load("700 30px Figtree")]) : Promise.resolve();
+  Promise.race([letur, new Promise(function (r) { setTimeout(r, 2000); })]).then(function () { requestAnimationFrame(af_stad); setTimeout(af_stad, 150); }, af_stad);
+
+  document.querySelector(".aftur").addEventListener("click", function () { location.reload(); });
+})();
+</script>
+</body>
+</html>
