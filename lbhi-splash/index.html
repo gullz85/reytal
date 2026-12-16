@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="is">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1d3527">
+<title>Gleðileg jól | Landbúnaðarháskóli Íslands</title>
+<!-- Tillaga REYTAL að jólakveðju fyrir LBHÍ (leynislóð, ekki í leitarvélum).
+     Greni vex upp af plægðum akri eins og blýantsteikning, stjarnan kviknar,
+     kveðjan skrifast og merki LBHÍ teiknast. Litir úr vef LBHÍ (lbhi.is). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@400;500&display=block">
+<style>
+:root{--skogur:#1d3527;--skogur2:#264434;--graenn:#276f1f;--lime:#9fd36b;--krem:#f1eee5;--gull:#f1b521;--gulur:#f5ba00;--inn:cubic-bezier(.22,.61,.24,1)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--skogur)}
+body{font-family:Inter,"Helvetica Neue",Arial,sans-serif;color:var(--krem);-webkit-font-smoothing:antialiased;
+  background:radial-gradient(120% 90% at 50% 42%,#2a4a38 0%,var(--skogur2) 34%,var(--skogur) 70%,#13261b 100%)}
+.kvedja{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:4vh 5vw}
+.grind{display:flex;align-items:center;justify-content:center;gap:clamp(24px,5vw,90px);width:100%;max-width:1400px}
+.tre{position:relative;flex:none;height:min(72vh,640px);aspect-ratio:400/510}
+.tre canvas,.tre svg{position:absolute;inset:0;width:100%;height:100%}
+.ljomi{opacity:0;transition:opacity 1.6s ease var(--stjarna)}
+.stjarna{fill:var(--gull);stroke:var(--gull);stroke-width:1.2;stroke-linejoin:round;fill-opacity:0;stroke-dasharray:1;stroke-dashoffset:1;
+  transition:stroke-dashoffset .7s ease var(--stjarna),fill-opacity .6s ease calc(var(--stjarna) + .5s)}
+.geislar{opacity:0;stroke:var(--gull);stroke-width:1;stroke-linecap:round;transition:opacity 1s ease calc(var(--stjarna) + .6s);animation:snua 18s linear infinite}
+.ljos{opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.2);transition:opacity .5s ease,transform .6s var(--inn)}
+.ljos circle:last-child{animation:glitra 2.6s ease-in-out infinite;animation-delay:var(--b)}
+.af-stad .ljomi,.af-stad .geislar{opacity:1}
+.af-stad .stjarna{stroke-dashoffset:0;fill-opacity:1}
+.af-stad .ljos{opacity:1;transform:none}
+@keyframes snua{to{transform:rotate(360deg)}}
+@keyframes glitra{0%,100%{opacity:1}50%{opacity:.45}}
+
+.ordin{display:flex;flex-direction:column;align-items:center;text-align:center;width:min(48vw,760px)}
+.lina{margin:0;font-weight:400;font-size:clamp(15px,1.45vw,22px);letter-spacing:.02em;color:rgba(241,238,229,.82);
+  opacity:0;transform:translateY(10px);transition:opacity 1s ease,transform 1.2s var(--inn)}
+.lina.fyrst{transition-delay:2.1s}
+.lina.sidast{transition-delay:4.7s}
+.af-stad .lina{opacity:1;transform:none}
+.skrift{display:block;width:100%;height:auto;overflow:visible;margin:clamp(4px,1vh,12px) 0}
+.texti{font-family:"Great Vibes",cursive;font-size:100px;fill:var(--krem);fill-opacity:0;stroke:var(--krem);stroke-width:.7;stroke-dasharray:480;stroke-dashoffset:480}
+.skrifar .texti{fill-opacity:1;stroke-dashoffset:0;transition:stroke-dashoffset 2.4s ease var(--tskrift),fill-opacity 1.4s ease calc(var(--tskrift) + .9s)}
+.merki{display:block;width:clamp(118px,11vw,170px);height:auto;margin-top:clamp(26px,4.6vh,50px);overflow:visible}
+.merki path{fill:var(--krem);fill-opacity:0;stroke:var(--krem);stroke-width:.35;stroke-dasharray:1;stroke-dashoffset:1}
+.af-stad .merki path{stroke-dashoffset:0;fill-opacity:1;
+  transition:stroke-dashoffset 1.1s ease calc(5.1s + var(--i) * 45ms),fill-opacity .8s ease calc(5.8s + var(--i) * 45ms)}
+.snjor{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.snjor i{position:absolute;top:-12px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;background:var(--krem);opacity:var(--o);
+  animation:falla var(--t) linear infinite;animation-delay:var(--d)}
+@keyframes falla{to{transform:translate(var(--r),106vh)}}
+.aftur{position:fixed;left:50%;bottom:clamp(18px,4vh,36px);transform:translateX(-50%);border:1px solid rgba(241,238,229,.28);border-radius:999px;
+  background:none;color:rgba(241,238,229,.75);font:500 13px/1 Inter,Arial,sans-serif;letter-spacing:.04em;padding:11px 18px;cursor:pointer;
+  opacity:0;pointer-events:none;transition:opacity .8s ease,border-color .3s,color .3s}
+.aftur.synd{opacity:1;pointer-events:auto}
+.aftur:hover,.aftur:focus-visible{border-color:var(--lime);color:var(--krem);outline:none}
+@media (max-width:820px){
+  .grind{flex-direction:column;gap:2vh}
+  .tre{height:min(44vh,420px)}
+  .ordin{width:min(88vw,520px)}
+  .merki{margin-top:2.4vh}
+}
+@media (prefers-reduced-motion:reduce){
+  .snjor{display:none}
+  *,*::before,*::after{transition-duration:0s !important;transition-delay:0s !important;animation:none !important}
+}
+</style>
+</head>
+<body>
+<main class="kvedja" aria-label="Bestu óskir um gleðileg jól og farsæld á komandi ári. Landbúnaðarháskóli Íslands.">
+  <div class="snjor" aria-hidden="true"></div>
+  <div class="grind">
+    <div class="tre" aria-hidden="true"><canvas></canvas><svg viewBox="0 0 400 510"></svg></div>
+    <div class="ordin">
+      <p class="lina fyrst">Bestu óskir um</p>
+      <svg class="skrift" aria-hidden="true">
+        <defs>
+          <linearGradient id="halli"><stop offset="0" stop-color="#fff"/><stop offset=".86" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+          <mask id="maski" maskUnits="userSpaceOnUse" x="-4000" y="-4000" width="8000" height="8000"><rect class="sopur" fill="url(#halli)"/></mask>
+        </defs>
+        <text class="texti" mask="url(#maski)">Gleðileg jól</text>
+      </svg>
+      <p class="lina sidast">og farsæld á komandi ári</p>
+      <svg class="merki" viewBox="-.5 -.5 127 66" role="img" aria-label="Landbúnaðarháskóli Íslands, LBHÍ, háskóli lífs og lands"><g id="top-logo"> <path d="M0 48.4519V12.2785H11.6223V38.8463H27.4209V48.4579H0V48.4519ZM32.1342 48.4519V12.2785H46.9783C50.1464 12.2785 52.4613 12.3263 53.9707 12.4814C55.3788 12.6842 56.6376 12.9826 57.6937 13.3346C61.3689 14.6949 63.3795 17.6601 63.3795 21.8365C63.3795 25.1597 61.9178 27.57 59.0003 29.1332C62.8724 30.4935 64.6384 33.2081 64.6384 37.5874C64.6384 41.9666 62.8247 45.1347 59.406 46.847C58.2485 47.4496 56.9419 47.8553 55.4802 48.0522C54.0185 48.3028 51.5544 48.4519 48.1357 48.4519H32.1342ZM43.4045 26.7169H48.1835C51.4052 26.7169 52.5627 25.8637 52.5627 23.5965C52.5627 22.3913 52.2107 21.5859 51.5067 21.1325C50.8026 20.679 49.144 20.4762 46.6263 20.4762H43.4045V26.7169ZM43.4045 39.9977H48.7861C52.3598 39.9977 53.7142 39.0431 53.7142 36.6268C53.7142 34.2105 52.3061 33.3036 48.6846 33.3036H43.4045V39.9977ZM70.903 48.4519V12.2785H82.5252V24.5571H93.342V12.2785H104.964V48.4519H93.342V34.4133H82.5252V48.4519H70.903ZM113.693 9.1045L118.424 0H125.47L117.47 9.1045H113.699H113.693ZM112.034 48.4519V12.2785H123.859V48.4519H112.034Z" /> </g> <g id="bottom-text" transform="translate(1, 54)"> <path d="M120.203 5.81052C119.014 5.57059 118.023 4.95512 118.023 3.67202C118.023 2.2533 119.493 1.54395 120.881 1.54395C122.373 1.54395 123.541 2.22201 123.843 3.7972H122.56C122.341 2.88964 121.549 2.62884 120.808 2.62884C120.224 2.62884 119.358 2.88964 119.358 3.63029C119.358 4.21447 119.838 4.50655 120.484 4.63173L121.413 4.80907C122.738 5.06987 124 5.54973 124 7.07276C124 8.59579 122.487 9.37817 120.996 9.37817C119.201 9.37817 117.97 8.39759 117.814 6.73894H119.118C119.347 7.77168 120.015 8.29327 121.058 8.29327C121.955 8.29327 122.675 7.88643 122.675 7.15621C122.675 6.38426 121.841 6.12347 121.121 5.98786L120.203 5.81052Z" /> <path d="M112.852 1.6792C115.251 1.6792 117.076 2.5033 117.076 5.45548C117.076 8.40766 115.251 9.2422 112.852 9.2422H110.786V1.6792H112.852ZM112.789 2.74323H112.111V8.17816H112.789C114.239 8.17816 115.699 7.85478 115.699 5.45548C115.699 3.06662 114.239 2.74323 112.789 2.74323Z" /> <path d="M107.489 9.2422L104.286 3.20223V9.2422H103.003V1.6792H104.776L107.979 7.71916V1.6792H109.262V9.2422H107.489Z" /> <path d="M98.0085 1.6792H99.4063L102.244 9.2422H100.794L100.199 7.56269H97.1322L96.548 9.2422H95.1919L98.0085 1.6792ZM97.5182 6.45693H99.8027L98.6552 3.21266L97.5182 6.45693Z" /> <path d="M91.2779 8.126H95.0855V9.2422H89.9531V1.6792H91.2779V8.126Z" /> <path d="M86.1024 4.07885H84.8401C84.5898 3.15043 83.87 2.62884 82.879 2.62884C81.5959 2.62884 80.6466 3.57813 80.6466 5.43498C80.6466 7.27096 81.5333 8.29327 82.8685 8.29327C83.7657 8.29327 84.8923 7.89686 84.8923 6.55117V6.40513H82.9624V5.28893H86.1232V9.24255H85.0801L85.0383 8.33499C84.5898 9.00262 83.7552 9.37817 82.7225 9.37817C80.5736 9.37817 79.28 7.80298 79.28 5.43498C79.28 3.08784 80.6674 1.54395 82.9103 1.54395C84.6002 1.54395 85.7894 2.47237 86.1024 4.07885Z" /> <path d="M74.6582 9.37817C72.4362 9.37817 71.0488 7.78211 71.0488 5.45584C71.0488 3.12957 72.4362 1.54395 74.6582 1.54395C76.8802 1.54395 78.2676 3.12957 78.2676 5.45584C78.2676 7.78211 76.8802 9.37817 74.6582 9.37817ZM74.6582 8.29327C75.91 8.29327 76.901 7.29182 76.901 5.45584C76.901 3.61986 75.91 2.62884 74.6582 2.62884C73.4064 2.62884 72.4154 3.61986 72.4154 5.45584C72.4154 7.29182 73.4064 8.29327 74.6582 8.29327Z" /> <path d="M64.0815 5.81052C62.8923 5.57059 61.9013 4.95512 61.9013 3.67202C61.9013 2.2533 63.3721 1.54395 64.7596 1.54395C66.2513 1.54395 67.4196 2.22201 67.7222 3.7972H66.4391C66.22 2.88964 65.4272 2.62884 64.6865 2.62884C64.1024 2.62884 63.2365 2.88964 63.2365 3.63029C63.2365 4.21447 63.7164 4.50655 64.3631 4.63173L65.2916 4.80907C66.6164 5.06987 67.8786 5.54973 67.8786 7.07276C67.8786 8.59579 66.366 9.37817 64.8743 9.37817C63.08 9.37817 61.8491 8.39759 61.6926 6.73894H62.9966C63.2261 7.77168 63.8937 8.29327 64.9369 8.29327C65.834 8.29327 66.5538 7.88643 66.5538 7.15621C66.5538 6.38426 65.7193 6.12347 64.9995 5.98786L64.0815 5.81052Z" /> <path d="M56.1316 1.6792H61.41V2.78496H57.4564V4.80872H61.1805V5.90405H57.4564V9.2422H56.1316V1.6792Z" /> <path d="M54.4789 1.17878H53.394L54.4894 0H56.0959L54.4789 1.17878ZM54.6041 9.2425H53.2793V1.67951H54.6041V9.2425Z" /> <path d="M48.7057 8.126H52.5133V9.2422H47.3809V1.6792H48.7057V8.126Z" /> <path d="M43.4491 9.2422H42.1243V1.6792H43.4491V9.2422Z" /> <path d="M37.5507 8.126H41.3582V9.2422H36.2258V1.6792H37.5507V8.126Z" /> <path d="M31.9355 1.17878H30.8506L31.9459 0H33.5524L31.9355 1.17878ZM31.3931 9.37812C29.1711 9.37812 27.7837 7.78206 27.7837 5.45579C27.7837 3.12952 29.1711 1.54389 31.3931 1.54389C33.615 1.54389 35.0024 3.12952 35.0024 5.45579C35.0024 7.78206 33.615 9.37812 31.3931 9.37812ZM31.3931 8.29322C32.6449 8.29322 33.6359 7.29177 33.6359 5.45579C33.6359 3.61981 32.6449 2.62879 31.3931 2.62879C30.1413 2.62879 29.1502 3.61981 29.1502 5.45579C29.1502 7.29177 30.1413 8.29322 31.3931 8.29322Z" /> <path d="M22.8912 5.27814L26.1042 1.6792H27.6794L24.8733 4.75656L27.9402 9.2422H26.3754L23.997 5.71627L22.8912 6.92635V9.2422H21.5664V1.6792H22.8912V5.27814Z" /> <path d="M16.7006 5.81052C15.5114 5.57059 14.5204 4.95512 14.5204 3.67202C14.5204 2.2533 15.9913 1.54395 17.3787 1.54395C18.8704 1.54395 20.0388 2.22201 20.3413 3.7972H19.0582C18.8391 2.88964 18.0463 2.62884 17.3057 2.62884C16.7215 2.62884 15.8557 2.88964 15.8557 3.63029C15.8557 4.21447 16.3355 4.50655 16.9823 4.63173L17.9107 4.80907C19.2355 5.06987 20.4978 5.54973 20.4978 7.07276C20.4978 8.59579 18.9852 9.37817 17.4934 9.37817C15.6992 9.37817 14.4682 8.39759 14.3118 6.73894H15.6157C15.8452 7.77168 16.5129 8.29327 17.556 8.29327C18.4532 8.29327 19.1729 7.88643 19.1729 7.15621C19.1729 6.38426 18.3384 6.12347 17.6186 5.98786L16.7006 5.81052Z" /> <path d="M11.0899 1.17878H10.005L11.1003 0H12.7068L11.0899 1.17878ZM9.83805 1.67951H11.2359L14.0733 9.2425H12.6233L12.0287 7.563H8.96178L8.37761 9.2425H7.02148L9.83805 1.67951ZM9.34776 6.45724H11.6323L10.4848 3.21297L9.34776 6.45724Z" /> <path d="M6.25903 1.6792V9.2422H4.9342V5.90405H1.32483V9.2422H0V1.6792H1.32483V4.80872H4.9342V1.6792H6.25903Z" /> </g></svg>
+    </div>
+  </div>
+  <button class="aftur" type="button">Spila aftur</button>
+</main>
+<script>
+(function () {
+  "use strict";
+  var el = document.querySelector(".kvedja");
+  var simi = matchMedia("(max-width:820px)").matches;
+  var rolegt = matchMedia("(prefers-reduced-motion:reduce)").matches;
+
+  /* merkið teiknast stafur fyrir staf */
+  [].forEach.call(document.querySelectorAll(".merki path"), function (p, i) { p.setAttribute("pathLength", "1"); p.style.setProperty("--i", i); });
+
+  /* snjórinn */
+  var snjor = "";
+  for (var s = 0, fjs = simi ? 16 : 38; s < fjs; s++) {
+    snjor += '<i style="--x:' + (Math.random() * 100).toFixed(1) + "%;--s:" + (1.5 + Math.random() * 3.2).toFixed(1) +
+      "px;--t:" + (7 + Math.random() * 7).toFixed(1) + "s;--d:-" + (Math.random() * 12).toFixed(1) + "s;--o:" + (.2 + Math.random() * .45).toFixed(2) +
+      ";--r:" + (Math.random() * 40 - 20).toFixed(0) + 'px"></i>';
+  }
+  document.querySelector(".snjor").innerHTML = snjor;
+
+  /* ── grenið: strokur [x0,y0,cx,cy,x1,y1,breidd,styrkur,tími,litur] ──
+     litur 0 = krem (greinar, snjór), 1 = ljósgrænt (nálar), 2 = grænt (akurinn) */
+  var TW = 400, TH = 510, MIDJA = 200, LOK = 2.75, strik = [], ljosStadir = [];
+  var fraeid = 1225;
+  function R() {
+    fraeid = fraeid + 0x6D2B79F5 | 0;
+    var a = Math.imul(fraeid ^ fraeid >>> 15, 1 | fraeid);
+    a = a + Math.imul(a ^ a >>> 7, 61 | a) ^ a;
+    return ((a ^ a >>> 14) >>> 0) / 4294967296;
+  }
+  function st(x0, y0, x1, y1, bog, w, a, t, lit) {
+    var mx = (x0 + x1) / 2, my = (y0 + y1) / 2;
+    strik.push([x0, y0, mx - (y1 - y0) * bog, my + (x1 - x0) * bog, x1, y1, w, a, t, lit || 0]);
+  }
+  var JORD = 470, TOPP = 40, NEDST = 430, T_LAG = 30;
+  /* akurinn: plógför sem breiða úr sér undan trénu */
+  for (var k = 0; k < 13; k++) {
+    var u0 = (k - 6) / 6;
+    st(MIDJA + u0 * 70, JORD + 2, MIDJA + u0 * 190, TH - 6, (R() - .5) * .03, .7, .16 + (1 - Math.abs(u0)) * .14, .15 + Math.abs(u0) * .25 + R() * .05, 2);
+  }
+  for (var k3 = 0; k3 < 26; k3++) {
+    var xg = MIDJA + (R() - .5) * 300 * (k3 < 12 ? .5 : 1), lg = 14 + R() * 50, yg = JORD + R() * 6 * (k3 < 12 ? .5 : 1);
+    st(xg - lg / 2, yg, xg + lg / 2, yg + (R() - .5) * 2, (R() - .5) * .04, .6, (k3 < 12 ? .32 : .16) + R() * .15, .2 + k3 * .014, 0);
+  }
+  /* stofninn */
+  for (var k2 = 0; k2 < 7; k2++) {
+    var xs = 191 + R() * 18;
+    st(xs, JORD + 1, xs + (R() - .5) * 4, 444 + R() * 8, (R() - .5) * .06, .9, .3 + R() * .35, .55 + k2 * .03, 0);
+  }
+  /* greinarnar: vaxa neðan frá og upp */
+  var NEDAN = .8, lengdLag = .34;
+  for (var i = 0; i < T_LAG; i++) {
+    var f = i / (T_LAG - 1);
+    var y = TOPP + Math.pow(f, 1.02) * (NEDST - TOPP) + (R() - .5) * 7;
+    var tLag = NEDAN + (1 - f) * (LOK - .4 - NEDAN);
+    var bylgja = 1 + .16 * Math.sin(i * 1.7 + .5) + .1 * Math.sin(i * 3.3 + 1.2);
+    [-1, 1].forEach(function (hl) {
+      var fjGreina = f < .15 ? 1 : 2 + (R() < .45 ? 1 : 0) + (f > .3 ? 1 : 0);
+      for (var gi = 0; gi < fjGreina; gi++) {
+        var fram = gi > 1;
+        var nad = (10 + f * 156) * bylgja * (.82 + R() * .3) * (fram ? .22 + R() * .25 : gi ? .5 + R() * .3 : 1);
+        if (!gi && R() < .12) nad *= 1.18;
+        var x0 = MIDJA + hl * (fram ? -(3 + R() * 10) : R() * 3 + (gi ? nad * .12 : 0)), y0 = y + gi * (3 + R() * 5) + (R() - .5) * 4;
+        var sig = nad * (.2 + .22 * f) * (.8 + R() * .4);
+        var p1 = [x0 + hl * nad * .34, y0 - nad * (.05 + R() * .06)], p2 = [x0 + hl * nad * .7, y0 + sig * (.15 + f * .45)];
+        var p3 = [x0 + hl * nad, y0 - nad * (.06 + .12 * (1 - f)) - R() * 4];
+        var B = (function (x0, y0, p1, p2, p3) {
+          return function (u) {
+            var a = Math.pow(1 - u, 3), b = 3 * Math.pow(1 - u, 2) * u, c = 3 * (1 - u) * u * u, d = u * u * u;
+            return [a * x0 + b * p1[0] + c * p2[0] + d * p3[0], a * y0 + b * p1[1] + c * p2[1] + d * p3[1]];
+          };
+        })(x0, y0, p1, p2, p3);
+        var tG = tLag + gi * .05;
+        for (var k4 = 0; k4 < 6; k4++) {
+          var A = B(k4 / 6), C = B((k4 + 1) / 6);
+          st(A[0], A[1], C[0], C[1], (R() - .5) * .08, .8, .26, tG + k4 * .022, 0);
+        }
+        var fj = Math.round(nad / 1.5);
+        for (var j = 0; j < fj; j++) {
+          var u = Math.min(1, j / fj + R() * .02), P = B(u), Q = B(Math.min(1, u + .02));
+          var tx = Q[0] - P[0], ty = Q[1] - P[1], tl = Math.hypot(tx, ty) || 1; tx /= tl; ty /= tl;
+          var tN = tG + lengdLag * (.12 + u * .88);
+          var L = (2.5 + 7.5 * Math.sin(Math.PI * Math.min(1, u * 1.15)) * (.4 + f * .7)) * (.5 + R() * .8);
+          var stefna = Math.atan2(ty, tx), horn = stefna - hl * (.3 + R() * .8);
+          st(P[0], P[1], P[0] + Math.cos(horn) * L, P[1] + Math.sin(horn) * L, (R() - .5) * .4, .4 + R() * .45, .2 + R() * .42, tN, 1);
+          if (R() < .4) {
+            var hn = stefna + hl * (.45 + R() * .7), Ln = L * (.4 + R() * .3);
+            st(P[0], P[1], P[0] + Math.cos(hn) * Ln, P[1] + Math.sin(hn) * Ln, (R() - .5) * .3, .4, .14 + R() * .24, tN + .005, 1);
+          }
+          /* snjór ofan á greininni */
+          if (R() < .5) {
+            var Ls = 3 + R() * 6, ox = P[0] + ty * hl * -1.5, oy = P[1] - Math.abs(tx) * 1.6 - R() * 2;
+            st(ox, oy, ox + tx * Ls, oy + ty * Ls - R() * 1.2, (R() - .5) * .3, .55 + R() * .45, .3 + R() * .4, tN + .01, 0);
+          }
+          if (R() < .25) {
+            var h2 = -Math.PI / 2 + hl * (.25 + R() * .5), L2 = 2 + R() * 4;
+            st(P[0], P[1], P[0] + Math.cos(h2) * L2, P[1] + Math.sin(h2) * L2, 0, .4, .15 + R() * .25, tN + .01, 1);
+          }
+          if (!gi && u > .3 && u < .85 && R() < .03 && f > .12) ljosStadir.push([P[0] + (R() - .5) * 5, P[1] + 5 + R() * 6]);
+        }
+        var E = B(1), D = B(.96), hornE = Math.atan2(E[1] - D[1], E[0] - D[0]);
+        for (var m = 0; m < 5; m++) {
+          var hm = hornE + (R() - .45) * 1.3, Lm = 3 + R() * 9;
+          st(E[0], E[1], E[0] + Math.cos(hm) * Lm, E[1] + Math.sin(hm) * Lm, (R() - .5) * .4, .45, .22 + R() * .35, tG + lengdLag + .02, 1);
+        }
+      }
+    });
+  }
+  /* toppsprotinn kemur síðast */
+  for (var v = 0; v < 6; v++) st(MIDJA + (R() - .5) * 3, 46 + R() * 6, MIDJA + (R() - .5) * 2, 33 + R() * 4, (R() - .5) * .2, .7, .4 + R() * .3, LOK - .3 + v * .03, 1);
+  strik.sort(function (a, b) { return a[8] - b[8]; });
+
+  /* stjarnan, geislarnir og ljósin (SVG ofan á teikningunni) */
+  var stj = "";
+  for (var i2 = 0; i2 < 10; i2++) {
+    var r2 = i2 % 2 ? 5.6 : 13.5, a2 = -Math.PI / 2 + i2 * Math.PI / 5;
+    stj += (i2 ? " L" : "M") + (MIDJA + r2 * Math.cos(a2)).toFixed(2) + "," + (24 + r2 * Math.sin(a2)).toFixed(2);
+  }
+  var geislar = "";
+  for (var g2 = 0; g2 < 8; g2++) {
+    var hg = g2 * Math.PI / 4, ra = g2 % 2 ? 18 : 17, rb = g2 % 2 ? 23 : 30;
+    geislar += '<line x1="' + (MIDJA + ra * Math.cos(hg)).toFixed(1) + '" y1="' + (24 + ra * Math.sin(hg)).toFixed(1) + '" x2="' + (MIDJA + rb * Math.cos(hg)).toFixed(1) + '" y2="' + (24 + rb * Math.sin(hg)).toFixed(1) + '"/>';
+  }
+  document.querySelector(".tre svg").innerHTML =
+    '<defs><radialGradient id="ljomi"><stop offset="0" stop-color="#f6e7b0" stop-opacity=".6"/><stop offset=".35" stop-color="#9fd36b" stop-opacity=".16"/><stop offset="1" stop-color="#9fd36b" stop-opacity="0"/></radialGradient>' +
+    '<radialGradient id="gloa"><stop offset="0" stop-color="#f5ba00" stop-opacity=".65"/><stop offset="1" stop-color="#f5ba00" stop-opacity="0"/></radialGradient></defs>' +
+    '<circle class="ljomi" cx="' + MIDJA + '" cy="24" r="60" fill="url(#ljomi)"/>' +
+    ljosStadir.map(function (p, n) {
+      return '<g class="ljos" style="--b:' + (R() * -2.4).toFixed(2) + "s;transition-delay:" + (LOK + .5 + n * .05).toFixed(2) + 's">' +
+        '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="7" fill="url(#gloa)"/>' +
+        '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="1.9" fill="' + (n % 3 ? "#f6e3a1" : "#f1eee5") + '"/></g>';
+    }).join("") +
+    '<g class="geislar" style="transform-origin:' + MIDJA + 'px 24px">' + geislar + "</g>" +
+    '<path class="stjarna" pathLength="1" d="' + stj + '"/>';
+  el.style.setProperty("--stjarna", (LOK - .05).toFixed(2) + "s");
+
+  /* blýantsteikningin á canvas */
+  var LITIR = ["241,238,229", "159,211,107", "98,172,33"];
+  function teikna() {
+    var cv = document.querySelector(".tre canvas"), box = cv.getBoundingClientRect();
+    var dpr = Math.min(devicePixelRatio || 1, 2), sk = box.width / TW;
+    cv.width = Math.round(box.width * dpr); cv.height = Math.round(box.height * dpr);
+    var c = cv.getContext("2d");
+    c.setTransform(dpr * sk, 0, 0, dpr * sk, 0, 0);
+    c.lineCap = "round";
+    var n = 0, byrjun = null;
+    function draga(d) {
+      c.strokeStyle = "rgba(" + LITIR[d[9]] + "," + d[7].toFixed(2) + ")";
+      c.lineWidth = d[6];
+      c.beginPath(); c.moveTo(d[0], d[1]); c.quadraticCurveTo(d[2], d[3], d[4], d[5]); c.stroke();
+    }
+    if (rolegt) { strik.forEach(draga); return; }
+    function rammi(nu) {
+      if (byrjun === null) byrjun = nu;
+      var sek = (nu - byrjun) / 1000;
+      while (n < strik.length && strik[n][8] <= sek) draga(strik[n++]);
+      if (n < strik.length) requestAnimationFrame(rammi);
+    }
+    requestAnimationFrame(rammi);
+  }
+
+  /* skrautskriftin skrifast frá vinstri með sóp í grímunni */
+  var skrift = document.querySelector(".skrift"), texti = document.querySelector(".texti"), sopur = document.querySelector(".sopur");
+  function skrifa() {
+    var b = texti.getBBox(), p = 14;
+    skrift.setAttribute("viewBox", (b.x - p) + " " + (b.y - p) + " " + (b.width + 2 * p) + " " + (b.height + 2 * p));
+    var breidd = b.width + 2 * p, kantur = breidd * .16;
+    sopur.setAttribute("y", b.y - p); sopur.setAttribute("height", b.height + 2 * p);
+    sopur.setAttribute("width", breidd + kantur);
+    var fra = b.x - p - breidd - kantur, til = b.x - p, TOF = 2500, LENGD = 2400;
+    el.style.setProperty("--tskrift", (TOF / 1000) + "s");
+    el.classList.add("skrifar");
+    if (rolegt) { sopur.setAttribute("x", til); return; }
+    sopur.setAttribute("x", fra);
+    var byrjun = null;
+    function ramm(nu) {
+      if (byrjun === null) byrjun = nu;
+      var f = Math.min(1, Math.max(0, (nu - byrjun - TOF) / LENGD));
+      f = f < .5 ? 2 * f * f : 1 - Math.pow(-2 * f + 2, 2) / 2;
+      sopur.setAttribute("x", (fra + (til - fra) * f).toFixed(1));
+      if (f < 1) requestAnimationFrame(ramm);
+    }
+    requestAnimationFrame(ramm);
+  }
+
+  var byrjad = false;
+  function af_stad() {
+    if (byrjad) return; byrjad = true;
+    requestAnimationFrame(function () { el.classList.add("af-stad"); });
+    teikna();
+    skrifa();
+    setTimeout(function () { document.querySelector(".aftur").classList.add("synd"); }, rolegt ? 0 : 7600);
+  }
+  /* bíða eftir letrinu (í mesta lagi 2 sekúndur) svo skriftin mælist rétt */
+  var letur = document.fonts && document.fonts.load ? Promise.all([document.fonts.load('100px "Great Vibes"', "Gleðileg jól"), document.fonts.load('400 20px Inter')]) : Promise.resolve();
+  Promise.race([letur, new Promise(function (r) { setTimeout(r, 2000); })]).then(function () { requestAnimationFrame(af_stad); setTimeout(af_stad, 150); }, af_stad);
+
+  document.querySelector(".aftur").addEventListener("click", function () { location.reload(); });
+})();
+</script>
+</body>
+</html>
