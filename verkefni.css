@@ -114,6 +114,7 @@
 .vg-kort.logo.medmynd:hover .vg-merkjahopur{opacity:0;}
 .vg-logo.litad{filter:none !important;width:38%;max-height:none;}
 .vg-logo.litad[src*="logo-holuleikur"]{width:54%;}
+.vg-logo[src*="logo-logumvegina"]{width:72%;}
 .vg-undir{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;opacity:.7;}
 .vg-kort.krem .vg-undir{color:var(--black);}
 .vg-kort.svart .vg-undir,.vg-kort.blar .vg-undir{color:var(--cream);}
@@ -135,7 +136,9 @@
   .vg-kort.logo .vg-flotur{padding-bottom:34%;}}
 @media (max-width:760px){
   .vg-dalkar{grid-template-columns:1fr;padding-bottom:0;}
-  .vg-dalkur{transform:none !important;}
+  /* sími: spjöldin raðast í sömu röð og línurnar á tölvu, ekki dálk fyrir dálk */
+  .vg-dalkur{transform:none !important;display:contents;}
+  .vg-kort{order:var(--rod,0);}
 }
 @media (prefers-reduced-motion:reduce){.vg-dalkar{--p:0 !important;}.vg-flotur::before{animation:none;}}
 /* ─── v2: litir og ljómi á dökkum grunni ─── */
