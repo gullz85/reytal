@@ -3,12 +3,14 @@
   var gogn = document.getElementById("vgGogn"), dalkar = document.getElementById("vgDalkar");
   if (!gogn || !dalkar) return;
   var B = "/"; // v2 sækir lógó, myndefni og hreyfimyndir af lifandi vefnum
-  var LOGO = {"Lögum vegina":"logo-logumvegina.svg","Orkureiturinn":"logo-safir.svg","Regla":"logo-regla.svg","Kirkjan":"logo-thjodkirkjan.svg","LBHÍ":"logo-lbhi.svg","Verkís":"logo-verkis.svg",
+  var LOGO = {"Lögum vegina":"logo-logumvegina-colas.svg","Orkureiturinn":"logo-safir.svg","Regla":"logo-regla.svg","Kirkjan":"logo-thjodkirkjan.svg","LBHÍ":"logo-lbhi.svg","Verkís":"logo-verkis.svg",
     "Klasi":"logo-klasi.svg","Stólpi Gámar":"logo-stolpi.svg","Kjarkur endurhæfing":"logo-kjarkur.svg","Nox Medical":"logo-nox.svg",
     "Takk":"logo-takk.svg","Sigur Rós":"logo-sigurros.svg","Óskaskrín":"logo-oskaskrin.svg","March Forward 2025":"logo-unwomen.svg",
     "Skjáhætta":"logo-skjahaetta.svg","Veföld":"logo-vefold.svg","FLE":"logo-fle.png","Million Dollar Facial":"logo-mdf.png","Mótum framtíðina saman":"logo-ki.svg","Viking Heliskiing":"logo-vikingheli.svg","Aurora Seafood":"logo-aurora-hreyfdur.svg?v=2","Hotel Lotus":"logo-lotus.svg","Líttupp":"logo-littupp.png","Arnarlax":"logo-arnarlax.svg","Colas":"logo-colas.svg","Holuleikurinn":"logo-holuleikur.svg"};
   // lógó sem halda eigin litum (merki í hring o.þ.h.) og undirtexti þar sem lógóið segir ekki nafn verkefnisins
-  var LITAD = {"Holuleikurinn":1};
+  var LITAD = {"Holuleikurinn":1,"Lögum vegina":1};
+  // INNI: lógóið er fellt inn sem SVG svo hægt sé að hreyfa einstaka hluta þess við hover
+  var INNI = {"Lögum vegina":1};
   // lógó sem haldast við hover og lyftast upp ofan á myndefninu (eins og í haus viðskiptavinarins)
   var LYFTA = {"Aurora Seafood":1,"Lögum vegina":1};
   // hreyfð lógó (Lottie af vefjum viðskiptavinanna). ord = lógóið án þess hluta sem hreyfist,
@@ -22,7 +24,7 @@
   var MYND = {"Orkureiturinn":"orkureiturinn-kort.mp4","Verkís":"verkis-web.mp4","Líttupp":"littupp-web.mp4","Skjáhætta":"skjahaetta-web.mp4",
     "March Forward 2025":"march-forward-web.mp4","Kirkjan":"verk-kirkjan.jpg","Klasi":"verk-klasi.jpg","LBHÍ":"verk-lbhi.jpg",
     "Óskaskrín":"verk-oskaskrin.jpg","Sigur Rós":"verk-sigurros.jpg","Takk":"verk-takk.jpg","Kjarkur endurhæfing":"verk-kjarkur.jpg",
-    "Regla":"verk-regla-pos.jpg","Stólpi Gámar":"verk-stolpi.jpg","Arnarlax":"arnarlax-web.mp4?v=2","Colas":"verk-colas.jpg","Veföld":"#rist","FLE":"fle-web.mp4","Million Dollar Facial":"mdf-web.mp4","Mótum framtíðina saman":"verk-ki.jpg","Viking Heliskiing":"viking-heli-web.mp4","Aurora Seafood":"aurora-web.mp4","Hotel Lotus":"verk-lotus.jpg","Holuleikurinn":"holuleikur-web.mp4","Lögum vegina":"verk-logumvegina.jpg"};
+    "Regla":"verk-regla-pos.jpg","Stólpi Gámar":"verk-stolpi.jpg","Arnarlax":"arnarlax-web.mp4?v=2","Colas":"verk-colas.jpg","Veföld":"#rist","FLE":"fle-web.mp4","Million Dollar Facial":"mdf-web.mp4","Mótum framtíðina saman":"verk-ki.jpg","Viking Heliskiing":"viking-heli-web.mp4","Aurora Seafood":"aurora-web.mp4","Hotel Lotus":"verk-lotus.jpg","Holuleikurinn":"holuleikur-web.mp4","Lögum vegina":"verk-logumvegina-malbik.jpg"};
   // [nafn, hlutfall, tegund]: m = mynd/myndband, s = svart lógóspjald, k = kremað, b = navy (blátt)
   // [nafn, hlutfall, tegund]: m = myndband sem fyllir spjaldið, s/k/b = svart/kremað/navy lógóspjald.
   // Lógóspjöld með skjáskoti sýna vefinn í litlum vafraglugga við hover.
@@ -116,6 +118,12 @@
       '<span class="vg-or" aria-hidden="true">↗</span>' +
       '<div class="vg-info"><h3>' + nafn + '</h3>' + (STUTT[nafn] ? '<div class="vg-lysing"><span>' + STUTT[nafn] + '</span></div>' : '') +
       '<div class="vg-pillur">' + merki.map(function(m){ return '<span class="vg-pilla">' + m + '</span>'; }).join("") + '</div></div></div>';
+    if (INNI[nafn] && window.fetch && window.DOMParser) fetch(logo).then(function(sv){ return sv.ok ? sv.text() : ""; }).then(function(t){
+      var img = a.querySelector(".vg-logo"), sv = t && new DOMParser().parseFromString(t, "image/svg+xml").documentElement;
+      if (!img || !sv || sv.nodeName !== "svg") return;
+      sv.setAttribute("class", img.className + " " + (sv.getAttribute("class") || "")); sv.setAttribute("aria-hidden", "true");
+      img.parentNode.replaceChild(document.importNode(sv, true), img);
+    }).catch(function(){});
     var rist = a.querySelector(".vg-rist");
     if (rist) {
       // kassarnir næst músinni lýsast upp og sá undir henni logar, eins og á vefold.is

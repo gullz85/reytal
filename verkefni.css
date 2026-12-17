@@ -114,7 +114,19 @@
 .vg-kort.logo.medmynd:hover .vg-merkjahopur{opacity:0;}
 .vg-logo.litad{filter:none !important;width:38%;max-height:none;}
 .vg-logo.litad[src*="logo-holuleikur"]{width:54%;}
-.vg-logo[src*="logo-logumvegina"]{width:72%;}
+/* Lögum vegina: Colas lógó, orðmerki og veglína. Malbikið sést dauft og lýsist við hover,
+   stafirnir leggjast á sinn stað eins og á logumvegina.is og veglínan rennur. */
+.vg-logo.litad[src*="logo-logumvegina"],.vg-logo.litad.lv{width:72%;height:auto;}
+.vg-kort.logo .vg-midill[src*="verk-logumvegina"]{opacity:.5;}
+.lv .lv-stafur{transform-box:fill-box;transform-origin:50% 80%;}
+.lv .lv-lina{animation:lv-aka .85s linear infinite paused;}
+.vg-kort:hover .lv .lv-lina{animation-play-state:running;}
+.vg-kort:hover .lv .lv-stafur{animation:lv-laga 1.3s var(--lv-fjodur) calc(var(--n) * .045s) both;}
+.lv{--lv-fjodur:linear(0, 0.009, 0.035 2.1%, 0.141 4.4%, 0.723 12.9%, 0.938 16.7%, 1.017, 1.077, 1.121, 1.149 24.3%, 1.159, 1.163,
+  1.161, 1.154 29.9%, 1.129 32.8%, 1.051 39.6%, 1.017 43.1%, 0.991, 0.977 51%, 0.974 53.8%, 0.975 57.1%, 0.997 69.8%, 1.003 76.9%, 1);}
+@keyframes lv-laga{from{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(1.12);}12%{opacity:1;}}
+@keyframes lv-aka{to{stroke-dashoffset:-186;}}
+@media (prefers-reduced-motion:reduce){.lv .lv-lina,.vg-kort:hover .lv .lv-stafur{animation:none;}}
 .vg-undir{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;opacity:.7;}
 .vg-kort.krem .vg-undir{color:var(--black);}
 .vg-kort.svart .vg-undir,.vg-kort.blar .vg-undir{color:var(--cream);}
