@@ -29,13 +29,13 @@
   // fjórði reiturinn festir spjald efst í tilteknum dálki (0, 1 eða 2); hin raðast áfram eins og áður
   var VALIN = [
     ["Holuleikurinn","4/5","s",0],
-    ["Orkureiturinn","4/5","s"], ["Kirkjan","1/1","k"], ["Verkís","3/4","b"],
+    ["Orkureiturinn","4/5","s"], ["Kirkjan","4/5","k"], ["Verkís","3/4","b"],
     ["LBHÍ","4/5","s"], ["Sigur Rós","4/5","s"], ["Líttupp","3/4","b"],
     ["FLE","5/4","b"], ["Nox Medical","1/1","s"], ["Skjáhætta","4/5","k"],
     ["Klasi","1/1","k"], ["March Forward 2025","4/5","s"], ["Arnarlax","5/4","b"],
     ["Regla","5/4","k"], ["Million Dollar Facial","1/1","k"], ["Óskaskrín","4/5","b"],
     ["Veföld","1/1","b"], ["Mótum framtíðina saman","4/5","k"], ["Viking Heliskiing","5/4","s"],
-    ["Aurora Seafood","4/5","b"], ["Hotel Lotus","5/4","k"], ["Takk","1/1","b"], ["Colas","1/1","k"]
+    ["Aurora Seafood","4/5","b"], ["Hotel Lotus","4/5","k"], ["Takk","5/4","b"], ["Colas","1/1","k"]
   ];
   // örstutt: hvað við gerðum, stytt úr lýsingunum á verkefnasíðunni
   var STUTT = {
@@ -136,8 +136,21 @@
     }
     a.addEventListener("pointerenter", function(){ var vd = a.querySelector("video"); if (vd) vd.play().catch(function(){}); });
     a.addEventListener("pointerleave", function(){ var vd = a.querySelector(".logo video"); if (a.classList.contains("logo") && vd) vd.pause(); });
+    var hl = v[1].split("/"); a._h = hl[1] / hl[0];
     if (v.length > 3) dalkur[v[3]].insertBefore(a, dalkur[v[3]].firstChild); else dalkur[(i - fremst) % 3].appendChild(a);
   });
+  // jafna dálkana: neðsta spjaldið í hæsta dálkinum færist í þann lægsta ef botninn verður jafnari við það
+  // (hæð í spjaldbreiddum, bil og hliðrun dálkanna talin með), svo ekkert spjald hangi eitt neðst
+  var BIL = .11, OFS = [0, .3, .15];
+  var haed = function(d){ var s = OFS[d]; Array.prototype.forEach.call(dalkur[d].children, function(k){ s += k._h + BIL; }); return s; };
+  for (var umf = 0; umf < 6; umf++) {
+    var h = [haed(0), haed(1), haed(2)], mest = h.indexOf(Math.max.apply(null, h)), minnst = h.indexOf(Math.min.apply(null, h));
+    var sidast = dalkur[mest].lastElementChild;
+    if (!sidast || mest === minnst) break;
+    var ny = h.slice(); ny[mest] -= sidast._h + BIL; ny[minnst] += sidast._h + BIL;
+    if (Math.max.apply(null, ny) - Math.min.apply(null, ny) >= h[mest] - h[minnst] - .01) break;
+    sidast.style.setProperty("--n", minnst); dalkur[minnst].appendChild(sidast);
+  }
   // myndbönd á myndaspjöldum spilast hljóðlaust þegar þau sjást (fyrsti rammi er oft svartur)
   if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion:reduce)").matches) {
     var io = new IntersectionObserver(function(f){ f.forEach(function(e){ if (e.isIntersecting) e.target.play().catch(function(){}); else e.target.pause(); }); }, { threshold: .2 });
